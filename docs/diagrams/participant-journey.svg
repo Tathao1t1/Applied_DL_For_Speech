@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 500" role="img" aria-labelledby="title desc">
+  <title id="title">Participant journey for the 60-sentence pilot</title>
+  <desc id="desc">Microphone setup is followed by timed room and voice checks, then six automatically paced ten-sentence blocks, each uploaded before the next block unlocks.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+    <style>.title{font:700 30px system-ui,sans-serif;fill:#0f172a}.sub{font:400 16px system-ui,sans-serif;fill:#475569}.n{font:800 18px system-ui,sans-serif;fill:#fff}.h{font:700 17px system-ui,sans-serif;fill:#0f172a}.d{font:400 14px system-ui,sans-serif;fill:#475569}.a{stroke:#64748b;stroke-width:3;marker-end:url(#arrow)}</style>
+  </defs>
+  <rect width="1400" height="500" rx="24" fill="#f8fafc"/>
+  <text x="48" y="55" class="title">Participant journey · 60-sentence pilot</text>
+  <text x="48" y="84" class="sub">Calibration once, then six continuous blocks with server-confirmed progress</text>
+
+  <g transform="translate(48 125)"><rect width="210" height="155" rx="18" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/><circle cx="34" cy="35" r="20" fill="#4f46e5"/><text x="34" y="42" text-anchor="middle" class="n">1</text><text x="22" y="82" class="h">Enable microphone</text><text x="22" y="111" class="d">Permission and device audit</text><text x="22" y="135" class="d">Live level meter</text></g>
+  <path d="M258 202H307" class="a"/>
+  <g transform="translate(317 125)"><rect width="210" height="155" rx="18" fill="#e8f5ef" stroke="#087a52" stroke-width="2"/><circle cx="34" cy="35" r="20" fill="#087a52"/><text x="34" y="42" text-anchor="middle" class="n">2</text><text x="22" y="82" class="h">Room check · 5 s</text><text x="22" y="111" class="d">Stay completely quiet</text><text x="22" y="135" class="d">PASS / WARNING / FAIL</text></g>
+  <path d="M527 202H576" class="a"/>
+  <g transform="translate(586 125)"><rect width="210" height="155" rx="18" fill="#e8f5ef" stroke="#087a52" stroke-width="2"/><circle cx="34" cy="35" r="20" fill="#087a52"/><text x="34" y="42" text-anchor="middle" class="n">3</text><text x="22" y="82" class="h">Voice check · 5 s</text><text x="22" y="111" class="d">Read naturally once</text><text x="22" y="135" class="d">Level • SNR • clipping</text></g>
+  <path d="M796 202H845" class="a"/>
+  <g transform="translate(855 110)"><rect width="275" height="185" rx="18" fill="#fff7ed" stroke="#ea580c" stroke-width="3"/><circle cx="34" cy="35" r="20" fill="#ea580c"/><text x="34" y="42" text-anchor="middle" class="n">4</text><text x="22" y="82" class="h">Record one block</text><text x="22" y="111" class="d">10 × (8 s READ + 5 s REST)</text><text x="22" y="135" class="d">One continuous 130 s master</text><text x="22" y="159" class="d">No Next or Skip</text></g>
+  <path d="M1130 202H1179" class="a"/>
+  <g transform="translate(1189 125)"><rect width="165" height="155" rx="18" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/><circle cx="34" cy="35" r="20" fill="#7e22ce"/><text x="34" y="42" text-anchor="middle" class="n">5</text><text x="22" y="82" class="h">Upload</text><text x="22" y="111" class="d">Wait for 201</text><text x="22" y="135" class="d">Unlock next block</text></g>
+
+  <path d="M1272 280V345H993" class="a"/>
+  <rect x="775" y="330" width="218" height="105" rx="18" fill="#fff" stroke="#64748b" stroke-width="2"/>
+  <text x="797" y="370" class="h">Repeat blocks 1–6</text><text x="797" y="397" class="d">Complete after 60 prompts</text>
+  <path d="M775 383H670V305" class="a"/>
+
+  <rect x="48" y="330" width="520" height="105" rx="18" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="70" y="370" class="h">If calibration or capture fails</text><text x="70" y="397" class="d">Show the reason and retry; never upload an incomplete block.</text>
+</svg>

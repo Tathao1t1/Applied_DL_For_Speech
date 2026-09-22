@@ -1,0 +1,1 @@
+"""Authoritative processing-state persistence."""

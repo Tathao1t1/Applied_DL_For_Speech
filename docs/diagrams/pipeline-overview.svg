@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 620" role="img" aria-labelledby="title desc">
+  <title id="title">Current CAPT recording pipeline</title>
+  <desc id="desc">Participant recording flows through browser capture, secure ingestion, immutable raw storage, deterministic derivation, and alignment.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .title{font:700 30px Inter,system-ui,sans-serif;fill:#0f172a}.subtitle{font:400 17px Inter,system-ui,sans-serif;fill:#475569}
+      .phase{font:700 18px Inter,system-ui,sans-serif;fill:#0f172a}.label{font:600 16px Inter,system-ui,sans-serif;fill:#1e293b}
+      .detail{font:400 14px Inter,system-ui,sans-serif;fill:#475569}.badge{font:700 12px Inter,system-ui,sans-serif;letter-spacing:.08em}
+      .arrow{fill:none;stroke:#475569;stroke-width:3;marker-end:url(#arrow)}.dash{stroke-dasharray:8 7}
+    </style>
+  </defs>
+  <rect width="1400" height="620" rx="24" fill="#f8fafc"/>
+  <text x="54" y="58" class="title">Current recording pipeline</text>
+  <text x="54" y="88" class="subtitle">Three continuous blocks are ingested safely; private block slicing is the next integration step</text>
+
+  <rect x="55" y="140" width="190" height="150" rx="20" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <circle cx="150" cy="184" r="24" fill="#e2e8f0"/>
+  <path d="M116 250c4-30 20-46 34-46s30 16 34 46" fill="#cbd5e1"/>
+  <text x="150" y="270" text-anchor="middle" class="label">Participant</text>
+
+  <rect x="315" y="125" width="285" height="180" rx="20" fill="#e8f5ef" stroke="#087a52" stroke-width="3"/>
+  <rect x="335" y="145" width="110" height="26" rx="13" fill="#087a52"/>
+  <text x="390" y="163" text-anchor="middle" class="badge" fill="#ffffff">PHASE 1</text>
+  <text x="335" y="205" class="phase">Browser recorder</text>
+  <text x="335" y="235" class="detail">Timed calibration • AudioWorklet clock</text>
+  <text x="335" y="260" class="detail">6 × 10 forced prompt windows</text>
+  <text x="335" y="285" class="detail">6 × 130 s native Float32 WAV</text>
+
+  <rect x="680" y="125" width="285" height="180" rx="20" fill="#e8f1fa" stroke="#2563eb" stroke-width="3"/>
+  <rect x="700" y="145" width="110" height="26" rx="13" fill="#2563eb"/>
+  <text x="755" y="163" text-anchor="middle" class="badge" fill="#ffffff">PHASE 2</text>
+  <text x="700" y="205" class="phase">Secure ingestion</text>
+  <text x="700" y="235" class="detail">Authorize • validate • sanitize</text>
+  <text x="700" y="260" class="detail">Stream SHA-256 calculation</text>
+  <text x="700" y="285" class="detail">Atomic immutable commit</text>
+
+  <rect x="1045" y="145" width="300" height="140" rx="20" fill="#f1f5f9" stroke="#64748b" stroke-width="3"/>
+  <text x="1070" y="190" class="phase">Raw master storage</text>
+  <text x="1070" y="220" class="detail">Immutable 130 s native blocks</text>
+  <text x="1070" y="245" class="detail">10 windows/block + checksum</text>
+
+  <path d="M245 215H305" class="arrow"/>
+  <path d="M600 215H670" class="arrow"/>
+  <path d="M965 215H1035" class="arrow"/>
+
+  <rect x="680" y="400" width="285" height="165" rx="20" fill="#fff4d6" stroke="#b7791f" stroke-width="3"/>
+  <rect x="700" y="420" width="110" height="26" rx="13" fill="#b7791f"/>
+  <text x="755" y="438" text-anchor="middle" class="badge" fill="#ffffff">PHASE 3</text>
+  <text x="700" y="480" class="phase">Deterministic derivative</text>
+  <text x="700" y="510" class="detail">Verify • resample • slice 10 windows</text>
+  <text x="700" y="535" class="detail">16 kHz PCM16 + provenance (next)</text>
+
+  <rect x="315" y="400" width="285" height="165" rx="20" fill="#f3e8ff" stroke="#7e22ce" stroke-width="3"/>
+  <rect x="335" y="420" width="110" height="26" rx="13" fill="#7e22ce"/>
+  <text x="390" y="438" text-anchor="middle" class="badge" fill="#ffffff">PHASE 4</text>
+  <text x="335" y="480" class="phase">Alignment and dataset</text>
+  <text x="335" y="510" class="detail">Manifest • MFA • TextGrid QC</text>
+  <text x="335" y="535" class="detail">Restricted internal dataset</text>
+
+  <path d="M1195 285V350Q1195 380 1165 380H855Q825 380 825 390" class="arrow dash"/>
+  <text x="1020" y="365" text-anchor="middle" class="detail">block registration and slicer required</text>
+  <path d="M680 482H610" class="arrow"/>
+
+  <rect x="55" y="410" width="190" height="128" rx="18" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="75" y="447" class="label">Important boundary</text>
+  <text x="75" y="476" class="detail">Phases 3–4 are private,</text>
+  <text x="75" y="499" class="detail">offline research services.</text>
+  <text x="75" y="522" class="detail">They are never browser routes.</text>
+</svg>

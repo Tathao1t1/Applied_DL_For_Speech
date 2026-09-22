@@ -1,0 +1,12 @@
+.env
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+__pycache__/
+*.pyc
+*.db
+.coverage
+htmlcov/
+storage/
+config/prompt_registry.production.json

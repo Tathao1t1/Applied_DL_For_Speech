@@ -1,0 +1,16 @@
+{
+  "registry_version": "TEST_ONLY",
+  "status": "TEST_ONLY",
+  "prompts": [
+    {
+      "prompt_id": "TEST_001",
+      "canonical_text": "This is a test.",
+      "enabled": true
+    },
+    {
+      "prompt_id": "TEST_DISABLED",
+      "canonical_text": "Disabled synthetic fixture.",
+      "enabled": false
+    }
+  ]
+}

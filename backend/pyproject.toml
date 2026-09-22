@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "capt-ingestion-gateway"
+version = "0.1.0"
+description = "Secure Phase 2 ingestion gateway for CAPT research recordings"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi==0.116.1",
+  "pydantic==2.11.7",
+  "python-multipart==0.0.20",
+  "uvicorn[standard]==0.35.0"
+]
+
+[project.optional-dependencies]
+gcs = ["google-cloud-storage==3.3.0"]
+dev = [
+  "httpx==0.28.1",
+  "mypy==1.17.1",
+  "pytest==8.4.1",
+  "pytest-asyncio==1.1.0",
+  "ruff==0.12.8"
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC", "S"]
+ignore = ["S101"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["google.cloud.*"]
+ignore_missing_imports = true
