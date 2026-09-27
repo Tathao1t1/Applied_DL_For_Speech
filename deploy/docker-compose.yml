@@ -1,0 +1,48 @@
+# Recorder (Caddy + static build) and upload API on a single VM. See README.md in this folder.
+name: capt
+
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: deploy/web.Dockerfile
+      args:
+        VITE_BACKEND_URL: https://${DOMAIN:?set DOMAIN in deploy/.env}
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN}
+      BASIC_AUTH_USER: ${BASIC_AUTH_USER:?set BASIC_AUTH_USER in deploy/.env}
+      BASIC_AUTH_HASH: ${BASIC_AUTH_HASH:?set BASIC_AUTH_HASH in deploy/.env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  backend:
+    build: ../backend
+    restart: unless-stopped
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:?set ENVIRONMENT in deploy/.env}
+      STORAGE_BACKEND: ${STORAGE_BACKEND:?set STORAGE_BACKEND in deploy/.env}
+      GCS_BUCKET: ${GCS_BUCKET:-}
+      CORS_ORIGINS: https://${DOMAIN}
+    volumes:
+      - recordings:/service/storage
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  caddy_data:
+  caddy_config:
+  recordings:

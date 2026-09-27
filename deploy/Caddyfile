@@ -1,0 +1,19 @@
+{$DOMAIN} {
+	# Shared-password gate for the recorder and the API. The browser asks once and then
+	# sends the credentials with every same-origin request, including block uploads.
+	basic_auth {
+		{$BASIC_AUTH_USER} {$BASIC_AUTH_HASH}
+	}
+
+	handle /api/* {
+		reverse_proxy backend:8080
+	}
+
+	handle {
+		root * /srv
+		try_files {path} /index.html
+		file_server
+	}
+
+	# No `log` directive: access logs would record participant IP addresses.
+}
