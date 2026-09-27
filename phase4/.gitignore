@@ -8,5 +8,5 @@ __pycache__/
 *.db
 .coverage
 htmlcov/
-storage/
+/storage/
 config/prompt_registry.production.json

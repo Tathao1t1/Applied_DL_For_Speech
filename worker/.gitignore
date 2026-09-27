@@ -8,4 +8,4 @@ __pycache__/
 *.db
 htmlcov/
 .coverage
-storage/
+/storage/
