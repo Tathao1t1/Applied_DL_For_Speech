@@ -1,0 +1,16 @@
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any, Protocol
+
+
+class Phase4Storage(Protocol):
+    def resolve_phase2_metadata(self, recording_id: str) -> dict[str, Any]: ...
+
+    def materialize_derived(self, locator: str, destination: Path) -> None: ...
+
+    def store_json(self, batch_id: str, relative_path: str, payload: dict[str, Any]) -> str: ...
+
+    def store_text(self, batch_id: str, relative_path: str, content: str) -> str: ...
+
+    def store_file(self, batch_id: str, relative_path: str, source: Path) -> str: ...
