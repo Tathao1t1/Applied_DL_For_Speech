@@ -75,23 +75,27 @@ The 3,000-sentence corpus (`master_corpus_script.json`) strictly isolates 5 core
 
 ---
 
-## 5. Cloud Deployment & Budget Plan
+## 5. Cloud Deployment & Docker Architecture
 
-We have designed a cloud-first architecture on Google Cloud Platform (GCP) and Firebase Hosting:
+The repository now supports two production-ready deployment topologies:
 
+### Option A: Single-VM Docker Compose with Caddy (Configured in `/deploy`)
+Created by advisor for simplified single-host hosting with automated SSL and privacy:
+```text
+Browser ──HTTPS──▶ web (Caddy: Automatic TLS, HTTP Basic Auth gate, Static React files)
+                     └─ /api/* ──▶ backend (FastAPI :8080) ──▶ GCS Bucket / Local Volume
 ```
-[Student Device] 
-   └── HTTPS Web App (Firebase Hosting)
-        └── Direct Streaming POST ──> FastAPI Ingestion Service (Google Cloud Run)
-                                           └── Atomic Write ──> Private GCS Bucket (gs://capt-research-raw-masters)
-```
+- **Automated HTTPS:** Caddy handles Let's Encrypt / ZeroSSL certificate provisioning automatically (required for browser mic permissions).
+- **Access Control:** HTTP Basic Auth password gate prevents unauthorized internet access.
+- **Privacy:** Caddy access logging is disabled so participant IP addresses are never recorded.
+- **Backend Healthcheck:** Built-in healthcheck polls `http://127.0.0.1:8080/health`.
+- **Command:** `cd deploy && cp .env.example .env && docker compose up -d --build`.
 
-### Resource & Cost Breakdown
-- **Google Cloud Storage (GCS):** 50 speakers $\times$ 6 blocks $\times$ 25 MB = **~7.5 GB**. Standard GCS in `asia-southeast1` = **~$0.15 / month**.
-- **Google Cloud Run:** ~300 requests $\times$ 2 seconds execution = **$0.00** (fully covered by the 2M free requests/month tier).
-- **Firebase Hosting:** Static site hosting = **$0.00** (within 10 GB free tier).
-- **Total Project Cloud Cost:** **Under $1.00 – $2.00 total**.
-- **Data Security:** GCS bucket configured with **Uniform Bucket-Level Access** and **Public Access Prevention** (restricted to authenticated Cloud Run service identity).
+### Option B: Fully Serverless GCP (Cloud Run + Firebase Hosting)
+- **Google Cloud Storage (GCS):** 50 speakers $\times$ 6 blocks $\times$ 25 MB = **~7.5 GB** (~$0.15 / month).
+- **Google Cloud Run:** ~300 requests $\times$ 2s = **$0.00** (within 2M free requests tier).
+- **Firebase Hosting:** Free static CDN tier.
+- **Total Cloud Cost:** **Under $1.00 – $2.00 total**.
 
 ---
 
