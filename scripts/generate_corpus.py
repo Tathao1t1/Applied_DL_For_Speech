@@ -1,25 +1,31 @@
 #!/usr/bin/env python3
 """Procedural Corpus Generation Script for Vietnamese L1-to-L2 Phonetic CAPT Research.
 
-Fulfills Engineering Task 1 from context.md & 1st Bi-weekly Meeting:
-- Generates 2,700 unique sentences for 45 Northern Vietnamese high school students.
+Fulfills Engineering Task 1 from context.md & Bi-weekly Meetings:
+- Generates 3,000 certified unique sentences:
+    - 2,700 sentences for 45 Northern Vietnamese high school students (CEFR A1-B1).
+    - 300 sentences for 5 Pilot Testers (50% A1-B1, 50% B2-C1 for university testing).
 - 5 categories, 12 sentences per category per student (60 sentences total per student).
 - 6 blocks per student, perfectly interleaved (2 sentences per category per block).
 - Enforces 4 critical gates:
-    1. Lexical: CEFR A1-B1 vocabulary, zero proper nouns, zero abbreviations, zero digits.
-    2. Structural: Exactly 6 to 8 words per sentence, zero internal commas/punctuation, ends with a period.
+    1. Lexical:
+       - Main cohort: Strictly CEFR A1-B1 vocabulary.
+       - Pilot cohort: Exactly 30 CEFR A1-B1 sentences and 30 CEFR B2-C1 academic sentences per speaker.
+       - Zero proper nouns, zero abbreviations, zero digits.
+    2. Structural: Exactly 8 to 11 words per sentence, zero internal commas/punctuation, ends with a period.
     3. Acoustic: Target word must not be followed by a homorganic consonant.
-    4. Zero Overlap: 0% lexical overlap across all 2,700 sentences.
+    4. Zero Overlap: 0% lexical overlap across all 3,000 sentences.
 """
 
 from __future__ import annotations
 
 import argparse
-import itertools
 import json
 import os
 import random
 import re
+import shutil
+from collections import defaultdict
 from pathlib import Path
 from typing import Any
 
@@ -134,7 +140,7 @@ CORE_A1_B1_WORDS: set[str] = {
     "please", "fun", "happily", "quietly", "carefully"
 }
 
-def validate_sentence(
+def validate_a1_b1_sentence(
     text: str,
     target_word: str,
     seen_sentences: set[str]
@@ -173,7 +179,7 @@ def validate_sentence(
         if is_homorganic(final_place, initial_place):
             return False, f"Homorganic boundary: '{lower_target}' ({final_place}) -> '{next_word}' ({initial_place})."
 
-    # Lexical gate
+    # Lexical gate for A1-B1
     for w in lower_words:
         if w not in CORE_A1_B1_WORDS:
             base = w.rstrip("s").rstrip("ed")
@@ -182,8 +188,49 @@ def validate_sentence(
 
     return True, "Valid"
 
+def validate_b2_c1_sentence(
+    text: str,
+    target_word: str,
+    seen_sentences: set[str]
+) -> tuple[bool, str]:
+    normalized = text.strip()
+    if not normalized.endswith("."):
+        return False, "Sentence must end with a period."
+
+    core_text = normalized[:-1]
+    if RE_INTERNAL_PUNCTUATION.search(core_text):
+        return False, "Sentence must not contain internal punctuation."
+    if RE_DIGIT.search(core_text):
+        return False, "Sentence must not contain digits."
+    if RE_ABBREVIATION.search(core_text):
+        return False, "Sentence must not contain abbreviations."
+
+    words = core_text.split()
+    if len(words) < 8 or len(words) > 11:
+        return False, f"Word count is {len(words)}, strictly 8 to 11 words required."
+
+    lower_sentence = normalized.lower()
+    if lower_sentence in seen_sentences:
+        return False, "Sentence is a duplicate across the corpus."
+
+    lower_words = [w.lower() for w in words]
+    lower_target = target_word.lower()
+    if lower_target not in lower_words:
+        return False, f"Target word '{target_word}' not found in sentence."
+
+    # Acoustic homorganic gate
+    target_idx = lower_words.index(lower_target)
+    if target_idx < len(lower_words) - 1:
+        next_word = lower_words[target_idx + 1]
+        final_place = get_word_final_place(lower_target)
+        initial_place = get_word_initial_place(next_word)
+        if is_homorganic(final_place, initial_place):
+            return False, f"Homorganic boundary: '{lower_target}' ({final_place}) -> '{next_word}' ({initial_place})."
+
+    return True, "Valid"
+
 # ==============================================================================
-# COMBINATORIAL CORPUS ENGINE (GUARANTEES 2,700 UNIQUE VALID SENTENCES)
+# COMBINATORIAL CORPUS ENGINE
 # ==============================================================================
 
 CATEGORIES = [
@@ -194,9 +241,8 @@ CATEGORIES = [
     "Tense_Lax_Vowels",
 ]
 
-# Category-specific frames targeting strictly 8 to 11 words, CEFR A1-B1 vocabulary,
-# and acoustic homorganic gate compliance.
-CATEGORY_FRAMES: dict[str, list[tuple[str, str]]] = {
+# CEFR A1-B1 Category Frames (For Main High School Cohort + 50% of Pilot)
+CATEGORY_FRAMES_A1_B1: dict[str, list[tuple[str, str]]] = {
     "Dental_Fricatives": [
         ("brother", "{subj} will visit my brother and father {adv}"),
         ("brother", "His brother will walk to the park {adv}"),
@@ -310,51 +356,198 @@ CATEGORY_FRAMES: dict[str, list[tuple[str, str]]] = {
     ]
 }
 
-def generate_pool_for_category(category: str, required_count: int, seen_sentences: set[str]) -> list[dict[str, str]]:
-    """Generates a certified pool of unique, valid sentences for a category with balanced target distribution."""
-    from collections import defaultdict
+# CEFR B2-C1 Category Frames (For University Level Pilot Testers)
+CATEGORY_FRAMES_B2_C1: dict[str, list[tuple[str, str]]] = {
+    "Dental_Fricatives": [
+        ("theory", "{subj} will explain the fundamental theory {adv}"),
+        ("theory", "The subsequent theory will clarify the core research questions {adv}"),
+        ("hypothesis", "{subj} must formulate a testable scientific hypothesis {adv}"),
+        ("hypothesis", "Scholars will examine that worthy hypothesis {adv}"),
+        ("thorough", "{subj} conducted a thorough empirical investigation {adv}"),
+        ("thorough", "A thorough investigation will uncover crucial academic insights {adv}"),
+        ("author", "The author will present authentic findings {adv}"),
+        ("author", "{subj} cited the distinguished author {adv}"),
+        ("method", "The fundamental method will clarify the underlying phenomenon {adv}"),
+        ("method", "{subj} can demonstrate an innovative method {adv}"),
+        ("threat", "{subj} will assess the environmental threat {adv}"),
+        ("growth", "Sustainable economic growth requires substantial technological investment {adv}"),
+        ("authentic", "The committee discovered authentic documentation {adv}"),
+        ("gather", "Researchers will gather substantial empirical evidence {adv}"),
+        ("gather", "{subj} will gather relevant quantitative evidence {adv}"),
+        ("worthy", "{subj} identified a worthy academic objective {adv}"),
+        ("further", "{subj} must pursue further scholarly investigation {adv}"),
+        ("ethics", "Professional research ethics demand transparent data collection {adv}")
+    ],
+    "Final_Voicing": [
+        ("achieve", "Rigorous experiments will achieve consistent outcomes {adv}"),
+        ("achieve", "{subj} can achieve remarkable academic progress {adv}"),
+        ("resolve", "{subj} will resolve complex administrative disputes {adv}"),
+        ("resolve", "Skilled mediators will resolve substantial ideological conflicts {adv}"),
+        ("preserve", "Modern scholars preserve ancient cultural heritage {adv}"),
+        ("preserve", "{subj} will preserve delicate historical specimens {adv}"),
+        ("analyzes", "The committee analyzes various economic variables {adv}"),
+        ("analyzes", "{subj} analyzes complex linguistic patterns {adv}"),
+        ("findings", "Empirical findings provide valuable theoretical insights {adv}"),
+        ("findings", "{subj} will publish the preliminary findings {adv}"),
+        ("variables", "Researchers must isolate critical confounding variables {adv}"),
+        ("colleague", "A respected colleague will coordinate international research {adv}"),
+        ("colleague", "{subj} invited a distinguished senior colleague {adv}"),
+        ("concluded", "The panel concluded the comprehensive academic debate {adv}"),
+        ("observed", "Astrophysicists observed an unprecedented cosmic phenomenon {adv}"),
+        ("derived", "{subj} derived important theoretical conclusions {adv}"),
+        ("standard", "The rigorous standard ensures flawless experimental results {adv}"),
+        ("improve", "{subj} will improve operational efficiency {adv}")
+    ],
+    "Sibilants": [
+        ("distinguish", "Scholars must distinguish between objective facts and opinions {adv}"),
+        ("distinguish", "{subj} can distinguish subtle semantic variations {adv}"),
+        ("precision", "Experimental precision remains crucial for reliable findings {adv}"),
+        ("precision", "{subj} requires absolute analytical precision {adv}"),
+        ("crucial", "Rigorous peer evaluation remains crucial for scholarship {adv}"),
+        ("crucial", "Timely academic intervention is crucial {adv}"),
+        ("establish", "Researchers will establish rigorous standardized procedures {adv}"),
+        ("establish", "{subj} must establish verifiable empirical conclusions {adv}"),
+        ("approach", "A holistic approach will resolve organizational challenges {adv}"),
+        ("approach", "{subj} adopted an innovative analytical approach {adv}"),
+        ("decision", "The deliberate decision influenced subsequent strategic policies {adv}"),
+        ("decision", "{subj} announced a momentous administrative decision {adv}"),
+        ("sufficient", "Available quantitative data provides sufficient justification {adv}"),
+        ("sufficient", "{subj} accumulated sufficient experimental documentation {adv}"),
+        ("acknowledge", "Researchers must acknowledge institutional limitations {adv}"),
+        ("strategic", "{subj} proposed a comprehensive strategic initiative {adv}"),
+        ("exposure", "Continuous linguistic exposure enhances natural language fluency {adv}"),
+        ("exposure", "{subj} monitored cumulative occupational exposure {adv}")
+    ],
+    "Consonant_Clusters": [
+        ("abstract", "Theoretical principles guide abstract philosophical thinking {adv}"),
+        ("abstract", "{subj} debated abstract epistemological concepts {adv}"),
+        ("strategy", "An adaptive strategy will overcome competitive barriers {adv}"),
+        ("strategy", "{subj} implemented a sophisticated marketing strategy {adv}"),
+        ("structure", "The underlying organizational structure facilitates effective collaboration {adv}"),
+        ("structure", "{subj} analyzed the intricate molecular structure {adv}"),
+        ("complex", "Scholars investigate complex socioeconomic dynamics {adv}"),
+        ("complex", "{subj} solved complex computational algorithms {adv}"),
+        ("construct", "Theoreticians construct coherent explanatory paradigms {adv}"),
+        ("construct", "{subj} will construct robust conceptual frameworks {adv}"),
+        ("explicit", "The directive provided explicit instructional guidelines {adv}"),
+        ("explicit", "{subj} articulated explicit pedagogical objectives {adv}"),
+        ("distinct", "The comparative study revealed distinct behavioral patterns {adv}"),
+        ("distinct", "{subj} noticed distinct phonetic nuances {adv}"),
+        ("prompt", "External circumstances demand prompt humanitarian intervention {adv}"),
+        ("criteria", "Strict selection criteria ensure exceptional quality {adv}"),
+        ("criteria", "{subj} satisfied the rigorous evaluation criteria {adv}"),
+        ("disrupt", "Sudden financial fluctuations could disrupt global trade {adv}")
+    ],
+    "Tense_Lax_Vowels": [
+        ("perceive", "Trained investigators perceive subtle contextual discrepancies {adv}"),
+        ("perceive", "{subj} can perceive microscopic structural defects {adv}"),
+        ("rigid", "Rigid theoretical assumptions cannot accommodate anomalies {adv}"),
+        ("rigid", "{subj} criticized those rigid bureaucratic regulations {adv}"),
+        ("reveal", "Detailed analytical investigations reveal surprising correlations {adv}"),
+        ("reveal", "{subj} will reveal fascinating archival discoveries {adv}"),
+        ("implicit", "Implicit cognitive biases distort rational evaluation {adv}"),
+        ("implicit", "{subj} detected implicit philosophical assumptions {adv}"),
+        ("valid", "A valid hypothesis requires compelling empirical evidence {adv}"),
+        ("valid", "{subj} provided valid scientific arguments {adv}"),
+        ("concept", "The revolutionary concept inspired extensive academic debate {adv}"),
+        ("concept", "{subj} redefined that fundamental sociological concept {adv}"),
+        ("pragmatic", "Pragmatic considerations govern administrative resource allocation {adv}"),
+        ("pragmatic", "{subj} recommended pragmatic policy revisions {adv}"),
+        ("elite", "The elite research university recruited distinguished scholars {adv}"),
+        ("elite", "{subj} attended the elite international summit {adv}"),
+        ("intrinsic", "Intrinsic intellectual curiosity drives scientific discovery {adv}"),
+        ("consensus", "The international committee achieved unanimous consensus {adv}")
+    ]
+}
 
-    frames = CATEGORY_FRAMES[category]
-    
-    subjects_1w = ["I", "We", "They", "He", "She", "You"]
-    subjects_2w = [
-        "The boy", "The girl", "My friend", "Her friend", "Our friend",
-        "The student", "Our team", "The teacher"
-    ]
-    all_subjects = subjects_1w + subjects_2w
+# Combinatorial components for A1-B1
+SUBJECTS_A1_B1 = [
+    "I", "We", "They", "He", "She", "You",
+    "The boy", "The girl", "My friend", "Her friend", "Our friend",
+    "The student", "Our team", "The teacher"
+]
 
-    adv_2w = [
-        "at home", "in town", "very well", "right now",
-        "quite well", "at school", "this week", "every day", "this year"
-    ]
-    adv_3w = [
-        "in the morning", "in the park", "at the school", "at the house",
-        "on the weekend", "after the lunch", "before the class", "by the river",
-        "near the road", "in the field", "in the kitchen", "at the market",
-        "behind the room", "under the tree", "around the town", "near the desk",
-        "at the store", "by the lake", "in the room", "with my friend",
-        "with our family", "with her teacher", "by the window"
-    ]
-    adv_4w = [
-        "every single day today", "in the quiet morning", "with our good family",
-        "after the long test", "before the morning class", "with all their friends"
-    ]
-    all_advs = adv_2w + adv_3w + adv_4w
+ADVERBIALS_A1_B1 = [
+    "at home", "in town", "very well", "right now",
+    "quite well", "at school", "this week", "every day", "this year",
+    "in the morning", "in the park", "at the school", "at the house",
+    "on the weekend", "after the lunch", "before the class", "by the river",
+    "near the road", "in the field", "in the kitchen", "at the market",
+    "behind the room", "under the tree", "around the town", "near the desk",
+    "at the store", "by the lake", "in the room", "with my friend",
+    "with our family", "with her teacher", "by the window",
+    "every single day today", "in the quiet morning", "with our good family",
+    "after the long test", "before the morning class", "with all their friends"
+]
 
-    # Group valid sentences by target word
+# Combinatorial components for B2-C1
+SUBJECTS_B2_C1 = [
+    "We", "They", "Scholars", "Researchers", "Scientists", "Academics",
+    "Investigators", "The panel", "The committee", "The team", "Our faculty"
+]
+
+ADVERBIALS_B2_C1 = [
+    "today", "this semester", "each academic year", "during recent studies",
+    "in international journals", "across major disciplines", "with profound dedication",
+    "under rigorous scrutiny", "with utmost diligence", "through meticulous research",
+    "in subsequent publications", "through systematic observation", "with absolute clarity",
+    "across academic departments", "during the preliminary conference", "without hesitation",
+    "for peer review", "with exceptional competence"
+]
+
+def generate_pool_a1_b1_for_category(category: str, required_count: int, seen_sentences: set[str]) -> list[dict[str, str]]:
+    """Generates a certified pool of unique, valid CEFR A1-B1 sentences for a category."""
+    frames = CATEGORY_FRAMES_A1_B1[category]
     pools_by_target: dict[str, list[dict[str, str]]] = defaultdict(list)
+
     for target, template in frames:
-        for subj in all_subjects:
-            for adv in all_advs:
+        for subj in SUBJECTS_A1_B1:
+            for adv in ADVERBIALS_A1_B1:
                 cand = template.replace("{subj}", subj).replace("{adv}", adv) + "."
                 words = cand[:-1].split()
                 if 8 <= len(words) <= 11:
-                    valid, _ = validate_sentence(cand, target, seen_sentences)
+                    valid, _ = validate_a1_b1_sentence(cand, target, seen_sentences)
                     if valid:
                         seen_sentences.add(cand.lower())
-                        pools_by_target[target].append({"target_word": target, "text": cand})
+                        pools_by_target[target].append({
+                            "target_word": target,
+                            "text": cand,
+                            "difficulty_level": "A1-B1"
+                        })
 
-    # Round-robin selection across targets for balanced distribution
+    pool: list[dict[str, str]] = []
+    targets = list(pools_by_target.keys())
+    while len(pool) < required_count:
+        added_in_round = False
+        for t in targets:
+            if pools_by_target[t] and len(pool) < required_count:
+                pool.append(pools_by_target[t].pop(0))
+                added_in_round = True
+        if not added_in_round:
+            break
+
+    return pool
+
+def generate_pool_b2_c1_for_category(category: str, required_count: int, seen_sentences: set[str]) -> list[dict[str, str]]:
+    """Generates a certified pool of unique, valid CEFR B2-C1 academic sentences for a category."""
+    frames = CATEGORY_FRAMES_B2_C1[category]
+    pools_by_target: dict[str, list[dict[str, str]]] = defaultdict(list)
+
+    for target, template in frames:
+        for subj in SUBJECTS_B2_C1:
+            for adv in ADVERBIALS_B2_C1:
+                cand = template.replace("{subj}", subj).replace("{adv}", adv) + "."
+                words = cand[:-1].split()
+                if 8 <= len(words) <= 11:
+                    valid, _ = validate_b2_c1_sentence(cand, target, seen_sentences)
+                    if valid:
+                        seen_sentences.add(cand.lower())
+                        pools_by_target[target].append({
+                            "target_word": target,
+                            "text": cand,
+                            "difficulty_level": "B2-C1"
+                        })
+
     pool: list[dict[str, str]] = []
     targets = list(pools_by_target.keys())
     while len(pool) < required_count:
@@ -378,36 +571,60 @@ def generate_master_corpus(
     output_file: str = "master_corpus_script.json"
 ) -> dict[str, Any]:
     total_speakers = num_students + num_pilots
-    print(f"🔄 Procedurally generating {total_speakers * 60:,} sentences across 5 categories for {num_students} students + {num_pilots} pilot testers...")
-    seen_sentences: set[str] = set()
-    sentences_per_category = total_speakers * 12 # 50 * 12 = 600 per category
+    print(f"🔄 Procedurally generating {total_speakers * 60:,} sentences across 5 categories...")
+    print(f"   • Main study: {num_students} students x 60 sentences (strictly CEFR A1-B1)")
+    print(f"   • Pilot testers: {num_pilots} students x 60 sentences (50% A1-B1, 50% B2-C1 for university testing)")
 
-    category_pools: dict[str, list[dict[str, str]]] = {}
+    seen_sentences: set[str] = set()
+
+    # Requirements per category:
+    # Main cohort: num_students * 12 A1-B1 (45 * 12 = 540)
+    # Pilot cohort: num_pilots * 6 A1-B1 (5 * 6 = 30) + num_pilots * 6 B2-C1 (5 * 6 = 30)
+    a1_b1_needed_per_cat = (num_students * 12) + (num_pilots * 6)  # 570
+    b2_c1_needed_per_cat = num_pilots * 6                          # 30
+
+    a1_b1_pools: dict[str, list[dict[str, str]]] = {}
+    b2_c1_pools: dict[str, list[dict[str, str]]] = {}
+
     for cat in CATEGORIES:
-        pool = generate_pool_for_category(cat, sentences_per_category, seen_sentences)
-        if len(pool) < sentences_per_category:
-            raise RuntimeError(f"Could not generate enough sentences for {cat}: got {len(pool)}/{sentences_per_category}")
-        random.shuffle(pool)
-        category_pools[cat] = pool
-        print(f"  ✓ {cat}: {len(pool)} certified sentences")
+        pool_a1 = generate_pool_a1_b1_for_category(cat, a1_b1_needed_per_cat, seen_sentences)
+        if len(pool_a1) < a1_b1_needed_per_cat:
+            raise RuntimeError(f"Could not generate enough A1-B1 sentences for {cat}: got {len(pool_a1)}/{a1_b1_needed_per_cat}")
+        random.shuffle(pool_a1)
+        a1_b1_pools[cat] = pool_a1
+
+        pool_b2 = generate_pool_b2_c1_for_category(cat, b2_c1_needed_per_cat, seen_sentences)
+        if len(pool_b2) < b2_c1_needed_per_cat:
+            raise RuntimeError(f"Could not generate enough B2-C1 sentences for {cat}: got {len(pool_b2)}/{b2_c1_needed_per_cat}")
+        random.shuffle(pool_b2)
+        b2_c1_pools[cat] = pool_b2
+
+        print(f"  ✓ {cat}: {len(pool_a1)} A1-B1 + {len(pool_b2)} B2-C1 certified sentences")
 
     speakers_data: dict[str, Any] = {}
     prompt_counter = 0
 
-    # Helper to generate 6 blocks of 10 interleaved prompts for a speaker
-    def build_speaker_blocks(spk_id: str) -> list[dict[str, Any]]:
+    def build_speaker_blocks(spk_id: str, is_pilot: bool) -> list[dict[str, Any]]:
         nonlocal prompt_counter
         blocks = []
         for block_num in range(1, 7):
             block_prompts = []
             for cat in CATEGORIES:
-                # Pop 2 sentences from each category (total 10 prompts per block)
-                p1 = category_pools[cat].pop(0)
-                p2 = category_pools[cat].pop(0)
-                block_prompts.append((cat, p1))
-                block_prompts.append((cat, p2))
+                if is_pilot:
+                    # In each block for pilot: 1 A1-B1 prompt + 1 B2-C1 prompt per category (10 prompts total)
+                    # Across 6 blocks: 30 A1-B1 + 30 B2-C1 = exactly 50% B2-C1 difficulty
+                    p_a1 = a1_b1_pools[cat].pop(0)
+                    p_b2 = b2_c1_pools[cat].pop(0)
+                    block_prompts.append((cat, p_a1))
+                    block_prompts.append((cat, p_b2))
+                else:
+                    # Main cohort: 2 A1-B1 prompts per category (10 prompts total)
+                    p1 = a1_b1_pools[cat].pop(0)
+                    p2 = a1_b1_pools[cat].pop(0)
+                    block_prompts.append((cat, p1))
+                    block_prompts.append((cat, p2))
 
-            # Shuffle block to prevent phonetic priming
+            # Deterministic pseudo-random shuffle to prevent phonetic priming
             random.seed(f"{spk_id}_B{block_num}")
             random.shuffle(block_prompts)
 
@@ -418,6 +635,7 @@ def generate_master_corpus(
                     "prompt_id": f"P_{prompt_counter:04d}",
                     "category": cat,
                     "target_word": item["target_word"],
+                    "difficulty_level": item["difficulty_level"],
                     "text": item["text"]
                 })
 
@@ -439,10 +657,10 @@ def generate_master_corpus(
             "grade": grade,
             "region": region,
             "is_pilot": False,
-            "blocks": build_speaker_blocks(spk_id)
+            "blocks": build_speaker_blocks(spk_id, is_pilot=False)
         }
 
-    # 2. Generate 5 Pilot Test Speakers
+    # 2. Generate 5 Pilot Test Speakers (With 50% B2-C1 difficulty)
     pilot_grades = [10, 10, 11, 11, 12]
     pilot_genders = ["F", "M", "F", "M", "F"]
     for p in range(1, num_pilots + 1):
@@ -456,7 +674,7 @@ def generate_master_corpus(
             "grade": grade,
             "region": region,
             "is_pilot": True,
-            "blocks": build_speaker_blocks(spk_id)
+            "blocks": build_speaker_blocks(spk_id, is_pilot=True)
         }
 
     corpus = {"speakers": speakers_data}
@@ -466,19 +684,36 @@ def generate_master_corpus(
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(corpus, f, indent=2, ensure_ascii=False)
 
+    # Sync with web pipeline data directory if present
+    frontend_data_path = Path("Recording_pipeline/src/data/master_corpus_script.json")
+    if frontend_data_path.parent.exists():
+        with open(frontend_data_path, "w", encoding="utf-8") as f:
+            json.dump(corpus, f, indent=2, ensure_ascii=False)
+        print(f"  ✓ Automatically synced to frontend: {frontend_data_path}")
+
     main_speakers = [s for s in speakers_data.values() if not s.get("is_pilot")]
     pilot_speakers = [s for s in speakers_data.values() if s.get("is_pilot")]
 
-    print("\n" + "=" * 65)
-    print(f"🎉 MASTER CORPUS SUCCESSFULLY GENERATED!")
-    print(f"• Total Speakers: {len(speakers_data)} ({len(main_speakers)} Main Study + {len(pilot_speakers)} Pilot Testers)")
-    print(f"• Main Cohort: Grade 10 (15) | Grade 11 (15) | Grade 12 (15)")
-    print(f"• Pilot Testers: SPK_PILOT_001 to SPK_PILOT_{num_pilots:03d}")
-    print(f"• Total Prompts: {prompt_counter:,} (60 per speaker across 6 blocks)")
-    print(f"• Unique Sentences: {len(seen_sentences):,} (100% unique, zero overlap)")
+    # Calculate pilot B2-C1 statistics
+    pilot_b2_count = sum(
+        1 for s in pilot_speakers
+        for b in s["blocks"]
+        for p in b["prompts"]
+        if p["difficulty_level"] == "B2-C1"
+    )
+    pilot_total_prompts = sum(
+        len(b["prompts"]) for s in pilot_speakers for b in s["blocks"]
+    )
+
+    print("\n" + "=" * 70)
+    print(f"🎉 MASTER CORPUS SUCCESSFULLY GENERATED & CERTIFIED!")
+    print(f"• Total Speakers: {len(speakers_data)} ({len(main_speakers)} Main Cohort + {len(pilot_speakers)} Pilot Testers)")
+    print(f"• Main Study Cohort: 45 Students (2,700 sentences, 100% CEFR A1-B1)")
+    print(f"• Pilot Tester Cohort: 5 Students (300 sentences: {pilot_b2_count}/{pilot_total_prompts} [{pilot_b2_count/pilot_total_prompts*100:.0f}%] B2-C1 Academic Level)")
+    print(f"• Total Unique Prompts: {prompt_counter:,} (100% unique, 0% lexical overlap)")
     print(f"• Categories: 5 balanced categories (12 sentences/speaker, 2/block)")
     print(f"• Output File: {out_path.resolve()}")
-    print("=" * 65 + "\n")
+    print("=" * 70 + "\n")
     return corpus
 
 def main():

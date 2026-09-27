@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import type { SpeakerProfile } from "../config/speakerSession";
+import { MASTER_CORPUS } from "../data/prompts";
 
 interface SpeakerSetupScreenProps {
   initialProfile: SpeakerProfile;
@@ -13,11 +14,35 @@ export function SpeakerSetupScreen({ initialProfile, onSave }: SpeakerSetupScree
   const [region, setRegion] = useState(initialProfile.region);
   const [blockId, setBlockId] = useState(initialProfile.blockId);
 
+  const cleanId = speakerId.trim().toUpperCase();
+  const isValidFormat = /^SPK_[A-Z0-9_-]{3,64}$/.test(cleanId);
+  const knownProfile = (MASTER_CORPUS?.speakers as Record<string, any> | undefined)?.[cleanId] as {
+    gender?: "F" | "M";
+    grade?: 10 | 11 | 12;
+    region?: string;
+    is_pilot?: boolean;
+  } | undefined;
+
+  // Auto-sync demographic defaults when a known registered ID is entered
+  useEffect(() => {
+    if (knownProfile) {
+      if (knownProfile.gender === "F" || knownProfile.gender === "M") {
+        setGender(knownProfile.gender);
+      }
+      if (knownProfile.grade === 10 || knownProfile.grade === 11 || knownProfile.grade === 12) {
+        setGrade(knownProfile.grade);
+      }
+      if (knownProfile.region) {
+        setRegion(knownProfile.region);
+      }
+    }
+  }, [cleanId]);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const cleanId = speakerId.trim().toUpperCase();
+    if (!isValidFormat) return;
     onSave({
-      speakerId: cleanId || "SPK_001",
+      speakerId: cleanId,
       gender,
       grade,
       region: region.trim() || "North",
@@ -25,56 +50,86 @@ export function SpeakerSetupScreen({ initialProfile, onSave }: SpeakerSetupScree
     });
   };
 
-  // Pilot testing speakers (5) and main study cohort speakers (45)
-  const pilotSpeakers = [
-    "SPK_PILOT_001",
-    "SPK_PILOT_002",
-    "SPK_PILOT_003",
-    "SPK_PILOT_004",
-    "SPK_PILOT_005"
-  ];
-  const studySpeakers = Array.from({ length: 45 }, (_, i) => `SPK_${String(i + 1).padStart(3, "0")}`);
-  const allKnownSpeakers = [...pilotSpeakers, ...studySpeakers];
-
   return (
     <section className="screen hero">
       <div className="hero__icon" aria-hidden="true"><span /></div>
       <p className="eyebrow">Participant Setup</p>
       <h1>Session Configuration</h1>
-      <p>Configure the student participant profile before beginning audio calibration.</p>
+      <p>Please enter your assigned Participant ID to load your recording session.</p>
 
       <form className="speaker-setup" onSubmit={handleSubmit}>
         <div className="form-group">
-          <label htmlFor="speaker-select">Participant ID</label>
-          <div className="form-row">
-            <select
-              id="speaker-select"
-              value={allKnownSpeakers.includes(speakerId) ? speakerId : "custom"}
-              onChange={(e) => {
-                if (e.target.value !== "custom") setSpeakerId(e.target.value);
-              }}
+          <label htmlFor="speaker-id-input">
+            Participant ID <span style={{ color: "#d95252" }}>*</span>
+          </label>
+          <input
+            id="speaker-id-input"
+            type="text"
+            value={speakerId}
+            placeholder="e.g. SPK_001 or SPK_PILOT_001"
+            onChange={(e) => setSpeakerId(e.target.value.toUpperCase())}
+            required
+            autoFocus
+            style={{
+              borderColor: cleanId && !isValidFormat ? "#d95252" : undefined,
+              letterSpacing: "0.5px",
+              fontWeight: 600
+            }}
+          />
+
+          {cleanId && !isValidFormat && (
+            <div style={{ fontSize: "0.8rem", color: "#d95252", marginTop: "2px" }}>
+              ⚠️ ID must start with <strong>SPK_</strong> (e.g. <code>SPK_001</code> or <code>SPK_PILOT_001</code>)
+            </div>
+          )}
+
+          {isValidFormat && knownProfile && (
+            <div style={{ fontSize: "0.8rem", color: "#166534", marginTop: "2px", display: "flex", alignItems: "center", gap: "4px" }}>
+              <span>✓ Verified {knownProfile.is_pilot ? "Pilot Tester" : "Participant"}:</span>
+              <strong>Grade {knownProfile.grade}, {knownProfile.gender === "F" ? "Female" : "Male"}</strong>
+            </div>
+          )}
+
+          {isValidFormat && !knownProfile && (
+            <div style={{ fontSize: "0.8rem", color: "#1e40af", marginTop: "2px" }}>
+              ℹ️ Custom Participant ID recognized (using default prompt script)
+            </div>
+          )}
+
+          <div style={{ marginTop: "6px", display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap" }}>
+            <span style={{ fontSize: "0.75rem", color: "var(--ink-muted)" }}>Quick fill:</span>
+            <button
+              type="button"
+              className="button button--secondary"
+              style={{ padding: "2px 8px", fontSize: "0.75rem", minHeight: "unset" }}
+              onClick={() => setSpeakerId("SPK_PILOT_001")}
             >
-              <optgroup label="🧪 Pilot / Demo Testers (5 Speakers)">
-                {pilotSpeakers.map((id) => (
-                  <option key={id} value={id}>{id} (Pilot Demo)</option>
-                ))}
-              </optgroup>
-              <optgroup label="🎓 Main Cohort Participants (45 Students)">
-                {studySpeakers.map((id) => (
-                  <option key={id} value={id}>{id}</option>
-                ))}
-              </optgroup>
-              <option value="custom">Custom ID...</option>
-            </select>
-            {!allKnownSpeakers.includes(speakerId) && (
-              <input
-                type="text"
-                value={speakerId}
-                placeholder="SPK_001"
-                onChange={(e) => setSpeakerId(e.target.value)}
-                required
-              />
-            )}
+              SPK_PILOT_001 (Pilot)
+            </button>
+            <button
+              type="button"
+              className="button button--secondary"
+              style={{ padding: "2px 8px", fontSize: "0.75rem", minHeight: "unset" }}
+              onClick={() => setSpeakerId("SPK_001")}
+            >
+              SPK_001 (Gr 10)
+            </button>
+            <button
+              type="button"
+              className="button button--secondary"
+              style={{ padding: "2px 8px", fontSize: "0.75rem", minHeight: "unset" }}
+              onClick={() => setSpeakerId("SPK_016")}
+            >
+              SPK_016 (Gr 11)
+            </button>
+            <button
+              type="button"
+              className="button button--secondary"
+              style={{ padding: "2px 8px", fontSize: "0.75rem", minHeight: "unset" }}
+              onClick={() => setSpeakerId("SPK_031")}
+            >
+              SPK_031 (Gr 12)
+            </button>
           </div>
         </div>
 
@@ -136,7 +191,12 @@ export function SpeakerSetupScreen({ initialProfile, onSave }: SpeakerSetupScree
           <span aria-hidden="true">●</span> Cloud ingestion enabled. Audio will be committed to secure research storage.
         </div>
 
-        <button type="submit" className="button button--primary" style={{ marginTop: "12px" }}>
+        <button
+          type="submit"
+          className="button button--primary"
+          style={{ marginTop: "12px" }}
+          disabled={!isValidFormat}
+        >
           Confirm & Proceed to Microphone Setup
         </button>
       </form>

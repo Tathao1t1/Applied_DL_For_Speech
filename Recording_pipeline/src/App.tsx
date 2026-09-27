@@ -46,10 +46,10 @@ function renderScreen(recorder: ReturnType<typeof useBlockRecorder>) {
           <h1>Prepare for your recording session</h1>
           <p>
             Participant <strong>{recorder.speakerProfile.speakerId}</strong> will read 60 sentences in six blocks.
-            Each block contains 10 automatically paced sentences and lasts 2 minutes 10 seconds.
+            Each block contains 10 automatically paced sentences and lasts 1 minute 40 seconds (100 seconds).
           </p>
           <div className="privacy-note">
-            <span aria-hidden="true">●</span> Use your built-in or wired microphone in a quiet room.
+            <span aria-hidden="true">●</span> Use your built-in or wired microphone in a quiet room. Speak naturally without stress.
           </div>
           <div style={{ display: "flex", gap: "10px", marginTop: "16px" }}>
             <button className="button button--primary" onClick={() => void recorder.initializeMicrophone()}>
@@ -169,9 +169,15 @@ function renderScreen(recorder: ReturnType<typeof useBlockRecorder>) {
           </p>
           <h1>Read as naturally as possible</h1>
           <div className="student-instructions">
-            <p>Read each highlighted sentence once, using your normal voice and speaking pace.</p>
-            <p>If you finish early, wait quietly. During REST / STAY QUIET, do not speak.</p>
-            <p>The sentences advance automatically. Keep this page visible and do not refresh it.</p>
+            <p><strong>Natural Speaking:</strong> Read each highlighted sentence once, using your normal voice and speaking pace.</p>
+            <p><strong>No Exam Pressure:</strong> If you stumble, slip, or mispronounce a word, <em>do not worry and do not stop</em> — just keep reading. This is not a graded test.</p>
+            <p><strong>Pacing:</strong> Sentences advance automatically ({AUDIO_CONFIG.readPhaseSeconds}s read, {AUDIO_CONFIG.restPhaseSeconds}s rest). If you finish early, wait quietly.</p>
+          </div>
+          <div className="language-guidance-callout">
+            <span className="guidance-icon" aria-hidden="true">💡</span>
+            <div>
+              <strong>Lưu ý cho học sinh:</strong> Nếu em đọc vấp hoặc phát âm nhầm, <em>đừng dừng lại và đừng lo lắng</em> — hãy cứ tiếp tục đọc câu tiếp theo. Nghiên cứu cần ghi lại giọng đọc tự nhiên nhất của em!
+            </div>
           </div>
           <div
             className={`calibration-pass calibration-pass--${
@@ -196,7 +202,9 @@ function renderScreen(recorder: ReturnType<typeof useBlockRecorder>) {
               Change Settings
             </button>
           </div>
-          <p className="forced-pacing-note">No Next or Skip button · 8 seconds to read · 5 seconds to rest</p>
+          <p className="forced-pacing-note">
+            Auto-advancing · {AUDIO_CONFIG.readPhaseSeconds}s to read · {AUDIO_CONFIG.restPhaseSeconds}s to rest · {AUDIO_CONFIG.blockRecordingSeconds}s total
+          </p>
         </section>
       );
     case "RECORDING": {
@@ -217,11 +225,24 @@ function renderScreen(recorder: ReturnType<typeof useBlockRecorder>) {
           </div>
           <div className="teleprompter-meta">
             <span>Sentence {position.promptIndex + 1} of {AUDIO_CONFIG.promptsPerBlock}</span>
-            <span>{recorder.speakerProfile.speakerId} · Block {recorder.blockNumber} of {recorder.blockCount}</span>
+            <span>
+              {recorder.speakerProfile.speakerId} · Block {recorder.blockNumber} of {recorder.blockCount}
+              {recorder.attemptNumber > 1 ? ` (Attempt ${recorder.attemptNumber})` : ""}
+            </span>
           </div>
           <PromptList recorder={recorder} activeIndex={position.promptIndex} phase={position.phase} />
           <AudioMeter dbfs={recorder.meter.rmsDbfs} />
-          <p className="forced-pacing-note">Recording continuously — the next sentence starts automatically.</p>
+          <div className="teleprompter-footer">
+            <p className="forced-pacing-note">Recording continuously — the next sentence starts automatically.</p>
+            <button
+              type="button"
+              className="button button--emergency"
+              onClick={recorder.cancelAndRestartBlock}
+              title="Click if interrupted by coughing or loud noise"
+            >
+              ⚠️ Cough or Interruption? Cancel &amp; Restart Block
+            </button>
+          </div>
         </section>
       );
     }
@@ -264,18 +285,28 @@ function renderScreen(recorder: ReturnType<typeof useBlockRecorder>) {
           </button>
         </section>
       );
-    case "CAPTURE_ERROR":
+    case "CAPTURE_ERROR": {
+      const isInterruption =
+        recorder.errorMessage?.toLowerCase().includes("cough") ||
+        recorder.errorMessage?.toLowerCase().includes("interruption") ||
+        recorder.errorMessage?.toLowerCase().includes("stopped");
       return (
         <section className="screen screen--center">
-          <div className="error-symbol" aria-hidden="true">!</div>
-          <p className="eyebrow">Block interrupted</p>
-          <h1>Restart this block</h1>
+          <div className="error-symbol" aria-hidden="true">{isInterruption ? "☕" : "!"}</div>
+          <p className="eyebrow">{isInterruption ? "Break / Interruption" : "Block interrupted"}</p>
+          <h1>{isInterruption ? "Take a breath" : "Restart this block"}</h1>
           <p>{recorder.errorMessage}</p>
-          <button className="button button--primary" onClick={() => void recorder.retryCapture()}>
-            Restart Block {recorder.blockNumber}
-          </button>
+          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "10px", marginTop: "16px" }}>
+            <button className="button button--primary" onClick={recorder.prepareRetry}>
+              Prepare Block {recorder.blockNumber} (Attempt {recorder.attemptNumber + 1})
+            </button>
+            <button className="button button--secondary" onClick={() => void recorder.retryCapture()}>
+              Restart Recording Immediately
+            </button>
+          </div>
         </section>
       );
+    }
     case "COMPLETE":
       return (
         <section className="screen screen--center">

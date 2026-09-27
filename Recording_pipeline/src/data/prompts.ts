@@ -4,6 +4,7 @@ export interface Prompt {
   promptId: string;
   category: string;
   targetWord?: string;
+  difficultyLevel?: "A1-B1" | "B2-C1";
   text: string;
 }
 
@@ -11,6 +12,7 @@ export interface MasterCorpusPrompt {
   prompt_id: string;
   category: string;
   target_word?: string;
+  difficulty_level?: "A1-B1" | "B2-C1";
   text: string;
 }
 
@@ -57,6 +59,7 @@ export function getPromptsForSpeakerAndBlock(
         promptId: p.prompt_id,
         category: p.category,
         targetWord: p.target_word,
+        difficultyLevel: p.difficulty_level,
         text: p.text
       }));
     }

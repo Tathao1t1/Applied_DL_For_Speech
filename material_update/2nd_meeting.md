@@ -52,10 +52,13 @@ The 3,000-sentence corpus (`master_corpus_script.json`) strictly isolates 5 core
 | **5. Tense/Lax Vowels** | `/iː/` vs `/ɪ/`, `/æ/` vs `/ɛ/` | `sheep`/`ship`, `seat`/`sit`, `heat`/`hit`, `pan`/`pen`, `man`/`men` | 540 | 60 | 600 | Minimal pairs neutralized into intermediate single monophthong. |
 
 ### Linguistic & Acoustic Gates Enforced:
-1. **Lexical Gate:** CEFR A1–B1 vocabulary only (ensures students focus on pronunciation rather than decoding unknown words).
-2. **Structural Gate:** Strictly 8 to 11 words per sentence, zero internal punctuation, ends with a period.
+1. **Lexical Gate & Proficiency Stratification:**
+   - **Main Cohort (45 High School Students):** Strictly CEFR A1–B1 carrier vocabulary (ensures high school participants focus entirely on pronunciation without decoding lexical barriers).
+   - **Pilot Cohort (5 University Testers):** **50% elevated to CEFR B2–C1 academic vocabulary** (30 sentences A1–B1 + 30 sentences B2–C1 per speaker, perfectly interleaved as 5 A1–B1 and 5 B2–C1 per block). Targets advanced academic vocabulary (`hypothesis`, `thorough`, `distinguish`, `precision`, `abstract`, `construct`, `perceive`, `implicit`) to rigorously test acoustic model heads on university-level phonetic contexts.
+2. **Structural Gate:** Strictly 8 to 11 words per sentence, zero internal punctuation (no commas, semicolons, dashes), ends with a period.
 3. **Acoustic Homorganic Consonant Gate:** Target codas are never followed by a consonant sharing the same place of articulation (e.g. alveolar stop followed by alveolar stop), preventing coarticulatory assimilation that distorts forced alignment.
-4. **Block Interleaving:** Each block contains exactly 2 sentences per category, pseudo-randomized with deterministic seeds to prevent phonetic priming and vocal fatigue.
+4. **Block Interleaving:** Each block contains exactly 2 sentences per category (for pilot testers: exactly 1 A1–B1 and 1 B2–C1 per category), pseudo-randomized with deterministic seeds to prevent phonetic priming and vocal fatigue.
+5. **Zero Lexical Overlap:** 100% unique sentences across all 3,000 sentences (0 duplicates).
 
 ---
 
@@ -119,6 +122,20 @@ Since data collection is conducted **100% online/remotely** (without in-person f
 4. **Pre-Study Validation with 5 Pilot Testers:**
    - The 5 pilot profiles (`SPK_PILOT_001`–`SPK_PILOT_005`) will be tested first on rural home networks and varied consumer devices to identify any edge-case failures.
 
+### C. Handling Voice Slips, Coughs & Interruptions (3-Tier Speech Science Framework)
+To prevent the **Hawthorne / Hyper-articulation Bias** (where participants rehearse and re-record individual sentences until unnaturally perfect, destroying the natural L1-to-L2 transfer patterns we study), we enforce a rigorous 3-tier protocol:
+1. **Tier 1: Pre-Session Psychological De-Biasing (Protocol Level):**
+   - Both in onboarding and on the `READY` screen, students receive prominent bilingual guidance:
+     > *"Nếu em bị đọc vấp, trượt giọng hoặc phát âm nhầm, **đừng dừng lại và đừng lo lắng** — hãy cứ tiếp tục đọc câu tiếp theo. Nghiên cứu cần giọng đọc tự nhiên nhất của em, đây **không phải** là bài kiểm tra chấm điểm."*
+   - Explicitly normalizing slips eliminates the impulse to self-correct or abort over minor pronunciation errors.
+2. **Tier 2: The "High-Friction" Architectural Rule (Block-Level Retry Only):**
+   - Sentences are captured in **continuous 100-second blocks (10 sentences $\times$ 10s)** with **no sentence-level re-recording button**.
+   - Students cannot cherry-pick individual sentences. If a severe disruption occurs (violent coughing fit, sudden phone ringing), an unobtrusive **`⚠️ Cough or Interruption? Cancel & Restart Block`** button aborts the block safely and returns them to a calm preparation screen (`attemptNumber + 1`).
+   - The friction of re-reading all 10 sentences ensures this escape hatch is reserved solely for genuine emergencies.
+3. **Tier 3: Downstream Forced-Alignment Pruning (Phase 4):**
+   - Because all sentence millisecond bounds are recorded in metadata, downstream processing uses **Montreal Forced Aligner (MFA)** acoustic log-likelihood scores and VAD.
+   - If a student clears their throat or coughs during one sentence, MFA confidence drops for that specific 10-second prompt. The pipeline **selectively prunes only that corrupted prompt** while preserving the remaining 59 pristine sentences for that speaker.
+
 ---
 
 ## 7. Key Questions & Decisions for Advisor
@@ -131,5 +148,6 @@ Since data collection is conducted **100% online/remotely** (without in-person f
    - Can the lab provision a dedicated GCP project under the university’s billing account (with a $10–$20 budget alert cap), or should we submit for Google Cloud Education Research Credits?
 4. **Pilot Alignment Verification (MFA Sanity Check):**
    - After collecting the 5 remote pilot testers (`SPK_PILOT_001`–`SPK_PILOT_005`), does the advisor recommend running a preliminary forced-alignment pass (Montreal Forced Aligner) to verify phone boundary alignment on uncurated consumer microphones before deploying the full 45-student cohort?
-5. **Acoustic Re-Recording Threshold:**
-   - If an online submission exhibits occasional background impulse noise (e.g. distant dog bark or motorbike pass) despite passing SNR checks, what criteria should trigger an automated re-recording request vs manual audio trimming?
+5. **Handling Occasional Acoustic Slips vs Re-recording:**
+   - We have implemented a 3-tier strategy (Instruction framing $\to$ Block-level emergency abort $\to$ Downstream MFA confidence filtering). Does the advisor approve our policy of dropping individual corrupted sentence tokens downstream via MFA rather than allowing sentence-level retries during recording?
+

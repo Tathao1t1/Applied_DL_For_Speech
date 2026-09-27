@@ -334,6 +334,21 @@ export function useBlockRecorder() {
     if (audioBlob && metadata) await saveBlock(audioBlob, metadata, metadata.block_index - 1);
   }, [audioBlob, metadata, saveBlock]);
 
+  const cancelAndRestartBlock = useCallback(() => {
+    if (stateRef.current === "RECORDING") {
+      engine.abortCapture("Recording was stopped due to a cough or interruption. Take a moment to drink water or clear your throat, then prepare to restart.");
+    }
+  }, [engine]);
+
+  const prepareRetry = useCallback(() => {
+    setAttemptNumber((prev) => prev + 1);
+    setElapsedMs(0);
+    setAudioBlob(null);
+    setMetadata(null);
+    setErrorMessage(null);
+    setState("READY");
+  }, []);
+
   const position = useMemo(() => positionAt(elapsedMs), [elapsedMs]);
   return {
     state,
@@ -359,6 +374,8 @@ export function useBlockRecorder() {
     startBlock,
     startNextBlock,
     retryCapture,
-    retryUpload
+    retryUpload,
+    cancelAndRestartBlock,
+    prepareRetry
   };
 }
