@@ -144,7 +144,7 @@ def clean_root_uuid_files(remote_dest: str) -> None:
 
 def run_sync_cycle(deploy_dir: Path, cache_dir: Path, organized_dir: Path, remote_dest: str) -> None:
     export_docker_recordings(deploy_dir, cache_dir)
-    organized_recordings(cache_dir, organized_dir)
+    organize_recordings(cache_dir, organized_dir)
     sync_to_rclone(organized_dir, remote_dest)
 
 
