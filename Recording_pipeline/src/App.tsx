@@ -3,7 +3,7 @@ import { AudioMeter } from "./components/AudioMeter";
 import { CalibrationProgress } from "./components/CalibrationProgress";
 import { InstructionScreen } from "./components/InstructionScreen";
 import { SpeakerSetupScreen } from "./components/SpeakerSetupScreen";
-import { AUDIO_CONFIG } from "./config/audioConfig";
+import { AUDIO_CONFIG, SPEECH_CALIBRATION_PHRASE } from "./config/audioConfig";
 import { useBlockRecorder } from "./hooks/useBlockRecorder";
 
 export default function App() {
@@ -153,7 +153,7 @@ function renderScreen(recorder: ReturnType<typeof useBlockRecorder>) {
           <p className="eyebrow">Kiểm tra Micro 2 / 2</p>
           <h1>Kiểm tra âm lượng giọng đọc</h1>
           <p>Khi bấm bắt đầu, em hãy đọc to rõ câu văn dưới đây bằng giọng đọc tự nhiên hằng ngày:</p>
-          <blockquote>{"The quick brown fox jumps over the lazy dog."}</blockquote>
+          <blockquote>{SPEECH_CALIBRATION_PHRASE}</blockquote>
           {recorder.noiseCalibration?.qcClass === "WARNING" ? (
             <div className="calibration-warning">Kiểm tra phòng: Đạt yêu cầu (có tiếng ồn nền nhẹ, vẫn hợp lệ).</div>
           ) : (
@@ -170,7 +170,7 @@ function renderScreen(recorder: ReturnType<typeof useBlockRecorder>) {
           <div className="listening-orb listening-orb--voice" aria-hidden="true" />
           <p className="eyebrow">Đang kiểm tra giọng đọc</p>
           <h1>Đọc tự nhiên câu này:</h1>
-          <blockquote>{"The quick brown fox jumps over the lazy dog."}</blockquote>
+          <blockquote>{SPEECH_CALIBRATION_PHRASE}</blockquote>
           <CalibrationProgress durationSeconds={AUDIO_CONFIG.speechCalibrationSeconds} />
           <AudioMeter dbfs={recorder.meter.rmsDbfs} />
         </section>

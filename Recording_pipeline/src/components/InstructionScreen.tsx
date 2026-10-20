@@ -1,3 +1,4 @@
+import { SPEECH_CALIBRATION_PHRASE } from "../config/audioConfig";
 import type { SpeakerProfile } from "../config/speakerSession";
 
 interface InstructionScreenProps {
@@ -52,7 +53,7 @@ export function InstructionScreen({ speakerProfile, onProceed, onBack }: Instruc
           </div>
           <ul style={{ margin: "4px 0 0 12px", paddingLeft: "14px", fontSize: "0.88rem", color: "var(--muted)", lineHeight: 1.55 }}>
             <li><strong>Kiểm tra phòng (Room Check - 5 giây):</strong> Em ngồi yên lặng tuyệt đối trong 5 giây để đo tiếng ồn xung quanh. <em>(Nếu phòng đã yên tĩnh nhưng máy báo ồn nhẹ, em có thể bấm "Tiếp tục với cảnh báo" để qua bước sau).</em></li>
-            <li><strong>Kiểm tra giọng (Voice Check - 5 giây):</strong> Đọc câu mẫu <em>"The quick brown fox jumps over the lazy dog"</em> bằng giọng bình thường của em để cân chỉnh âm lượng micro.</li>
+            <li><strong>Kiểm tra giọng (Voice Check - 5 giây):</strong> Đọc câu mẫu <em>"{SPEECH_CALIBRATION_PHRASE}"</em> bằng giọng bình thường của em để cân chỉnh âm lượng micro.</li>
           </ul>
         </div>
 

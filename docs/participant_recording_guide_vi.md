@@ -83,7 +83,7 @@
 ### 📍 BƯỚC 5: Kiểm tra âm lượng giọng đọc - 5 Giây (`VOICE_CHECK`)
 1. Màn hình hiện tiêu đề: **"Kiểm tra Micro 2 / 2: Kiểm tra âm lượng giọng đọc"**.
 2. Trên màn hình có câu mẫu:  
-   > *"The quick brown fox jumps over the lazy dog."*
+   > *"I'm practicing speaking English by participating in a research project."*
 3. Bấm nút: **"Bắt Đầu 5 Giây Kiểm Tra Giọng"**.
 4. **Em đọc to, rõ ràng câu văn tiếng Anh trên một lần bằng giọng đọc bình thường.**
 5. **Kết quả:**

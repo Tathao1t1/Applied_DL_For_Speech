@@ -29,7 +29,7 @@ export const AUDIO_CONFIG = {
 } as const;
 
 export const SPEECH_CALIBRATION_PHRASE =
-  "The quick brown fox jumps over the lazy dog.";
+  "I'm practicing speaking English by participating in a research project.";
 
 export const REQUESTED_AUDIO_CONSTRAINTS: MediaTrackConstraints = {
   channelCount: 1,
