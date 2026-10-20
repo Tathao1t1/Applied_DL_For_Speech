@@ -33,6 +33,7 @@ const EMPTY_METER: AudioMetrics = {
 
 export type BlockRecorderState =
   | "SPEAKER_SETUP"
+  | "INSTRUCTIONS"
   | "MIC_SETUP"
   | "ROOM_CHECK_READY"
   | "ROOM_CHECKING"
@@ -151,12 +152,29 @@ export function useBlockRecorder() {
     setSpeakerProfile(profile);
     saveSpeakerProfile(profile);
     setBlockIndex(profile.blockId - 1);
+    setState("INSTRUCTIONS");
+  }, []);
+
+  const proceedToMicSetup = useCallback(() => {
     setState("MIC_SETUP");
+  }, []);
+
+  const showInstructions = useCallback(() => {
+    setState("INSTRUCTIONS");
   }, []);
 
   const editSpeakerProfile = useCallback(() => {
     setState("SPEAKER_SETUP");
   }, []);
+
+  const proceedWithNoiseWarning = useCallback(() => {
+    if (!noiseCalibration) return;
+    setNoiseCalibration({
+      ...noiseCalibration,
+      qcClass: "WARNING",
+    });
+    setState("VOICE_CHECK_READY");
+  }, [noiseCalibration]);
 
   const initializeMicrophone = useCallback(async () => {
     setErrorMessage(null);
@@ -366,6 +384,9 @@ export function useBlockRecorder() {
     errorMessage,
     updateSpeakerProfile,
     editSpeakerProfile,
+    proceedToMicSetup,
+    showInstructions,
+    proceedWithNoiseWarning,
     initializeMicrophone,
     startRoomCheck,
     startVoiceCheck,

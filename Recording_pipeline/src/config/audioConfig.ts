@@ -9,12 +9,13 @@ export const AUDIO_CONFIG = {
   silenceCalibrationSeconds: 5,
   silenceWarmupSeconds: 0.5,
   speechCalibrationSeconds: 5,
-  silencePassDbfs: -45,
-  silenceFailDbfs: -40,
-  snrPassDb: 20,
-  snrMinimumDb: 15,
-  minimumSpeechRmsDbfs: -35,
-  vadMarginDb: 10,
+  // --- EMPIRICAL CALIBRATION GATES (OPTIMIZED FOR HOME & SCHOOL UX) ---
+  silencePassDbfs: -40,          // < -40 dBFS: PASS (quiet room)
+  silenceFailDbfs: -32,          // -40 to -32 dBFS: WARNING (usable ambient noise, fan/street)
+  snrPassDb: 15,                 // >= 15 dB: PASS (clean speech SNR)
+  snrMinimumDb: 10,              // 10 to 15 dB: WARNING (MFA/Wav2Vec2 robust floor), < 10 dB: FAIL
+  minimumSpeechRmsDbfs: -42,     // Accommodate softer/shy student voices (was -35 dBFS)
+  vadMarginDb: 8,                // 8 dB above noise floor to detect speech energy
   vadFrameMilliseconds: 20,
   nearClipAmplitude: 0.99,
   clippingThresholdDbfs: -1.0,

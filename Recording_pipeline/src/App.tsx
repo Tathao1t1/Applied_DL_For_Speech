@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { AudioMeter } from "./components/AudioMeter";
 import { CalibrationProgress } from "./components/CalibrationProgress";
+import { InstructionScreen } from "./components/InstructionScreen";
 import { SpeakerSetupScreen } from "./components/SpeakerSetupScreen";
 import { AUDIO_CONFIG } from "./config/audioConfig";
 import { useBlockRecorder } from "./hooks/useBlockRecorder";
@@ -14,17 +15,29 @@ export default function App() {
         <div>
           <strong>Research Recorder</strong>
           <span>
-            {recorder.state !== "SPEAKER_SETUP"
+            {recorder.state !== "SPEAKER_SETUP" && recorder.state !== "INSTRUCTIONS"
               ? `${recorder.speakerProfile.speakerId} (${recorder.speakerProfile.gender}, ${recorder.speakerProfile.region})`
               : "Autonomous pronunciation study"}
           </span>
         </div>
-        {recorder.state !== "SPEAKER_SETUP" && (
-          <div className="block-count">Block {recorder.blockNumber} of {recorder.blockCount}</div>
-        )}
+        <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: "8px" }}>
+          {recorder.state !== "SPEAKER_SETUP" && (
+            <button
+              type="button"
+              className="button button--secondary button--small"
+              style={{ minHeight: "32px", padding: "4px 10px", fontSize: "0.76rem", margin: 0, fontWeight: 700 }}
+              onClick={recorder.showInstructions}
+            >
+              📖 Hướng Dẫn
+            </button>
+          )}
+          {recorder.state !== "SPEAKER_SETUP" && recorder.state !== "INSTRUCTIONS" && (
+            <div className="block-count">Block {recorder.blockNumber} of {recorder.blockCount}</div>
+          )}
+        </div>
       </header>
       <div className="card block-card">{renderScreen(recorder)}</div>
-      <footer>Continuous native-rate Float32 capture · 10 sentences per block · Cloud Ingestion</footer>
+      <footer>Continuous native-rate Float32 capture · 10 sentences per block · Fulbright University Vietnam</footer>
     </main>
   );
 }
@@ -38,25 +51,36 @@ function renderScreen(recorder: ReturnType<typeof useBlockRecorder>) {
           onSave={recorder.updateSpeakerProfile}
         />
       );
+    case "INSTRUCTIONS":
+      return (
+        <InstructionScreen
+          speakerProfile={recorder.speakerProfile}
+          onProceed={recorder.proceedToMicSetup}
+          onBack={recorder.editSpeakerProfile}
+        />
+      );
     case "MIC_SETUP":
       return (
         <section className="screen hero">
           <div className="hero__icon" aria-hidden="true"><span /></div>
-          <p className="eyebrow">Microphone setup · {recorder.speakerProfile.speakerId}</p>
-          <h1>Prepare for your recording session</h1>
+          <p className="eyebrow">Cài đặt Micro · {recorder.speakerProfile.speakerId}</p>
+          <h1>Sẵn sàng cho phiên ghi âm</h1>
           <p>
-            Participant <strong>{recorder.speakerProfile.speakerId}</strong> will read 60 sentences in six blocks.
-            Each block contains 10 automatically paced sentences and lasts 1 minute 40 seconds (100 seconds).
+            Học sinh <strong>{recorder.speakerProfile.speakerId}</strong> sẽ đọc 60 câu chia làm 6 block.
+            Mỗi block gồm 10 câu đọc tự động và kéo dài 1 phút 40 giây (100 giây).
           </p>
           <div className="privacy-note">
-            <span aria-hidden="true">●</span> Use your built-in or wired microphone in a quiet room. Speak naturally without stress.
+            <span aria-hidden="true">●</span> Hãy đọc thật tự nhiên bằng giọng hằng ngày. Đọc vấp hoàn toàn không bị trừ điểm!
           </div>
-          <div style={{ display: "flex", gap: "10px", marginTop: "16px" }}>
+          <div style={{ display: "flex", gap: "10px", marginTop: "16px", flexWrap: "wrap", justifyContent: "center" }}>
             <button className="button button--primary" onClick={() => void recorder.initializeMicrophone()}>
-              Enable Microphone
+              Bật Micro & Bắt Đầu Đo Phòng
+            </button>
+            <button className="button button--secondary" onClick={recorder.showInstructions}>
+              📖 Xem Lại Hướng Dẫn
             </button>
             <button className="button button--secondary" onClick={recorder.editSpeakerProfile}>
-              Edit Participant
+              Đổi Mã Số
             </button>
           </div>
         </section>
@@ -64,13 +88,13 @@ function renderScreen(recorder: ReturnType<typeof useBlockRecorder>) {
     case "ROOM_CHECK_READY":
       return (
         <section className="screen screen--center calibration-screen">
-          <p className="eyebrow">Microphone check 1 of 2</p>
-          <h1>Check the room</h1>
-          <p>Stay completely quiet for five seconds. The result will appear automatically.</p>
+          <p className="eyebrow">Kiểm tra Micro 1 / 2</p>
+          <h1>Kiểm tra độ yên tĩnh của phòng</h1>
+          <p>Em hãy giữ yên lặng hoàn toàn trong 5 giây. Kết quả sẽ tự động hiển thị.</p>
           {recorder.errorMessage && <div className="calibration-warning">{recorder.errorMessage}</div>}
           <AudioMeter dbfs={recorder.meter.rmsDbfs} />
           <button className="button button--primary" onClick={() => void recorder.startRoomCheck()}>
-            Start 5-Second Room Check
+            Bắt Đầu 5 Giây Kiểm Tra Phòng
           </button>
         </section>
       );
@@ -78,45 +102,65 @@ function renderScreen(recorder: ReturnType<typeof useBlockRecorder>) {
       return (
         <section className="screen screen--center calibration-screen">
           <div className="listening-orb" aria-hidden="true" />
-          <p className="eyebrow">Room check in progress</p>
-          <h1>Stay quiet</h1>
+          <p className="eyebrow">Đang kiểm tra độ yên tĩnh</p>
+          <h1>Giữ yên lặng...</h1>
           <CalibrationProgress durationSeconds={AUDIO_CONFIG.silenceCalibrationSeconds} />
           <AudioMeter dbfs={recorder.meter.rmsDbfs} />
         </section>
       );
     case "ROOM_CHECK_FAILED": {
       const noSignal = recorder.noiseCalibration?.hardwareSignalFailure;
+      const noiseDbfs = recorder.noiseCalibration?.rmsDbfs;
+      const canProceedWithWarning = !noSignal && noiseDbfs !== undefined && noiseDbfs <= -26;
+
       return (
         <section className="screen screen--center calibration-screen">
           <div className="error-symbol" aria-hidden="true">!</div>
-          <p className="eyebrow">Room check · needs attention</p>
-          <h1>{noSignal ? "No microphone signal detected" : "The room is too noisy"}</h1>
+          <p className="eyebrow">Kiểm tra phòng · Cần chú ý</p>
+          <h1>{noSignal ? "Không phát hiện tín hiệu micro" : "Phòng có tiếng ồn nền"}</h1>
           <p>
             {noSignal
-              ? "Check that the microphone is connected and not muted."
-              : "Move to a quieter place, close doors or windows, and try again."}
+              ? "Vui lòng kiểm tra lại giắc cắm micro và đảm bảo micro không bị tắt tiếng."
+              : "Phòng đang có tiếng ồn (quạt, gió hoặc tiếng người). Em hãy tắt quạt thổi vào mic, đóng cửa sổ và thử lại."}
           </p>
-          <CalibrationReading label="Room level" value={recorder.noiseCalibration?.rmsDbfs} suffix="dBFS" />
-          <button className="button button--primary" onClick={recorder.retryCalibration}>
-            Try Room Check Again
-          </button>
+          <CalibrationReading label="Độ ồn phòng (Room level)" value={recorder.noiseCalibration?.rmsDbfs} suffix="dBFS" />
+          
+          <div style={{ display: "flex", flexDirection: "column", gap: "10px", width: "100%", maxWidth: "380px", marginTop: "12px" }}>
+            <button className="button button--primary" onClick={recorder.retryCalibration}>
+              Thử Đo Lại Tiếng Ồn (Try Again)
+            </button>
+            {canProceedWithWarning && (
+              <button
+                className="button button--secondary"
+                onClick={recorder.proceedWithNoiseWarning}
+                title="Bỏ qua cảnh báo tiếng ồn nhẹ và tiếp tục bước kiểm tra giọng"
+              >
+                Tiếp Tục Với Cảnh Báo Tiếng Ồn ⚠️
+              </button>
+            )}
+          </div>
+          {canProceedWithWarning && (
+            <p style={{ fontSize: "0.82rem", color: "var(--muted)", marginTop: "12px", maxWidth: "440px" }}>
+              💡 Nếu em đã ở nơi yên tĩnh nhất có thể và tắt quạt, em có thể bấm <strong>"Tiếp Tục Với Cảnh Báo"</strong> để sang bước kiểm tra giọng đọc.
+            </p>
+          )}
         </section>
       );
     }
     case "VOICE_CHECK_READY":
       return (
         <section className="screen screen--center calibration-screen">
-          <p className="eyebrow">Microphone check 2 of 2</p>
-          <h1>Check your speaking level</h1>
-          <p>When the check starts, read this sentence once in your normal voice:</p>
+          <p className="eyebrow">Kiểm tra Micro 2 / 2</p>
+          <h1>Kiểm tra âm lượng giọng đọc</h1>
+          <p>Khi bấm bắt đầu, em hãy đọc to rõ câu văn dưới đây bằng giọng đọc tự nhiên hằng ngày:</p>
           <blockquote>{"The quick brown fox jumps over the lazy dog."}</blockquote>
           {recorder.noiseCalibration?.qcClass === "WARNING" ? (
-            <div className="calibration-warning">Room check: usable, but some background noise was detected.</div>
+            <div className="calibration-warning">Kiểm tra phòng: Đạt yêu cầu (có tiếng ồn nền nhẹ, vẫn hợp lệ).</div>
           ) : (
-            <div className="calibration-pass">Room check: passed</div>
+            <div className="calibration-pass">Kiểm tra phòng: Rất tốt (phòng yên tĩnh)</div>
           )}
           <button className="button button--primary" onClick={() => void recorder.startVoiceCheck()}>
-            Start Voice Check
+            Bắt Đầu 5 Giây Kiểm Tra Giọng
           </button>
         </section>
       );
@@ -124,8 +168,8 @@ function renderScreen(recorder: ReturnType<typeof useBlockRecorder>) {
       return (
         <section className="screen screen--center calibration-screen">
           <div className="listening-orb listening-orb--voice" aria-hidden="true" />
-          <p className="eyebrow">Voice check in progress</p>
-          <h1>Read naturally</h1>
+          <p className="eyebrow">Đang kiểm tra giọng đọc</p>
+          <h1>Đọc tự nhiên câu này:</h1>
           <blockquote>{"The quick brown fox jumps over the lazy dog."}</blockquote>
           <CalibrationProgress durationSeconds={AUDIO_CONFIG.speechCalibrationSeconds} />
           <AudioMeter dbfs={recorder.meter.rmsDbfs} />
@@ -135,17 +179,17 @@ function renderScreen(recorder: ReturnType<typeof useBlockRecorder>) {
       return (
         <section className="screen screen--center calibration-screen">
           <div className="error-symbol" aria-hidden="true">!</div>
-          <p className="eyebrow">Voice check · needs attention</p>
-          <h1>Adjust your microphone</h1>
+          <p className="eyebrow">Kiểm tra giọng · Cần điều chỉnh</p>
+          <h1>Điều chỉnh vị trí micro</h1>
           <p>
             {recorder.speechCalibration?.clippingDetected
-              ? "Your voice clipped. Move the microphone a little farther away and speak normally."
-              : "Your voice was too quiet or unclear. Move slightly closer and speak in your normal voice."}
+              ? "Giọng đọc hơi quá to hoặc micro quá sát miệng. Em hãy để micro xa miệng một chút (khoảng 1 gang tay) và đọc bình thường."
+              : "Giọng đọc hơi nhỏ hoặc chưa rõ chữ. Em hãy ngồi gần micro hơn một chút và đọc to rõ hơn."}
           </p>
-          <CalibrationReading label="Voice level" value={recorder.speechCalibration?.speechRmsDbfs} suffix="dBFS" />
-          <CalibrationReading label="Signal-to-noise" value={recorder.speechCalibration?.snrDb} suffix="dB" />
+          <CalibrationReading label="Âm lượng giọng (Voice level)" value={recorder.speechCalibration?.speechRmsDbfs} suffix="dBFS" />
+          <CalibrationReading label="Độ rõ tín hiệu (Signal-to-noise)" value={recorder.speechCalibration?.snrDb} suffix="dB" />
           <button className="button button--primary" onClick={recorder.retryCalibration}>
-            Repeat Both Checks
+            Kiểm Tra Lại Cả 2 Bước (Try Again)
           </button>
         </section>
       );
@@ -165,18 +209,18 @@ function renderScreen(recorder: ReturnType<typeof useBlockRecorder>) {
       return (
         <section className="screen block-ready">
           <p className="eyebrow">
-            {recorder.speakerProfile.speakerId} · Block {recorder.blockNumber} ready
+            {recorder.speakerProfile.speakerId} · Sẵn sàng đọc Block {recorder.blockNumber} / {recorder.blockCount}
           </p>
-          <h1>Read as naturally as possible</h1>
+          <h1>Đọc tự nhiên và thoải mái nhất có thể</h1>
           <div className="student-instructions">
-            <p><strong>Natural Speaking:</strong> Read each highlighted sentence once, using your normal voice and speaking pace.</p>
-            <p><strong>No Exam Pressure:</strong> If you stumble, slip, or mispronounce a word, <em>do not worry and do not stop</em> — just keep reading. This is not a graded test.</p>
-            <p><strong>Pacing:</strong> Sentences advance automatically ({AUDIO_CONFIG.readPhaseSeconds}s read, {AUDIO_CONFIG.restPhaseSeconds}s rest). If you finish early, wait quietly.</p>
+            <p><strong>Giọng đọc tự nhiên:</strong> Đọc từng câu được làm nổi bật (nền xanh lá) một lần duy nhất bằng giọng đọc bình thường hàng ngày.</p>
+            <p><strong>Không áp lực thi cử:</strong> Nếu em đọc vấp, phát âm nhầm từ hoặc ngập ngừng, <em>tuyệt đối đừng dừng lại và đừng lo lắng</em> — cứ tự nhiên đọc tiếp. Đây không phải bài kiểm tra chấm điểm!</p>
+            <p><strong>Tự động chuyển câu:</strong> Mỗi câu sẽ hiện trong <strong>{AUDIO_CONFIG.readPhaseSeconds} giây</strong> để đọc, sau đó khóa trong <strong>{AUDIO_CONFIG.restPhaseSeconds} giây</strong> để em nghỉ ngơi và chuẩn bị câu tiếp theo.</p>
           </div>
           <div className="language-guidance-callout">
             <span className="guidance-icon" aria-hidden="true">💡</span>
             <div>
-              <strong>Lưu ý cho học sinh:</strong> Nếu em đọc vấp hoặc phát âm nhầm, <em>đừng dừng lại và đừng lo lắng</em> — hãy cứ tiếp tục đọc câu tiếp theo. Nghiên cứu cần ghi lại giọng đọc tự nhiên nhất của em!
+              <strong>Mẹo nhỏ:</strong> Nếu em đọc xong câu trước khi hết 7 giây, em chỉ cần ngồi đợi trong yên lặng, hệ thống sẽ tự động chuyển câu.
             </div>
           </div>
           <div
@@ -186,24 +230,24 @@ function renderScreen(recorder: ReturnType<typeof useBlockRecorder>) {
                 : "pass"
             }`}
           >
-            Microphone check: {
+            Độ chuẩn micro: {
               recorder.noiseCalibration?.qcClass === "WARNING" || recorder.speechCalibration?.qcClass === "WARNING"
-                ? "usable with a technical warning"
-                : "passed"
+                ? "Đạt yêu cầu (có tiếng ồn nền nhẹ, vẫn hợp lệ)"
+                : "Rất tốt (đạt chuẩn chất lượng cao)"
             }
           </div>
           <AudioMeter dbfs={recorder.meter.rmsDbfs} />
           <PromptList recorder={recorder} activeIndex={-1} phase="READ" />
           <div style={{ display: "flex", gap: "10px", marginTop: "16px" }}>
             <button className="button button--primary" onClick={() => void recorder.startBlock()}>
-              Start Block {recorder.blockNumber}
+              Bắt Đầu Đọc Block {recorder.blockNumber} (Start)
             </button>
             <button className="button button--secondary" onClick={recorder.editSpeakerProfile}>
-              Change Settings
+              Đổi Cài Đặt (Settings)
             </button>
           </div>
           <p className="forced-pacing-note">
-            Auto-advancing · {AUDIO_CONFIG.readPhaseSeconds}s to read · {AUDIO_CONFIG.restPhaseSeconds}s to rest · {AUDIO_CONFIG.blockRecordingSeconds}s total
+            Tự động chuyển câu · {AUDIO_CONFIG.readPhaseSeconds}s Đọc · {AUDIO_CONFIG.restPhaseSeconds}s Nghỉ · Tổng cộng {AUDIO_CONFIG.blockRecordingSeconds}s / block
           </p>
         </section>
       );
@@ -216,31 +260,31 @@ function renderScreen(recorder: ReturnType<typeof useBlockRecorder>) {
           <div className={`phase-banner ${isRead ? "phase-banner--read" : "phase-banner--rest"}`} role="status" aria-live="polite">
             <span className="phase-icon" aria-hidden="true">{isRead ? "●" : "🔒"}</span>
             <div>
-              <strong>{isRead ? "READ" : "REST / STAY QUIET"}</strong>
-              <small>{remaining} seconds remaining</small>
+              <strong>{isRead ? "READ · ĐỌC TO CÂU NÀY" : "REST · NGHỈ NGƠI & YÊN LẶNG"}</strong>
+              <small>Còn {remaining} giây</small>
             </div>
           </div>
           <div className={`phase-progress ${isRead ? "phase-progress--read" : "phase-progress--rest"}`} aria-hidden="true">
             <span style={{ width: `${position.progress * 100}%` }} />
           </div>
           <div className="teleprompter-meta">
-            <span>Sentence {position.promptIndex + 1} of {AUDIO_CONFIG.promptsPerBlock}</span>
+            <span>Câu {position.promptIndex + 1} / {AUDIO_CONFIG.promptsPerBlock}</span>
             <span>
-              {recorder.speakerProfile.speakerId} · Block {recorder.blockNumber} of {recorder.blockCount}
-              {recorder.attemptNumber > 1 ? ` (Attempt ${recorder.attemptNumber})` : ""}
+              {recorder.speakerProfile.speakerId} · Block {recorder.blockNumber} / {recorder.blockCount}
+              {recorder.attemptNumber > 1 ? ` (Lần thử ${recorder.attemptNumber})` : ""}
             </span>
           </div>
           <PromptList recorder={recorder} activeIndex={position.promptIndex} phase={position.phase} />
           <AudioMeter dbfs={recorder.meter.rmsDbfs} />
           <div className="teleprompter-footer">
-            <p className="forced-pacing-note">Recording continuously — the next sentence starts automatically.</p>
+            <p className="forced-pacing-note">Đang ghi âm liên tục — hệ thống sẽ tự động chuyển câu tiếp theo.</p>
             <button
               type="button"
               className="button button--emergency"
               onClick={recorder.cancelAndRestartBlock}
-              title="Click if interrupted by coughing or loud noise"
+              title="Chỉ bấm khi có tiếng ồn lớn bất ngờ (tiếng còi xe, ai đó gọi to) hoặc em bị ho"
             >
-              ⚠️ Cough or Interruption? Cancel &amp; Restart Block
+              ⚠️ Bị ho hoặc tiếng ồn lớn? Hủy &amp; Đọc lại Block này
             </button>
           </div>
         </section>
@@ -250,38 +294,38 @@ function renderScreen(recorder: ReturnType<typeof useBlockRecorder>) {
       return (
         <section className="screen screen--center breath-screen">
           <div className="breath-icon" aria-hidden="true">◌</div>
-          <p className="eyebrow">Block {recorder.blockNumber} recorded</p>
-          <h1>Take a Breath</h1>
-          <p>Uploading recording for <strong>{recorder.speakerProfile.speakerId}</strong> to secure cloud storage...</p>
+          <p className="eyebrow">Đã ghi xong Block {recorder.blockNumber}</p>
+          <h1>Đang Tải Ghi Âm Lên Máy Chủ...</h1>
+          <p>Hệ thống đang tải bản ghi của <strong>{recorder.speakerProfile.speakerId}</strong> lên máy chủ đám mây an toàn...</p>
           <div className="spinner" aria-hidden="true" />
-          <strong className="upload-lock">The next block unlocks after the cloud server confirms receipt.</strong>
+          <strong className="upload-lock">Vui lòng không tải lại hoặc đóng trang web. Block tiếp theo sẽ mở khi tải xong.</strong>
         </section>
       );
     case "UPLOAD_ERROR":
       return (
         <section className="screen screen--center">
           <div className="error-symbol" aria-hidden="true">!</div>
-          <p className="eyebrow">Upload paused</p>
-          <h1>Your block is still in memory</h1>
+          <p className="eyebrow">Quá trình tải lên bị gián đoạn</p>
+          <h1>Bản ghi vẫn được lưu trong bộ nhớ tạm</h1>
           <p>{recorder.errorMessage}</p>
           <button className="button button--primary" onClick={() => void recorder.retryUpload()}>
-            Retry Cloud Upload
+            Thử Tải Lại Lên Máy Chủ (Retry Upload)
           </button>
-          <p className="forced-pacing-note">Do not refresh or close this page until the upload succeeds.</p>
+          <p className="forced-pacing-note">Vui lòng không đóng trang web để tránh mất dữ liệu block vừa đọc.</p>
         </section>
       );
     case "BLOCK_SAVED":
       return (
         <section className="screen screen--center breath-screen">
           <div className="success-check" aria-hidden="true">✓</div>
-          <p className="eyebrow">Upload confirmed</p>
-          <h1>Block {recorder.blockNumber} safely stored in cloud</h1>
+          <p className="eyebrow">Đã lưu trữ thành công</p>
+          <h1>Block {recorder.blockNumber} Đã Được Lưu An Toàn</h1>
           <p>
-            Block {recorder.blockNumber} for participant <strong>{recorder.speakerProfile.speakerId}</strong> was accepted.
-            Take a breath before starting the next block.
+            Bản ghi Block {recorder.blockNumber} của học sinh <strong>{recorder.speakerProfile.speakerId}</strong> đã được máy chủ tiếp nhận thành công.
+            Em hãy hít thở sâu, uống một ngụm nước rồi bắt đầu block tiếp theo nhé!
           </p>
           <button className="button button--primary" onClick={() => void recorder.startNextBlock()}>
-            Start Block {recorder.blockNumber + 1}
+            Bắt Đầu Block {recorder.blockNumber + 1} →
           </button>
         </section>
       );
@@ -293,15 +337,15 @@ function renderScreen(recorder: ReturnType<typeof useBlockRecorder>) {
       return (
         <section className="screen screen--center">
           <div className="error-symbol" aria-hidden="true">{isInterruption ? "☕" : "!"}</div>
-          <p className="eyebrow">{isInterruption ? "Break / Interruption" : "Block interrupted"}</p>
-          <h1>{isInterruption ? "Take a breath" : "Restart this block"}</h1>
+          <p className="eyebrow">{isInterruption ? "Nghỉ ngơi / Gián đoạn" : "Block bị gián đoạn"}</p>
+          <h1>{isInterruption ? "Nghỉ ngơi một chút" : "Bắt đầu lại block này"}</h1>
           <p>{recorder.errorMessage}</p>
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "10px", marginTop: "16px" }}>
             <button className="button button--primary" onClick={recorder.prepareRetry}>
-              Prepare Block {recorder.blockNumber} (Attempt {recorder.attemptNumber + 1})
+              Chuẩn Bị Lại Block {recorder.blockNumber} (Lần thử {recorder.attemptNumber + 1})
             </button>
             <button className="button button--secondary" onClick={() => void recorder.retryCapture()}>
-              Restart Recording Immediately
+              Ghi Âm Lại Ngay Bây Giờ
             </button>
           </div>
         </section>
@@ -310,15 +354,21 @@ function renderScreen(recorder: ReturnType<typeof useBlockRecorder>) {
     case "COMPLETE":
       return (
         <section className="screen screen--center">
-          <div className="success-check" aria-hidden="true">✓</div>
-          <p className="eyebrow">Session Complete</p>
-          <h1>All {recorder.blockCount * AUDIO_CONFIG.promptsPerBlock} sentences are complete</h1>
+          <div className="success-check" aria-hidden="true">🎉</div>
+          <p className="eyebrow">Hoàn Thành Toàn Bộ Buổi Ghi Âm</p>
+          <h1>Chúc mừng em đã hoàn thành tất cả {recorder.blockCount * AUDIO_CONFIG.promptsPerBlock} câu!</h1>
           <p>
-            All {recorder.blockCount} blocks for participant <strong>{recorder.speakerProfile.speakerId}</strong> were
-            successfully committed to cloud storage.
+            Toàn bộ {recorder.blockCount} block ghi âm của học sinh <strong>{recorder.speakerProfile.speakerId}</strong> đã
+            được lưu trữ an toàn trên đám mây nghiên cứu.
           </p>
+          <div className="language-guidance-callout" style={{ maxWidth: "500px", margin: "16px auto" }}>
+            <span className="guidance-icon" aria-hidden="true">❤️</span>
+            <div>
+              Cảm ơn em rất nhiều vì sự kiên nhẫn và đóng góp quý báu cho đề tài nghiên cứu ngữ âm tiếng Anh của học sinh Việt Nam!
+            </div>
+          </div>
           <button className="button button--secondary" onClick={recorder.editSpeakerProfile} style={{ marginTop: "16px" }}>
-            Start New Participant Session
+            Bắt Đầu Buổi Ghi Âm Cho Học Sinh Mới
           </button>
         </section>
       );
