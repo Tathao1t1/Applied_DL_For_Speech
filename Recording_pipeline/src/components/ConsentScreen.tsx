@@ -16,23 +16,17 @@ interface ConsentScreenProps {
   onDecline: () => void;
 }
 
-type Step = "AGE" | ConsentFormId | "SUBMITTING" | "ERROR" | "DECLINED";
+type Step = "parent" | "assent" | "SUBMITTING" | "ERROR" | "DECLINED";
 
 const TEXT = {
   eyebrow: "Phiếu đồng thuận nghiên cứu",
-  ageTitle: "Người tham gia đã đủ 18 tuổi chưa?",
-  ageHint:
-    "Học sinh dưới 18 tuổi cần cha mẹ hoặc người giám hộ đọc và ký phiếu chấp thuận trước, sau đó học sinh đọc và ký phiếu đồng ý của mình.",
-  under18: "Dưới 18 tuổi",
-  over18: "Từ 18 tuổi trở lên",
   stepParent: "Bước 1 / 2 · Dành cho cha mẹ / người giám hộ",
   stepAssent: "Bước 2 / 2 · Dành cho học sinh",
-  stepAdult: "Dành cho người tham gia",
   scrollHint: "Vui lòng đọc hết nội dung (cuộn xuống cuối) để tiếp tục.",
-  participantName: "Họ và tên người tham gia",
+  participantName: "Họ và tên học sinh",
   parentName: "Họ và tên cha mẹ / người giám hộ",
   parentSignature: "Chữ ký của cha mẹ / người giám hộ",
-  participantSignature: "Chữ ký của người tham gia",
+  participantSignature: "Chữ ký của học sinh",
   clearSignature: "Xoá chữ ký",
   agree: "Tôi đồng ý",
   checklistHint: "Đánh dấu từng mục để xác nhận bạn đã hiểu:",
@@ -63,14 +57,8 @@ function FormParagraph({ text }: { text: string }) {
   return <p>{text}</p>;
 }
 
-function adultAttestation(statement: string, name: string): string {
-  return statement.replace(/\s*_+\s*,?\s*/, ` ${name.trim() || "……"}, `);
-}
-
 export function ConsentScreen({ speakerProfile, onComplete, onDecline }: ConsentScreenProps) {
-  const certainMinor = speakerProfile.grade !== 12;
-  const [step, setStep] = useState<Step>(certainMinor ? "parent" : "AGE");
-  const [pathway, setPathway] = useState<ConsentPathway>("MINOR");
+  const [step, setStep] = useState<Step>("parent");
   const [participantName, setParticipantName] = useState("");
   const [parentName, setParentName] = useState("");
   const [signatures, setSignatures] = useState<Partial<Record<ConsentFormId, ConsentSignature>>>({});
@@ -80,19 +68,14 @@ export function ConsentScreen({ speakerProfile, onComplete, onDecline }: Consent
   const [pendingSignature, setPendingSignature] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const choosePathway = (next: ConsentPathway) => {
-    setPathway(next);
-    setStep(next === "MINOR" ? "parent" : "adult");
-  };
-
   const submit = async (all: Partial<Record<ConsentFormId, ConsentSignature>>) => {
     setStep("SUBMITTING");
     setErrorMessage(null);
-    const order: ConsentFormId[] = pathway === "MINOR" ? ["parent", "assent"] : ["adult"];
+    const order: ConsentFormId[] = ["parent", "assent"];
     try {
       await submitConsent({
         speaker_id: speakerProfile.speakerId,
-        pathway,
+        pathway: "MINOR",
         language: "vi",
         form_version: CONSENT_FORM_VERSION,
         signatures: order.map((form) => all[form]!)
@@ -132,20 +115,6 @@ export function ConsentScreen({ speakerProfile, onComplete, onDecline }: Consent
     </div>
   );
 
-  if (step === "AGE") {
-    return (
-      <section className="screen consent-screen">
-        {header}
-        <h1>{TEXT.ageTitle}</h1>
-        <p>{TEXT.ageHint}</p>
-        <div className="consent-actions">
-          <button type="button" className="button button--primary" onClick={() => choosePathway("MINOR")}>{TEXT.under18}</button>
-          <button type="button" className="button button--secondary" onClick={() => choosePathway("ADULT")}>{TEXT.over18}</button>
-        </div>
-      </section>
-    );
-  }
-
   if (step === "SUBMITTING") {
     return (
       <section className="screen screen--center">
@@ -179,7 +148,7 @@ export function ConsentScreen({ speakerProfile, onComplete, onDecline }: Consent
   const form = step;
   const doc: ConsentDocument = CONSENT_DOCUMENTS[form];
   const isParent = form === "parent";
-  const attestation = form === "adult" ? adultAttestation(doc.attestation, participantName) : doc.attestation;
+  const attestation = doc.attestation;
   const namesComplete = participantName.trim().length >= 2 && (!isParent || parentName.trim().length >= 2);
   const checklistDone = (checked[form]?.size ?? 0) === doc.checklist.length;
   const canSign = Boolean(readToEnd[form] && agreed[form] && checklistDone && namesComplete && pendingSignature);
@@ -190,7 +159,7 @@ export function ConsentScreen({ speakerProfile, onComplete, onDecline }: Consent
       else next.delete(index);
       return { ...prev, [form]: next };
     });
-  const stepLabel = form === "parent" ? TEXT.stepParent : form === "assent" ? TEXT.stepAssent : TEXT.stepAdult;
+  const stepLabel = isParent ? TEXT.stepParent : TEXT.stepAssent;
 
   return (
     <section className="screen consent-screen" key={form}>

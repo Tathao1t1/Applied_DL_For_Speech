@@ -155,7 +155,7 @@ export function SpeakerSetupScreen({ initialProfile, onSave }: SpeakerSetupScree
             >
               <option value={10}>Grade 10 (Age 15–16)</option>
               <option value={11}>Grade 11 (Age 16–17)</option>
-              <option value={12}>Grade 12 (Age 17–18)</option>
+              <option value={12}>Grade 12 (Age 17)</option>
             </select>
           </div>
         </div>
