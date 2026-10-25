@@ -12,6 +12,7 @@ from fastapi.responses import JSONResponse
 from starlette.middleware.base import RequestResponseEndpoint
 from starlette.responses import Response
 
+from app.api.routes.consent import router as consent_router
 from app.api.routes.recordings import router as recordings_router
 from app.core.config import Settings
 from app.core.errors import IngestionError, StorageError
@@ -28,7 +29,9 @@ def build_storage(settings: Settings) -> ResearchStorage:
     if settings.storage_backend == "gcs":
         if settings.gcs_bucket is None:
             raise ValueError("GCS bucket is required")
-        return GCSResearchStorage(settings.gcs_bucket)
+        return GCSResearchStorage(
+            settings.gcs_bucket, consent_bucket_name=settings.consent_gcs_bucket
+        )
     return LocalResearchStorage(settings.storage_root)
 
 
@@ -53,6 +56,7 @@ def create_app(
     )
     application.state.settings = resolved_settings
     application.state.token_verifier = token_verifier or RejectingTokenVerifier()
+    application.state.storage = resolved_storage
     application.state.ingestion_service = IngestionService(
         settings=resolved_settings,
         storage=resolved_storage,
@@ -117,6 +121,7 @@ def create_app(
         return HealthResponse()
 
     application.include_router(recordings_router)
+    application.include_router(consent_router)
     return application
 
 

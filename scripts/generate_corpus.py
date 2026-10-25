@@ -568,7 +568,7 @@ def generate_pool_b2_c1_for_category(category: str, required_count: int, seen_se
 def generate_master_corpus(
     num_students: int = 45,
     num_pilots: int = 5,
-    output_file: str = "master_corpus_script.json"
+    output_file: str = "corpus_script/v1_generated/master_corpus_script.json"
 ) -> dict[str, Any]:
     total_speakers = num_students + num_pilots
     print(f"🔄 Procedurally generating {total_speakers * 60:,} sentences across 5 categories...")
@@ -720,7 +720,7 @@ def main():
     parser = argparse.ArgumentParser(description="Generate procedural CAPT research corpus.")
     parser.add_argument("--students", type=int, default=45, help="Number of students (default: 45)")
     parser.add_argument("--pilots", type=int, default=5, help="Number of pilot testers (default: 5)")
-    parser.add_argument("--output", type=str, default="master_corpus_script.json", help="Output JSON filename")
+    parser.add_argument("--output", type=str, default="corpus_script/v1_generated/master_corpus_script.json", help="Output JSON filename")
     args = parser.parse_args()
 
     generate_master_corpus(num_students=args.students, num_pilots=args.pilots, output_file=args.output)

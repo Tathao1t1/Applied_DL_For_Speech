@@ -12,3 +12,4 @@ backend/storage/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+*consent_private_key*.pem

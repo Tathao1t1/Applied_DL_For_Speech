@@ -1,0 +1,520 @@
+{
+  "description": "Shared core: read by every speaker.",
+  "prompts": [
+    {
+      "prompt_id": "CORE_001",
+      "category": "Dental_Fricatives",
+      "difficulty_level": "A1-B1",
+      "word_count": 8,
+      "text": "My mother thinks about our family every day.",
+      "targets": [
+        {
+          "word": "mother",
+          "phoneme": "ð",
+          "position": "medial"
+        },
+        {
+          "word": "thinks",
+          "phoneme": "θ",
+          "position": "onset"
+        }
+      ]
+    },
+    {
+      "prompt_id": "CORE_002",
+      "category": "Dental_Fricatives",
+      "difficulty_level": "A1-B1",
+      "word_count": 9,
+      "text": "Both of my brothers came to my birthday party.",
+      "targets": [
+        {
+          "word": "both",
+          "phoneme": "θ",
+          "position": "coda"
+        },
+        {
+          "word": "brothers",
+          "phoneme": "ð",
+          "position": "medial"
+        },
+        {
+          "word": "birthday",
+          "phoneme": "θ",
+          "position": "medial"
+        }
+      ]
+    },
+    {
+      "prompt_id": "CORE_003",
+      "category": "Dental_Fricatives",
+      "difficulty_level": "A1-B1",
+      "word_count": 10,
+      "text": "I will thank my uncle for the three new books.",
+      "targets": [
+        {
+          "word": "thank",
+          "phoneme": "θ",
+          "position": "onset"
+        },
+        {
+          "word": "three",
+          "phoneme": "θr",
+          "position": "onset cluster"
+        }
+      ]
+    },
+    {
+      "prompt_id": "CORE_004",
+      "category": "Dental_Fricatives",
+      "difficulty_level": "A1-B1",
+      "word_count": 10,
+      "text": "They go there by bus when the weather is bad.",
+      "targets": [
+        {
+          "word": "they",
+          "phoneme": "ð",
+          "position": "onset"
+        },
+        {
+          "word": "there",
+          "phoneme": "ð",
+          "position": "onset"
+        },
+        {
+          "word": "weather",
+          "phoneme": "ð",
+          "position": "medial"
+        }
+      ]
+    },
+    {
+      "prompt_id": "CORE_005",
+      "category": "Final_Voicing",
+      "difficulty_level": "A1-B1",
+      "word_count": 10,
+      "text": "The dog is asleep under the bed in my room.",
+      "targets": [
+        {
+          "word": "dog",
+          "phoneme": "ɡ",
+          "position": "coda"
+        },
+        {
+          "word": "bed",
+          "phoneme": "d",
+          "position": "coda"
+        }
+      ]
+    },
+    {
+      "prompt_id": "CORE_006",
+      "category": "Final_Voicing",
+      "difficulty_level": "A1-B1",
+      "word_count": 9,
+      "text": "I have a bag of food and five eggs.",
+      "targets": [
+        {
+          "word": "bag",
+          "phoneme": "ɡ",
+          "position": "coda"
+        },
+        {
+          "word": "food",
+          "phoneme": "d",
+          "position": "coda"
+        },
+        {
+          "word": "five",
+          "phoneme": "v",
+          "position": "coda"
+        }
+      ]
+    },
+    {
+      "prompt_id": "CORE_007",
+      "category": "Final_Voicing",
+      "difficulty_level": "A1-B1",
+      "word_count": 9,
+      "text": "His eyes are red and his nose is cold.",
+      "targets": [
+        {
+          "word": "eyes",
+          "phoneme": "z",
+          "position": "coda"
+        },
+        {
+          "word": "red",
+          "phoneme": "d",
+          "position": "coda"
+        },
+        {
+          "word": "nose",
+          "phoneme": "z",
+          "position": "coda"
+        }
+      ]
+    },
+    {
+      "prompt_id": "CORE_008",
+      "category": "Final_Voicing",
+      "difficulty_level": "A1-B1",
+      "word_count": 11,
+      "text": "She loves animals and feeds a few birds in her garden.",
+      "targets": [
+        {
+          "word": "loves",
+          "phoneme": "vz",
+          "position": "coda cluster"
+        },
+        {
+          "word": "feeds",
+          "phoneme": "dz",
+          "position": "coda cluster"
+        },
+        {
+          "word": "birds",
+          "phoneme": "dz",
+          "position": "coda cluster"
+        }
+      ]
+    },
+    {
+      "prompt_id": "CORE_009",
+      "category": "Sibilants",
+      "difficulty_level": "A1-B1",
+      "word_count": 10,
+      "text": "I wash my face and brush my hair each morning.",
+      "targets": [
+        {
+          "word": "wash",
+          "phoneme": "ʃ",
+          "position": "coda"
+        },
+        {
+          "word": "face",
+          "phoneme": "s",
+          "position": "coda"
+        },
+        {
+          "word": "brush",
+          "phoneme": "ʃ",
+          "position": "coda"
+        },
+        {
+          "word": "each",
+          "phoneme": "tʃ",
+          "position": "coda"
+        }
+      ]
+    },
+    {
+      "prompt_id": "CORE_010",
+      "category": "Sibilants",
+      "difficulty_level": "A1-B1",
+      "word_count": 11,
+      "text": "Our teacher got a job in a village by the sea.",
+      "targets": [
+        {
+          "word": "teacher",
+          "phoneme": "tʃ",
+          "position": "medial"
+        },
+        {
+          "word": "job",
+          "phoneme": "dʒ",
+          "position": "onset"
+        },
+        {
+          "word": "village",
+          "phoneme": "dʒ",
+          "position": "coda"
+        },
+        {
+          "word": "sea",
+          "phoneme": "s",
+          "position": "onset"
+        }
+      ]
+    },
+    {
+      "prompt_id": "CORE_011",
+      "category": "Sibilants",
+      "difficulty_level": "A1-B1",
+      "word_count": 9,
+      "text": "We usually visit the zoo on a sunny day.",
+      "targets": [
+        {
+          "word": "usually",
+          "phoneme": "ʒ",
+          "position": "medial"
+        },
+        {
+          "word": "visit",
+          "phoneme": "z",
+          "position": "medial"
+        },
+        {
+          "word": "zoo",
+          "phoneme": "z",
+          "position": "onset"
+        },
+        {
+          "word": "sunny",
+          "phoneme": "s",
+          "position": "onset"
+        }
+      ]
+    },
+    {
+      "prompt_id": "CORE_012",
+      "category": "Sibilants",
+      "difficulty_level": "A1-B1",
+      "word_count": 9,
+      "text": "She saw a cheap watch in a shop window.",
+      "targets": [
+        {
+          "word": "she",
+          "phoneme": "ʃ",
+          "position": "onset"
+        },
+        {
+          "word": "saw",
+          "phoneme": "s",
+          "position": "onset"
+        },
+        {
+          "word": "cheap",
+          "phoneme": "tʃ",
+          "position": "onset"
+        },
+        {
+          "word": "watch",
+          "phoneme": "tʃ",
+          "position": "coda"
+        },
+        {
+          "word": "shop",
+          "phoneme": "ʃ",
+          "position": "onset"
+        }
+      ]
+    },
+    {
+      "prompt_id": "CORE_013",
+      "category": "Consonant_Clusters",
+      "difficulty_level": "A1-B1",
+      "word_count": 10,
+      "text": "The train stops at a small station near the school.",
+      "targets": [
+        {
+          "word": "train",
+          "phoneme": "tr",
+          "position": "onset cluster"
+        },
+        {
+          "word": "stops",
+          "phoneme": "st",
+          "position": "onset cluster"
+        },
+        {
+          "word": "stops",
+          "phoneme": "ps",
+          "position": "coda cluster"
+        },
+        {
+          "word": "small",
+          "phoneme": "sm",
+          "position": "onset cluster"
+        },
+        {
+          "word": "school",
+          "phoneme": "sk",
+          "position": "onset cluster"
+        }
+      ]
+    },
+    {
+      "prompt_id": "CORE_014",
+      "category": "Consonant_Clusters",
+      "difficulty_level": "A1-B1",
+      "word_count": 11,
+      "text": "Please ask a friend to help you clean the desk today.",
+      "targets": [
+        {
+          "word": "ask",
+          "phoneme": "sk",
+          "position": "coda cluster"
+        },
+        {
+          "word": "help",
+          "phoneme": "lp",
+          "position": "coda cluster"
+        },
+        {
+          "word": "clean",
+          "phoneme": "kl",
+          "position": "onset cluster"
+        },
+        {
+          "word": "desk",
+          "phoneme": "sk",
+          "position": "coda cluster"
+        }
+      ]
+    },
+    {
+      "prompt_id": "CORE_015",
+      "category": "Consonant_Clusters",
+      "difficulty_level": "A1-B1",
+      "word_count": 10,
+      "text": "We walked across the street to play in the park.",
+      "targets": [
+        {
+          "word": "walked",
+          "phoneme": "kt",
+          "position": "coda cluster"
+        },
+        {
+          "word": "street",
+          "phoneme": "str",
+          "position": "onset cluster"
+        },
+        {
+          "word": "play",
+          "phoneme": "pl",
+          "position": "onset cluster"
+        }
+      ]
+    },
+    {
+      "prompt_id": "CORE_016",
+      "category": "Consonant_Clusters",
+      "difficulty_level": "A1-B1",
+      "word_count": 9,
+      "text": "A cold wind blew across the flat green fields.",
+      "targets": [
+        {
+          "word": "blew",
+          "phoneme": "bl",
+          "position": "onset cluster"
+        },
+        {
+          "word": "flat",
+          "phoneme": "fl",
+          "position": "onset cluster"
+        },
+        {
+          "word": "green",
+          "phoneme": "ɡr",
+          "position": "onset cluster"
+        },
+        {
+          "word": "fields",
+          "phoneme": "ldz",
+          "position": "coda cluster"
+        }
+      ]
+    },
+    {
+      "prompt_id": "CORE_017",
+      "category": "Tense_Lax_Vowels",
+      "difficulty_level": "A1-B1",
+      "word_count": 9,
+      "text": "Please sit in this seat and eat your meal.",
+      "targets": [
+        {
+          "word": "sit",
+          "phoneme": "ɪ",
+          "position": "nucleus"
+        },
+        {
+          "word": "seat",
+          "phoneme": "iː",
+          "position": "nucleus"
+        },
+        {
+          "word": "eat",
+          "phoneme": "iː",
+          "position": "nucleus"
+        }
+      ]
+    },
+    {
+      "prompt_id": "CORE_018",
+      "category": "Tense_Lax_Vowels",
+      "difficulty_level": "A1-B1",
+      "word_count": 10,
+      "text": "We live near the river and leave home at six.",
+      "targets": [
+        {
+          "word": "live",
+          "phoneme": "ɪ",
+          "position": "nucleus"
+        },
+        {
+          "word": "leave",
+          "phoneme": "iː",
+          "position": "nucleus"
+        },
+        {
+          "word": "six",
+          "phoneme": "ɪ",
+          "position": "nucleus"
+        }
+      ]
+    },
+    {
+      "prompt_id": "CORE_019",
+      "category": "Tense_Lax_Vowels",
+      "difficulty_level": "A1-B1",
+      "word_count": 10,
+      "text": "The man in the red hat had a black pen.",
+      "targets": [
+        {
+          "word": "man",
+          "phoneme": "æ",
+          "position": "nucleus"
+        },
+        {
+          "word": "red",
+          "phoneme": "ɛ",
+          "position": "nucleus"
+        },
+        {
+          "word": "hat",
+          "phoneme": "æ",
+          "position": "nucleus"
+        },
+        {
+          "word": "pen",
+          "phoneme": "ɛ",
+          "position": "nucleus"
+        }
+      ]
+    },
+    {
+      "prompt_id": "CORE_020",
+      "category": "Tense_Lax_Vowels",
+      "difficulty_level": "A1-B1",
+      "word_count": 11,
+      "text": "My dad said the men left a pan in the back.",
+      "targets": [
+        {
+          "word": "dad",
+          "phoneme": "æ",
+          "position": "nucleus"
+        },
+        {
+          "word": "men",
+          "phoneme": "ɛ",
+          "position": "nucleus"
+        },
+        {
+          "word": "pan",
+          "phoneme": "æ",
+          "position": "nucleus"
+        }
+      ]
+    }
+  ]
+}

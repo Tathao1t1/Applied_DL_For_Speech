@@ -1,0 +1,43 @@
+
+
+
+ 
+Mẫu chấp thuận
+
+Ngày: 13/08/2026
+Tên nghiên cứu: Ứng dụng trí tuệ nhân tạo trong mô hình phát âm Tiếng Anh
+Người nghiên cứu: Tạ Thị Thảo, Phạm Bảo Anh Thy
+
+Tên anh/ chị là Tạ Thị Thảo và Phạm Bảo Anh Thy. Anh/chị là sinh viên đang theo học tại Đại học Fulbright Việt Nam. Anh/chị muốn mời em tham gia vào một nghiên cứu về Ứng dụng của trí tuệ nhân tạo trong phát âm Tiếng Anh. Cha mẹ của em biết rằng anh/chị đang nói chuyện với em về nghiên cứu này rồi. Dưới đây là bản tóm tắt ngắn để em quyết định có tham gia vào nghiên cứu này hay không. 
+
+	•	Một số thông tin quan trọng về nghiên cứu này?
+Dưới đây là một số thông tin quan trọng để giúp em quyết định có tham gia vào nghiên cứu hay không. 
+Mục tiêu của nghiên cứu là tìm hiểu cách các mô hình trí tuệ nâng cao có thể cải thiện phát âm tiếng Anh như thế nào. Anh/chị muốn làm việc với em vì giai đoạn ôn tập cho các kì thi đánh giá năng lực tiếng Anh và kì thi đại học, nên đây có thể là thời điểm tốt nhất để đánh giá và cải thiện phát âm tiếng Anh. Em sẽ không nên tham gia nếu không phải là học sinh trung học phổ thông hoặc không có sự đồng ý của người giám hộ hợp pháp. Em sẽ được yêu cầu tham gia 1 buổi ghi âm 60 câu tiếng Anh cơ bản sẽ kéo dài trong khoảng 15 phút. Lợi ích của nghiên cứu là cơ hội được luyện tập phát âm tiếng Anh và xây dựng nền tảng cho công cụ ứng dụng trí tuệ nhân tạo trong việc sửa phát âm miễn phí. Một số điều cần lưu ý là rủi ro về bảo mật thông tin cá nhân, điểu sẽ được giảm thiểu tối đa bằng cách mã hoá các thông tin cá nhân.
+
+	•	Em sẽ cần làm gì?
+Em sẽ được yêu cầu đọc to 60 câu tiếng Anh ngắn. Hệ thống sẽ tự động cho em 7 giây để đọc mỗi câu và 3 giây giữ im lặng để nghỉ ngơi.Lợi ích khi tham gia nghiên cứu?
+Em sẽ không nhận được tiền, quà tặng hay điểm thưởng ở trường khi tham gia. Tuy nhiên, bằng việc đọc các câu này, em đang giúp chúng tôi xây dựng các công cụ AI học tiếng Anh miễn phí và tốt hơn cho học sinh Việt Nam. Đây cũng là cơ hội để em luyện đọc tiếng Anh to và rõ ràng!
+	•	Một số lưu ý nếu em tham gia nghiên cứu. 
+Rủi ro Quyền riêng tư: Chúng tôi sẽ xóa tên và trường học của em, nhưng giọng nói là nét đặc trưng riêng của em. Những người rất thân thiết (như gia đình hay bạn thân) có thể nhận ra giọng em nếu họ nghe được các bản thu âm công khai. Tuy nhiên, em chỉ đọc các câu tiếng Anh mẫu, nên em hoàn toàn không tiết lộ bất kỳ bí mật cá nhân nào.
+	•	Thông tin của em sẽ được bảo vệ và lưu trữ như thế nào?
+Chúng tôi sẽ hỏi tên, số điện thoại và email của em để sắp xếp cho nghiên cứu. Những thông tin cá nhân này sẽ được khóa bằng mật khẩu, và chỉ nhóm nghiên cứu (Tạ Thị Thảo, Phạm Bảo Anh Thy cùng GS. Huỳnh Thế Đăng) mới có thể xem được.
+Để giữ bí mật danh tính của em, các bản ghi âm giọng nói sẽ không có tên của em trên đó. Thay vào đó, em sẽ được cấp một mã số bí mật (ví dụ: Speaker_01). Danh sách đối chiếu tên thật của em với mã số bí mật này sẽ được giữ hoàn toàn tách biệt khỏi các bản ghi âm.
+Chậm nhất vào ngày 31 tháng 12 năm 2026, chúng tôi sẽ xóa vĩnh viễn tên, thông tin liên lạc và danh sách mã số bí mật của em. Tên của em sẽ không bao giờ được sử dụng trong bất kỳ báo cáo hoặc bài báo nào của chúng tôi.
+Vì chúng tôi muốn giúp xây dựng các công cụ học ngôn ngữ tốt hơn, các bản ghi âm ẩn danh của em sẽ được chia sẻ trên các trang web nghiên cứu khoa học công cộng (như GitHub hoặc Hugging Face). Những bản ghi âm này sẽ được lưu giữ trên mạng vĩnh viễn để giúp các nhà khoa học trên toàn thế giới, nhưng sẽ hoàn toàn không ai biết đó là em.
+
+	•	Nghiên cứu này có bắt buộc không? 
+Không. Việt tham gia nghiên cứu là hoàn toàn tự nguyện. Trong quá trình làm việc, em có thể đổi ý không tham gia bất cứ lúc nào. Anh/chị sẽ không cảm thấy bất tiện. Việc này sẽ không có bất cứ ảnh hưởng gì tới mối quan hệ của nhà nghiên cứu và Đại học Fulbright Việt Nam với em. Nếu em muốn chúng tôi xóa dữ liệu của mình, em phải báo cho chúng tôi trước ngày 15 tháng 12 năm 2026. Sau ngày đó, các bản thu âm ẩn danh sẽ được đăng công khai trên mạng cho các nhà khoa học sử dụng, và chúng tôi không thể xóa chúng được nữa. Thầy cô của em chỉ là người phát tờ rơi; thầy cô sẽ không biết em có tham gia hay không, và điều này tuyệt đối không làm thay đổi điểm số của em trên trường.
+ 
+	•	Nếu em có thắc mắc?
+Nếu em có thắc mắc về nghiên cứu, em có thể hỏi anh/chị ngay bây giờ hoặc bất cứ lúc nào trong quá trình mình làm việc. Em cũng có thể liên hệ cho anh/chị theo số 0814001013 hoặc email thao.ta.240162@student.fulbright.edu.vn hoặc thy.pham.240192@student.fulbright.edu.vn , hoặc liên hệ cố vấn nghiên cứu Huỳnh Thế Đăng(dang.huynh@fulbright.edu.vn). Nếu em có bất kỳ câu hỏi nào về quyền của mình với tư cách là người tham gia nghiên cứu này hoặc nếu em cảm thấy mình đang gặp rủi ro, em có thể liên hệ với Hội đồng Xét duyệt Đạo đức trường Đại học Fulbright Việt Nam irb@fulbright.edu.vn. 
+ 
+ 
+Hãy ký tên dưới đây để xác nhận em đã đọc mẫu đơn này và sẵn sàng tham gia nghiên cứu này:
+ 
+ 
+Chữ ký của người tham gia :_______________________________________
+ 
+Tên của người tham gia:___________________________________
+
+
+

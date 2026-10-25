@@ -5,7 +5,7 @@ import os
 from collections.abc import AsyncIterable
 from pathlib import Path
 
-from app.core.errors import StorageError
+from app.core.errors import ConsentConflictError, StorageError
 from app.storage.base import StagedAudio
 
 
@@ -15,7 +15,8 @@ class LocalResearchStorage:
         self.staging = self.root / "STAGING"
         self.raw_master = self.root / "RAW_MASTER"
         self.idempotency = self.root / "IDEMPOTENCY"
-        for directory in (self.staging, self.raw_master, self.idempotency):
+        self.consent = self.root / "CONSENT"
+        for directory in (self.staging, self.raw_master, self.idempotency, self.consent):
             directory.mkdir(parents=True, exist_ok=True)
 
     async def stage_audio(self, recording_id: str, chunks: AsyncIterable[bytes]) -> StagedAudio:
@@ -88,6 +89,19 @@ class LocalResearchStorage:
 
     async def idempotency_committed(self, digest: str) -> bool:
         return await asyncio.to_thread((self.idempotency / digest).is_file)
+
+    async def store_consent(self, speaker_id: str, consent_id: str, record_json: bytes) -> None:
+        directory = self.consent / speaker_id
+        path = directory / f"{consent_id}.json"
+        try:
+            await asyncio.to_thread(directory.mkdir, exist_ok=True)
+            await asyncio.to_thread(self._write_exclusive, path, record_json)
+        except FileExistsError as exc:
+            raise ConsentConflictError() from exc
+        except Exception as exc:
+            raise StorageError("Local consent write failed") from exc
+        await asyncio.to_thread(os.chmod, path, 0o440)
+        await asyncio.to_thread(self._fsync_directory, directory)
 
     @staticmethod
     def _write_exclusive(path: Path, content: bytes) -> None:

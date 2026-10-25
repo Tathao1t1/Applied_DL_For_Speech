@@ -6,7 +6,7 @@ from typing import Any
 
 import pytest
 
-from app.core.errors import StorageError
+from app.core.errors import ConsentConflictError, StorageError
 from app.storage.gcs import GCSResearchStorage
 
 
@@ -111,3 +111,25 @@ async def test_gcs_commit_removes_partial_final_objects() -> None:
         await storage.commit(staged, b"{}", None)
     assert not any(name.startswith("RAW_MASTER/") for name in bucket.objects)
     assert not any(name.startswith("STAGING/") for name in bucket.objects)
+
+
+class TwoBucketClient:
+    def __init__(self) -> None:
+        self.buckets = {"private-test-bucket": FakeBucket(), "private-consent-bucket": FakeBucket()}
+
+    def bucket(self, name: str) -> FakeBucket:
+        return self.buckets[name]
+
+
+@pytest.mark.asyncio
+async def test_gcs_consent_goes_to_its_own_bucket_write_once() -> None:
+    client = TwoBucketClient()
+    storage = GCSResearchStorage(
+        "private-test-bucket", client=client, consent_bucket_name="private-consent-bucket"
+    )
+    await storage.store_consent("SPK_001", "CNS_x", b"{}")
+    assert client.buckets["private-consent-bucket"].objects == {"CONSENT/SPK_001/CNS_x.json": b"{}"}
+    assert client.buckets["private-test-bucket"].objects == {}
+    with pytest.raises((ConsentConflictError, StorageError)):
+        await storage.store_consent("SPK_001", "CNS_x", b"{}")
+

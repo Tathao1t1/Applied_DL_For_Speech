@@ -1,0 +1,407 @@
+Prompt_ID,Category,Target_Word,Review_Severity,Script,Review_Issue,Suggested_Script,Suggested_Word_Count
+P_0115,Dental_Fricatives,think,High,I think about my work before I start our work.,Self-contradictory: 'my work ... our work'.,I think about my work before I start the day.,10
+P_0137,Final_Voicing,size,High,The size of this bowl suits our family very easily.,'suits our family very easily' is ungrammatical collocation.,The size of this bowl suits our family very well.,10
+P_0209,Sibilants,soup,High,The soup is ready when the vegetables become warm.,"Logic: soup is ready when vegetables are soft, not merely warm.",The soup is ready when the vegetables become soft.,9
+P_0502,Sibilants,shirt,High,The shirt hangs near the window until it becomes warm.,"Logic: clothes hang until DRY, not 'warm'.",The shirt hangs near the window until it becomes dry.,10
+P_0521,Tense_Lax_Vowels,head,High,I wash my head after playing outside in the heat.,'wash my head' — English says 'wash my hair'.,I cover my head when I play outside in the heat.,11
+P_0558,Final_Voicing,cold,High,Cold soup tastes better after we warm it on the fire.,Contradiction: warmed soup is no longer cold.,Cold soup tastes good on a hot summer day.,9
+P_0606,Dental_Fricatives,think,High,I think about the lesson before I start the lesson.,Repetition: 'the lesson before I start the lesson'.,I think about the lesson before I start my homework.,10
+P_0675,Final_Voicing,love,High,We love family meals because everyone helps in the garden.,Non-sequitur: loving meals BECAUSE everyone helps in the garden.,We love family meals because everyone sits together.,8
+P_0679,Final_Voicing,egg,High,The egg is ready when the water begins to warm up.,Logic: an egg isn't ready when water merely starts to warm.,The egg is ready a few minutes after the water boils.,11
+P_0842,Dental_Fricatives,thank,High,We thank the driver for the meal after class.,Non-sequitur: thanking a driver for a meal after class.,We thank the driver for the ride after class.,9
+P_0947,Tense_Lax_Vowels,fish,High,A fish can hide under the leaves in the yard pool.,'yard pool' is not a real compound.,A fish can hide under the leaves in the garden pond.,11
+P_0948,Tense_Lax_Vowels,milk,High,We pour milk over cereal before the school day ends.,"Contradiction: cereal is eaten at breakfast, not 'before the school day ends'.",We pour milk over cereal before we leave for school.,10
+P_0949,Tense_Lax_Vowels,fish,High,A fish can hide under the leaves in the house pool.,'house pool' is not a real compound.,A fish can hide under the leaves in the fish tank.,11
+P_1005,Tense_Lax_Vowels,head,High,I wash my head after playing outside in the rain.,'wash my head' — English says 'wash my hair'.,I cover my head when I play outside in the rain.,11
+P_1006,Tense_Lax_Vowels,fish,High,A fish can hide under the leaves in the room pool.,'room pool' is not a real compound.,A fish can hide under the plants in the fish tank.,11
+P_1028,Dental_Fricatives,thank,High,I thank the aunt because they help me with my homework.,'the aunt' + 'they' — wrong article and pronoun.,I thank my aunt because she helps me with my homework.,11
+P_1086,Dental_Fricatives,thirty,High,Thirty pages remain in the book before the story continues.,Logic: pages don't 'remain before the story continues'.,Thirty pages remain in the book before the story ends.,10
+P_1097,Final_Voicing,road,High,We cross the road only when the light turns bright.,Wrong fact: you cross when the light turns GREEN.,We cross the road only when the light turns green.,10
+P_1126,Tense_Lax_Vowels,head,High,I wash my head after playing outside in the sun.,'wash my head' — English says 'wash my hair'.,I cover my head when I play outside in the sun.,11
+P_1127,Tense_Lax_Vowels,head,High,I wash my head after playing outside in the garden.,'wash my head' — English says 'wash my hair'.,I dry my head with a towel after playing in the garden.,12
+P_1170,Sibilants,soup,High,The soup is ready when the vegetables become hot.,"Logic: soup is ready when vegetables are soft, not hot.",The soup is ready when the vegetables become tender.,9
+P_1185,Tense_Lax_Vowels,head,High,She rests her head on the pillow before she rests.,Repetition: 'rests her head ... before she rests'.,She rests her head on the pillow before she sleeps.,10
+P_1244,Tense_Lax_Vowels,head,High,His head hurts when he stays outside in the hot heat.,Tautology: 'hot heat'.,His head hurts when he stays outside in the heat.,10
+P_1246,Tense_Lax_Vowels,head,High,I wash my head after playing outside in the yard.,'wash my head' — English says 'wash my hair'.,I dry my head with a towel after playing in the yard.,12
+P_1250,Tense_Lax_Vowels,head,High,I wash my head after playing outside in the house.,'wash my head' + 'outside in the house' (contradiction).,I dry my head with a towel after playing in the rain.,12
+P_1280,Final_Voicing,word,High,The word looks different when it begins a new lesson.,Meaning unclear: a word 'begins a new lesson'.,The word looks different when it begins a sentence.,9
+P_1286,Sibilants,shirt,High,The shirt hangs near the window until it becomes ready.,'until it becomes ready' — meaningless for a shirt.,The shirt hangs near the window until it becomes dry.,10
+P_1303,Tense_Lax_Vowels,head,High,I wash my head after playing outside in the room.,'wash my head' + 'outside in the room' (contradiction).,I dry my head with a towel after I wash my hair.,12
+P_1351,Consonant_Clusters,train,High,The train arrives before the morning class begins at the station.,Misplaced phrase: the class doesn't begin 'at the station'.,The train arrives at the station before the morning class begins.,11
+P_1404,Sibilants,job,High,The job starts early so we leave home before morning.,'leave home before morning' is illogical.,The job starts early so we leave home before dawn.,10
+P_1421,Tense_Lax_Vowels,tea,High,This mother makes tea when the family sits down to read.,'This mother' sounds wrong; use 'My mother'.,My mother makes tea when the family sits down to read.,11
+P_1423,Tense_Lax_Vowels,tea,High,That mother makes tea when the family sits down to read.,'That mother' sounds wrong; use 'My mother'.,My mother makes tea when the family sits down to read.,11
+P_1441,Dental_Fricatives,thirty,High,Thirty pages remain in the book before the story begins again.,Logic: pages don't 'remain before the story begins again'.,Thirty pages remain in the book before the last chapter.,10
+P_1485,Tense_Lax_Vowels,head,High,The head feels tired after I read for many pages.,'The head' for one's own head is unnatural.,My head feels tired after I read so many pages.,10
+P_1489,Tense_Lax_Vowels,red,High,A red cup rests on the table beside the kitchen table.,Repetition: 'on the table beside the kitchen table'.,A red cup rests on the table beside the kitchen sink.,11
+P_1522,Sibilants,jacket,High,She wears a jacket when the rain begins in the house.,Rain begins 'in the house' — contradiction.,She wears a jacket when the rain begins to pour.,10
+P_1589,Sibilants,zoo,High,My zoo has a quiet path beside the trees.,'My zoo' — a person doesn't own a zoo.,Our zoo has a quiet path beside the trees.,9
+P_1597,Consonant_Clusters,school,High,The school opens its doors before the children arrive each evening.,Schools don't open 'each evening' before children arrive.,The school opens its doors before the children arrive each Monday.,11
+P_1602,Tense_Lax_Vowels,head,High,This head feels tired after I read for many pages.,'This head' for one's own head is wrong.,My head feels tired after I read so many pages.,10
+P_1604,Tense_Lax_Vowels,head,High,That head feels tired after I read for many pages.,'That head' for one's own head is wrong.,My head feels tired after I read so many pages.,10
+P_1642,Sibilants,job,High,The job starts early so we leave home before lunch.,"Contradiction: starts early, but leave before LUNCH.",The job starts early so we leave home at six.,10
+P_1647,Sibilants,jacket,High,She wears a jacket when the rain begins in the room.,Rain begins 'in the room' — contradiction.,She wears a jacket when the rain begins again.,9
+P_1653,Consonant_Clusters,play,High,They play near the house until the sky becomes quiet.,'until the sky becomes quiet' is meaningless.,They play near the house until the sky becomes dark.,10
+P_1702,Sibilants,zoo,High,My zoo has a quiet path beside the garden.,'My zoo' — a person doesn't own a zoo.,Our zoo has a quiet path beside the garden.,9
+P_1704,Sibilants,shirt,High,The shirt hangs near the door until it becomes warm.,"Logic: clothes hang until DRY, not 'warm'.",The shirt hangs near the door until it becomes dry.,10
+P_1717,Consonant_Clusters,fresh,High,My fresh air helps us feel better after staying inside.,'My fresh air' — air isn't owned.,The fresh air helps us feel better after staying inside.,10
+P_1728,Tense_Lax_Vowels,seat,High,My seat is beside the bed near the kitchen sink.,A bed near the kitchen sink is implausible.,My seat is beside the bed near the window.,9
+P_1732,Sibilants,zipper,High,My zipper on my jacket gets stuck before work.,Double possessive: 'My zipper on my jacket'.,The zipper on my jacket gets stuck before work.,9
+P_1763,Sibilants,shirt,High,The shirt hangs near the table until it becomes warm.,"Logic: clothes hang until DRY, not 'warm'.",The shirt hangs near the table until it becomes dry.,10
+P_1768,Sibilants,shirt,High,The shirt hangs near the wall until it becomes warm.,"Logic: clothes hang until DRY, not 'warm'.",The shirt hangs near the wall until it becomes dry.,10
+P_1770,Sibilants,sea,High,My sea is blue beyond the village at noon.,'My sea' — there is only one sea; use 'The'.,The sea is blue beyond the village at noon.,9
+P_1788,Tense_Lax_Vowels,feel,High,We feel ready after they pack the books for school.,Pronoun mismatch: 'We feel ready after THEY pack'.,We feel ready after we pack the books for school.,10
+P_1792,Tense_Lax_Vowels,feel,High,I feel ready after they pack the books for school.,Pronoun mismatch: 'I feel ready after THEY pack'.,I feel ready after I pack the books for school.,10
+P_1824,Sibilants,soup,High,My soup is ready when the vegetables become warm.,"Logic: soup is ready when vegetables are soft, not warm.",The soup is ready when the vegetables become soft.,9
+P_1830,Sibilants,sun,High,We watch the sun rise above the hills each evening.,Impossible: the sun doesn't rise in the evening.,We watch the sun set behind the hills each evening.,10
+P_1846,Tense_Lax_Vowels,hat,High,Her hat keeps the sun away from her eyes in winter.,Contradiction: hat keeps the sun from her eyes 'in winter' is weak; 'at night' (P_1852) is impossible.,Her hat keeps the sun away from her eyes in spring.,11
+P_1847,Tense_Lax_Vowels,feel,High,You feel ready after they pack the books for school.,Pronoun mismatch: 'You feel ready after THEY pack'.,Students feel ready after they pack their books for school.,9
+P_1852,Tense_Lax_Vowels,hat,High,Her hat keeps the sun away from her eyes at night.,Impossible: sun in her eyes at night.,Her hat keeps the sun away from her eyes at noon.,11
+P_1854,Dental_Fricatives,three,High,Three clean plates remain on the floor after dinner.,Plates on the FLOOR after dinner is implausible.,Three clean plates remain on the counter after dinner.,9
+P_1856,Dental_Fricatives,they,High,They put clean plates on the floor before dinner begins.,Putting plates on the FLOOR before dinner is implausible.,They put clean plates on the mat before the picnic begins.,11
+P_1865,Dental_Fricatives,there,High,There are fresh apples in the bowl on the floor.,A fruit bowl on the FLOOR is implausible.,There are fresh apples in the bowl on the table.,10
+P_1909,Tense_Lax_Vowels,tea,High,This mother makes tea when the family sits down to talk.,'This mother' sounds wrong; use 'My mother'.,My mother makes tea when the family sits down to talk.,11
+P_1926,Dental_Fricatives,that,High,That old chair belongs beside the table near the table.,Repetition: 'beside the table near the table'.,That old chair belongs beside the table near the lamp.,10
+P_1933,Final_Voicing,food,High,The food stays warm while the family sets the room.,'sets the room' is not English.,The food stays warm while the family sets the table.,10
+P_1943,Sibilants,sun,High,My sun dries the clothes after the rain passes.,'My sun' — there is only one sun; use 'The'.,The sun dries the clothes after the rain passes.,9
+P_1947,Sibilants,soup,High,This soup is ready when the vegetables become warm.,"Logic: soup is ready when vegetables are soft, not warm.",This soup is ready when the vegetables become soft.,9
+P_1969,Tense_Lax_Vowels,tea,High,That mother makes tea when the family sits down to talk.,'That mother' sounds wrong; use 'My mother'.,My mother makes tea when the family sits down to talk.,11
+P_2001,Sibilants,soup,High,That soup is ready when the vegetables become warm.,"Logic: soup is ready when vegetables are soft, not warm.",That soup is ready when the vegetables become soft.,9
+P_2007,Sibilants,massage,High,My aunt gets a massage after classing in the kitchen.,'classing' is not a word.,My aunt gets a massage after cooking in the kitchen.,10
+P_2032,Sibilants,massage,High,My aunt gets a massage after lunching in the kitchen.,'lunching' is not natural here.,My aunt gets a massage after cooking lunch in the kitchen.,11
+P_2043,Dental_Fricatives,that,High,That old chair belongs beside the door near the door.,Repetition: 'beside the door near the door'.,That old chair belongs beside the door near the stairs.,10
+P_2065,Sibilants,sun,High,This sun dries the clothes after the rain passes.,'This sun' — there is only one sun; use 'The'.,The sun dries the clothes after the rain passes.,9
+P_2068,Sibilants,massage,High,My aunt gets a massage after classing in the shop.,'classing' is not a word.,My aunt gets a massage after working in the shop.,10
+P_2069,Sibilants,sun,High,That sun dries the clothes after the rain passes.,'That sun' — there is only one sun; use 'The'.,The sun dries the clothes after the rain passes.,9
+P_2121,Sibilants,massage,High,My aunt gets a massage after lunching in the shop.,'lunching' is not natural here.,My aunt gets a massage after a busy day in the shop.,12
+P_2134,Consonant_Clusters,fresh,High,My fresh air helps us feel better after staying at home.,'My fresh air' — air isn't owned.,The fresh air helps us feel better after staying at home.,11
+P_2151,Dental_Fricatives,thank,High,I thank the neighbor because they help me with my reading.,'the neighbor ... they' — awkward article and pronoun.,I thank my neighbor because she helps me with my reading.,11
+P_2175,Final_Voicing,cold,High,Cold soup tastes better after we warm it on the stove.,Contradiction: warmed soup is no longer cold.,Cold soup is nice to eat when the weather is hot.,11
+P_2183,Sibilants,shirt,High,The shirt hangs near the door until it becomes ready.,'until it becomes ready' — meaningless for a shirt.,The shirt hangs near the door until it becomes dry.,10
+P_2213,Tense_Lax_Vowels,head,High,The head feels tired after I read for many minutes.,'The head' + 'many minutes'.,My head feels tired after I read for a long time.,11
+P_2243,Sibilants,zoo,High,My zoo has a quiet path beside the pond.,'My zoo' — a person doesn't own a zoo.,Our zoo has a quiet path beside the pond.,9
+P_2245,Sibilants,massage,High,My aunt gets a massage after classing in the field.,'classing' is not a word.,My aunt gets a massage after working in the field.,10
+P_2249,Sibilants,massage,High,My aunt gets a massage after lunching in the field.,'lunching' is not natural here.,My aunt gets a massage after a long day in the field.,12
+P_2250,Sibilants,sun,High,My sun warms the garden while the children play nearby.,'My sun' — there is only one sun; use 'The'.,The sun warms the garden while the children play nearby.,10
+P_2267,Tense_Lax_Vowels,tea,High,This mother makes tea when the family sits down to eat.,'This mother' sounds wrong; use 'My mother'.,My mother makes tea when the family sits down to eat.,11
+P_2274,Sibilants,sun,High,This sun warms the garden while the children play nearby.,'This sun' — there is only one sun; use 'The'.,The sun warms the garden while the children play nearby.,10
+P_2280,Sibilants,sea,High,This sea is blue beyond the village at noon.,'This sea' — there is only one sea; use 'The'.,The sea is blue beyond the village at noon.,9
+P_2282,Dental_Fricatives,three,High,Three clean plates remain on the floor after breakfast.,Plates on the FLOOR is implausible.,Three clean plates remain on the counter after breakfast.,9
+P_2284,Dental_Fricatives,they,High,They put clean plates on the floor before dinner starts.,Putting plates on the FLOOR before dinner is implausible.,They put clean plates on the table before dinner starts.,10
+P_2290,Dental_Fricatives,thunder,High,Thunder shakes the windows while the family waits in the yard.,Contradiction: thunder shakes windows while family waits IN THE YARD.,Thunder shakes the windows while the family waits in the hall.,11
+P_2297,Final_Voicing,word,High,The word looks different when it begins a new page.,Meaning unclear: a word 'begins a new page'.,The word looks different when it starts with a capital letter.,11
+P_2301,Sibilants,sea,High,That sea is blue beyond the village at noon.,'That sea' — there is only one sea; use 'The'.,The sea is blue beyond the village at noon.,9
+P_2330,Tense_Lax_Vowels,tea,High,That mother makes tea when the family sits down to eat.,'That mother' sounds wrong; use 'My mother'.,My mother makes tea when the family sits down to eat.,11
+P_2341,Dental_Fricatives,this,High,This cup belongs on the table above the kitchen counter.,Contradiction: 'on the table above the kitchen counter'.,This cup belongs on the shelf above the kitchen counter.,10
+P_2361,Sibilants,sun,High,That sun warms the garden while the children play nearby.,'That sun' — there is only one sun; use 'The'.,The sun warms the garden while the children play nearby.,10
+P_2366,Sibilants,shirt,High,The shirt hangs near the table until it becomes ready.,'until it becomes ready' — meaningless for a shirt.,The shirt hangs near the table until it becomes dry.,10
+P_2369,Sibilants,sun,High,My sun shines over the farm when the sky is clear.,'My sun' — there is only one sun; use 'The'.,The sun shines over the farm when the sky is clear.,11
+P_2370,Sibilants,sun,High,This sun shines over the farm when the sky is clear.,'This sun' — there is only one sun; use 'The'.,The sun shines over the farm when the sky is clear.,11
+P_2378,Consonant_Clusters,price,High,My price seems fair for a bag of fresh rice.,'My price' — wrong possessor.,The price seems fair for a bag of fresh rice.,10
+P_2392,Tense_Lax_Vowels,head,High,This head feels tired after I read for many minutes.,'This head' + 'many minutes'.,My head feels tired after I read for a long time.,11
+P_2398,Dental_Fricatives,this,High,This cup belongs on the desk above the kitchen counter.,Contradiction: 'on the desk above the kitchen counter'.,This cup belongs on the hook above the kitchen counter.,10
+P_2406,Dental_Fricatives,thunder,High,Thunder shakes the windows while the family waits in the garden.,Contradiction: thunder shakes windows while family waits IN THE GARDEN.,Thunder shakes the windows while the family waits in the kitchen.,11
+P_2423,Sibilants,sun,High,That sun shines over the farm when the sky is clear.,'That sun' — there is only one sun; use 'The'.,The sun shines over the farm when the sky is clear.,11
+P_2428,Sibilants,zebra,High,My zebra lives with other animals on the open plain.,'My zebra' — people don't own zebras.,The zebra lives with other animals on the open plain.,10
+P_2457,Sibilants,zebra,High,My zebra eats grass near the fence in the afternoon.,'My zebra' — people don't own zebras.,The zebra eats grass near the fence in the afternoon.,10
+P_2460,Final_Voicing,road,High,We cross the road only when the light turns red.,"Wrong/unsafe fact: you cross on GREEN, not red.",We cross the road only when the light turns green.,10
+P_2469,Dental_Fricatives,thank,High,I thank the uncle because they help me with my reading.,'the uncle ... they' — wrong article and pronoun.,I thank my uncle because he helps me with my reading.,11
+P_2483,Sibilants,sun,High,My sun comes through the window during lunch.,'My sun' — there is only one sun; use 'The'.,The sun comes through the window during lunch.,8
+P_2484,Sibilants,sea,High,My sea looks calm when the wind becomes quiet.,'My sea' — there is only one sea; use 'The'.,The sea looks calm when the wind becomes quiet.,9
+P_2488,Sibilants,shirt,High,The shirt hangs near the wall until it becomes ready.,'until it becomes ready' — meaningless for a shirt.,The shirt hangs near the wall until it becomes dry.,10
+P_2498,Consonant_Clusters,fruit,High,We wash the fruit before placing it on the floor.,Washing fruit then placing it ON THE FLOOR is implausible.,We wash the fruit before placing it in the bowl.,10
+P_2505,Tense_Lax_Vowels,head,High,That head feels tired after I read for many minutes.,'That head' + 'many minutes'.,My head feels tired after I read for a long time.,11
+P_2511,Sibilants,cheap,High,This cheap shoes feel comfortable when I walk to school.,Number disagreement: 'This cheap shoes'.,These cheap shoes feel comfortable when I walk to school.,10
+P_2527,Dental_Fricatives,that,High,That old chair belongs beside the window near the window.,Repetition: 'beside the window near the window'.,That old chair belongs beside the window near the plant.,10
+P_2534,Final_Voicing,cars,High,Cars line up near the market before the shops begin.,"'before the shops begin' — shops open, they don't 'begin'.",Cars line up near the market before the shops open.,10
+P_2541,Sibilants,cheap,High,That cheap shoes feel comfortable when I walk to school.,Number disagreement: 'That cheap shoes'.,Those cheap shoes feel comfortable when I walk to school.,10
+P_2548,Sibilants,cheap,High,This cheap shoes feel comfortable when I walk slowly.,Number disagreement: 'This cheap shoes'.,These cheap shoes feel comfortable when I walk slowly.,9
+P_2550,Sibilants,sea,High,This sea looks calm when the wind becomes quiet.,'This sea' — there is only one sea; use 'The'.,The sea looks calm when the wind becomes quiet.,9
+P_2554,Consonant_Clusters,stop,High,They stop for water before we walk up the path.,Pronoun clash: 'They stop ... before WE walk'.,They stop for water before they walk up the path.,10
+P_2569,Tense_Lax_Vowels,tea,High,This mother makes tea when the family sits down to rest.,'This mother' sounds wrong; use 'My mother'.,My mother makes tea when the family sits down to rest.,11
+P_2572,Sibilants,sea,High,That sea looks calm when the wind becomes quiet.,'That sea' — there is only one sea; use 'The'.,The sea looks calm when the wind becomes quiet.,9
+P_2580,Dental_Fricatives,those,High,Those clean plates can stay on the floor until breakfast.,Clean plates on the FLOOR is implausible.,Those clean plates can stay on the counter until breakfast.,10
+P_2583,Dental_Fricatives,this,High,This cup belongs on the floor above the kitchen counter.,Contradiction: 'on the floor above the kitchen counter'.,This cup belongs in the cupboard above the kitchen counter.,10
+P_2588,Dental_Fricatives,thick,High,The thick coat keeps the child warm at the weekend air.,Ungrammatical: 'at the weekend air'.,The thick coat keeps the child warm in the cold air.,11
+P_2590,Dental_Fricatives,then,High,Then my mother places the warm bread on the floor.,Bread placed on the FLOOR is implausible.,Then my mother places the warm bread on the plate.,10
+P_2604,Sibilants,shirt,High,My shirt hangs near the window until it becomes warm.,"Logic: clothes hang until DRY, not 'warm'.",My shirt hangs near the window until it becomes dry.,10
+P_2610,Sibilants,zebra,High,My zebra eats grass near the fence in the evening.,'My zebra' — people don't own zebras.,The zebra eats grass near the fence in the evening.,10
+P_2618,Consonant_Clusters,train,High,My train stops so the family can get on safely.,'My train' — trains aren't personally owned.,The train stops so the family can get on safely.,10
+P_2619,Consonant_Clusters,fresh,High,My fresh air helps us feel better after staying at school.,'My fresh air' — air isn't owned.,The fresh air helps us feel better after staying at school.,11
+P_2634,Sibilants,shirt,High,This shirt hangs near the window until it becomes warm.,"Logic: clothes hang until DRY, not 'warm'.",This shirt hangs near the window until it becomes dry.,10
+P_2641,Dental_Fricatives,these,High,before school these ripe apples will be ready to eat.,Lowercase start + fronted phrase.,These ripe apples will be ready to eat before school.,10
+P_2642,Dental_Fricatives,these,High,after work these ripe apples will be ready to eat.,Lowercase start + fronted phrase.,These ripe apples will be ready to eat after work.,10
+P_2646,Dental_Fricatives,this,High,This cup belongs on the table above the kitchen bench.,Contradiction: 'on the table above the kitchen bench'.,This cup belongs on the shelf above the kitchen bench.,10
+P_2661,Sibilants,sea,High,My sea looks wide from the path above the sand.,'My sea' — there is only one sea; use 'The'.,The sea looks wide from the path above the sand.,10
+P_2662,Sibilants,cheap,High,That cheap shoes feel comfortable when I walk slowly.,Number disagreement: 'That cheap shoes'.,Those cheap shoes feel comfortable when I walk slowly.,9
+P_2668,Sibilants,shirt,High,That shirt hangs near the window until it becomes warm.,"Logic: clothes hang until DRY, not 'warm'.",That shirt hangs near the window until it becomes dry.,10
+P_2698,Dental_Fricatives,there,High,after work there are three clean cups beside the sink.,Lowercase start.,"After work, there are three clean cups beside the sink.",10
+P_2699,Sibilants,sun,High,This sun comes through the window during lunch.,'This sun' — there is only one sun; use 'The'.,The sun comes through the window during lunch.,8
+P_0034,Consonant_Clusters,play,Medium,We walked along the street before we went out to play.,Logic: walking along the street already is 'going out'.,We walked along the street and then went out to play.,11
+P_0043,Tense_Lax_Vowels,milk,Medium,My milk is ready when I sit down for dinner.,'My milk is ready' is unnatural; milk isn't prepared.,My milk is poured when I sit down for dinner.,10
+P_0050,Tense_Lax_Vowels,pen,Medium,The man finds a red hat beside his pen.,Odd scene: a hat found beside a pen; 'pen' is also ambiguous (animal pen).,The man puts his pen in the pocket of his red hat.,12
+P_0091,Consonant_Clusters,clean,Medium,We clean the dishes together while the water stays ready.,'while the water stays ready' is not idiomatic.,We clean the dishes together while the water is still hot.,11
+P_0116,Dental_Fricatives,there,Medium,There is enough food for everyone when the guests come home.,Guests don't 'come home'.,There is enough food for everyone when the guests arrive.,10
+P_0141,Sibilants,shoe,Medium,I wash my face and brush each shoe after muddy play.,Awkward chain 'wash my face and brush each shoe after muddy play'.,I brush each shoe after playing in the mud.,9
+P_0159,Consonant_Clusters,act,Medium,The children act out a story when the teacher starts.,'when the teacher starts' — starts what? Incomplete.,The children act out a story when the teacher starts the lesson.,12
+P_0160,Consonant_Clusters,fact,Medium,A simple fact can help the class answer the problem.,"One answers a question, not a problem.",A simple fact can help the class solve the problem.,10
+P_0163,Tense_Lax_Vowels,pan,Medium,Dad helps the men carry a pan into the kitchen.,Implausible: several men needed to carry one pan.,Dad helps me carry a big pan into the kitchen.,10
+P_0176,Final_Voicing,red,Medium,His red nose and tired eyes hurt after a long walk.,A red nose doesn't 'hurt' after a walk; mixed subjects.,His nose turns red and his eyes feel tired after a long walk.,13
+P_0192,Final_Voicing,eyes,Medium,The child eyes the cake while the family prepares breakfast.,'eyes' used as a verb (probably not intended for the target) + cake at breakfast.,The child's eyes follow the cake while the family prepares dessert.,11
+P_0200,Final_Voicing,bad,Medium,The bad road becomes hard to use after heavy storms.,'bad road becomes hard to use' is clumsy.,The bad road is hard to drive on after heavy storms.,11
+P_0225,Tense_Lax_Vowels,feel,Medium,I feel cold when the wind comes through the wall.,Wind doesn't come 'through the wall'.,I feel cold when the wind comes through the window.,10
+P_0249,Dental_Fricatives,thank,Medium,We thank the parent for the book after class.,"'the parent' (singular, definite) sounds unnatural.",We thank our parents for the book after class.,9
+P_0263,Sibilants,garage,Medium,The garage stays dry during heavy rain in the storm.,Redundant: 'heavy rain in the storm'.,The garage stays dry during heavy rain and storms.,9
+P_0265,Sibilants,sea,Medium,Our boat stays near the sea when the weather is calm.,A boat is on the sea; 'near the sea' is illogical.,Our boat stays near the shore when the sea is calm.,11
+P_0320,Final_Voicing,noise,Medium,The noise becomes quiet after the family closes the window.,Noise doesn't 'become quiet'; it stops or fades.,The noise fades after the family closes the window.,9
+P_0322,Sibilants,beige,Medium,The beige blanket covers the bed when the room feels quiet.,Non-sequitur: blanket covers the bed 'when the room feels quiet'.,The beige blanket covers the bed when the room feels cold.,11
+P_0328,Sibilants,soup,Medium,The soup stays warm while the family sets the cups.,"One sets the table, not 'sets the cups'.",The soup stays warm while the family sets out the cups.,11
+P_0329,Sibilants,soup,Medium,The soup stays warm while the family sets the bowls.,"One sets the table, not 'sets the bowls'.",The soup stays warm while the family sets out the bowls.,11
+P_0333,Consonant_Clusters,fresh,Medium,I bring fresh flowers inside before the weather becomes dark.,Weather doesn't 'become dark'.,I bring fresh flowers inside before it gets dark.,9
+P_0348,Tense_Lax_Vowels,bed,Medium,The bed feels soft after we change the clean sheets.,'change the clean sheets' — you put ON clean sheets.,The bed feels soft after we put on clean sheets.,10
+P_0352,Dental_Fricatives,this,Medium,This picture stays near the window until the room gets dark.,A picture staying somewhere 'until the room gets dark' is meaningless.,This picture hangs near the window where the light is good.,11
+P_0365,Dental_Fricatives,this,Medium,This picture stays near the wall until the room gets dark.,Same issue: 'until the room gets dark'.,This picture hangs on the wall above my bed.,9
+P_0370,Dental_Fricatives,thank,Medium,We thank the friend for the lesson after class.,'the friend' is unnatural; 'after class' clashes with friend.,We thank our friend for the lesson after class.,9
+P_0382,Sibilants,massage,Medium,A short massage helps me rest after the long work.,'after the long work' is ungrammatical.,A short massage helps me rest after a long day at work.,12
+P_0388,Sibilants,chair,Medium,The chair feels comfortable when I sit for reading.,'sit for reading' is not idiomatic.,The chair feels comfortable when I sit and read.,9
+P_0400,Consonant_Clusters,fact,Medium,The fact helps us understand why the rain starts.,A fact explaining 'why the rain starts' is clumsy.,The fact helps us understand why rain falls from clouds.,10
+P_0410,Tense_Lax_Vowels,head,Medium,My head feels tired after I read for many minutes.,'for many minutes' is unnatural.,My head feels tired after I read for a long time.,11
+P_0419,Final_Voicing,food,Medium,The food stays warm while the family sets the cups.,"One sets the table, not 'sets the cups'.",The food stays warm while the family sets out the cups.,11
+P_0430,Dental_Fricatives,then,Medium,Then we put the clean cups beside the kitchen kettle.,'kitchen kettle' — cups beside a kettle is fine but the compound is odd.,Then we put the clean cups beside the kettle.,9
+P_0439,Final_Voicing,noise,Medium,We hear noise from the kitchen while dinner is ready.,'while dinner is ready' — should be in progress.,We hear noise from the kitchen while dinner is cooking.,10
+P_0450,Sibilants,jacket,Medium,She wears a jacket when the rain begins in the garden.,Rain doesn't begin 'in the garden' specifically.,She wears a jacket when the rain begins to fall.,10
+P_0473,Final_Voicing,shoes,Medium,The shoes stay clean when we walk on the clean path.,Repetitive and circular: 'stay clean ... clean path'.,The shoes stay clean when we walk on the dry path.,11
+P_0508,Sibilants,shop,Medium,The shop sells fruit and milk near the bus gate.,'bus gate' is not a real compound.,The shop sells fruit and milk near the bus stop.,10
+P_0518,Consonant_Clusters,fact,Medium,I write one fact about the animal in my page.,'in my page' — should be 'on my page'.,I write one fact about the animal on my page.,10
+P_0569,Sibilants,shirt,Medium,Her shirt stays folded inside the top shelf.,"'folded inside the top shelf' — on, not inside.",Her shirt stays folded on the top shelf.,8
+P_0587,Tense_Lax_Vowels,feel,Medium,I feel better after resting at home for a little time.,'for a little time' — say 'a little while'.,I feel better after resting at home for a little while.,11
+P_0613,Final_Voicing,size,Medium,This size of cup holds enough water for the class.,'This size of cup' + one cup for a whole class is illogical.,This size of cup holds enough water for one child.,10
+P_0626,Sibilants,chair,Medium,The chair feels comfortable when I sit for class.,'sit for class' is not idiomatic.,The chair feels comfortable when I sit in class.,9
+P_0645,Tense_Lax_Vowels,bed,Medium,My bed is ready after I put the blanket in order.,'put the blanket in order' is not idiomatic.,My bed is ready after I smooth out the blanket.,10
+P_0764,Tense_Lax_Vowels,fish,Medium,We cook fish for dinner when the family visits home.,'the family visits home' is odd.,We cook fish for dinner when the family comes home.,10
+P_0778,Final_Voicing,size,Medium,This size of cup holds enough water for the walk.,'This size of cup' is awkward.,This size of bottle holds enough water for the walk.,10
+P_0799,Final_Voicing,word,Medium,The word appears near the top of the lesson.,"Words appear on a page, not 'at the top of the lesson'.",The word appears near the top of the page.,9
+P_0812,Consonant_Clusters,problem,Medium,The class talks about the problem before choosing a way.,'choosing a way' is incomplete.,The class talks about the problem before choosing a solution.,10
+P_0813,Consonant_Clusters,act,Medium,They act in the story before the lesson ends.,'act in the story' — say 'act out the story'.,They act out the story before the lesson ends.,9
+P_0815,Consonant_Clusters,fact,Medium,The fact helps us understand why the rain stops.,A fact explaining 'why the rain stops' is clumsy.,The fact helps us understand why rain stops falling.,9
+P_0817,Consonant_Clusters,skin,Medium,The child washes the skin on her hands before lunch.,'washes the skin on her hands' — just 'washes her hands'.,The child washes her hands and skin before lunch.,9
+P_0822,Tense_Lax_Vowels,bed,Medium,The bed feels soft after we change the clean pillow.,'change the clean pillow' — unnatural.,The bed feels soft after we add a clean pillow.,10
+P_0862,Sibilants,shirt,Medium,The shirt feels soft after we wash it by ourselves.,'wash it by ourselves' is odd.,The shirt feels soft after we wash it at home.,10
+P_0865,Sibilants,shop,Medium,The shop stays open while people finish their walk.,A shop staying open while people 'finish their walk' is odd.,The shop stays open while people finish their shopping.,9
+P_0889,Tense_Lax_Vowels,milk,Medium,A glass of milk helps the child feel ready.,'helps the child feel ready' — ready for what?,A glass of milk helps the child feel ready for school.,11
+P_0915,Final_Voicing,log,Medium,We move the log away from the gate before darkness.,'before darkness' — say 'before dark'.,We move the log away from the gate before dark.,10
+P_0917,Final_Voicing,cars,Medium,Cars move slowly past the school at the start of morning.,'at the start of morning' is not idiomatic.,Cars move slowly past the school early in the morning.,10
+P_0962,Dental_Fricatives,this,Medium,This small jacket fits the child when the weather turns cold.,Logic: a jacket's fit doesn't depend on the weather.,This small jacket keeps the child warm when the weather turns cold.,12
+P_0972,Final_Voicing,drive,Medium,We drive home before the sun goes down in bad weather.,'before the sun goes down in bad weather' — odd combination.,We drive home before the sun goes down because of the bad weather.,13
+P_0973,Final_Voicing,leave,Medium,They leave school when the last lesson ends each week.,'each week' — school ends each day.,They leave school when the last lesson ends each day.,10
+P_0983,Sibilants,jacket,Medium,She wears a jacket when the rain begins on the walk.,'when the rain begins on the walk' is awkward.,She wears a jacket when it rains during the walk.,10
+P_0984,Sibilants,chair,Medium,The chair feels comfortable when I sit for work.,'sit for work' is not idiomatic.,The chair feels comfortable when I sit and work.,9
+P_0990,Sibilants,soup,Medium,The soup stays warm while the family sets the plates.,"One sets the table, not 'sets the plates'.",The soup stays warm while the family sets out the plates.,11
+P_1007,Tense_Lax_Vowels,bed,Medium,The bed feels soft after we change the clean blanket.,'change the clean blanket' — unnatural.,The bed feels soft after we add a clean blanket.,10
+P_1013,Consonant_Clusters,act,Medium,They act in the story before the lesson continues.,'act in the story' — say 'act out the story'.,They act out the story before the lesson continues.,9
+P_1037,Final_Voicing,bad,Medium,The bad road becomes hard to use after heavy rainfall.,'bad road becomes hard to use' is clumsy.,The bad road is hard to drive on after heavy rainfall.,11
+P_1044,Sibilants,shirt,Medium,The shirt feels soft after we wash it by machine.,'wash it by machine' — say 'in the machine'.,The shirt feels soft after we wash it in the machine.,11
+P_1083,Dental_Fricatives,this,Medium,This small jacket fits the child when the weather turns cool.,Logic: a jacket's fit doesn't depend on the weather.,This small jacket keeps the child warm when the weather turns cool.,12
+P_1093,Final_Voicing,noise,Medium,The noise becomes quiet after the family closes the gate.,Noise doesn't 'become quiet'; it stops or fades.,The noise fades after the family closes the gate.,9
+P_1124,Tense_Lax_Vowels,pan,Medium,The pan is clean after we wash it with warm soap.,"'warm soap' — say 'warm, soapy water'.",The pan is clean after we wash it with soap and water.,12
+P_1159,Final_Voicing,food,Medium,The food stays warm while the family sets the plates.,"One sets the table, not 'sets the plates'.",The food stays warm while the family sets out the plates.,11
+P_1182,Tense_Lax_Vowels,sheep,Medium,My sheep rest under a tree while the farmer works outside.,'My sheep ... while the farmer works' — whose sheep?,The sheep rest under a tree while the farmer works outside.,11
+P_1196,Sibilants,job,Medium,My brother finds a job near the village after the lesson.,Finding a job 'after the lesson' is odd.,My brother finds a job near the village after college.,10
+P_1200,Final_Voicing,love,Medium,We love family meals because everyone helps in the house.,Loose logic: love meals because everyone helps in the house.,We love family meals because everyone helps to cook.,9
+P_1206,Dental_Fricatives,this,Medium,This small jacket fits the child when the weather turns wet.,Logic: a jacket's fit doesn't depend on the weather.,This small jacket keeps the child dry when the weather turns wet.,12
+P_1216,Final_Voicing,noise,Medium,The noise becomes quiet after the family closes the door.,Noise doesn't 'become quiet'; it stops or fades.,The noise fades after the family closes the door.,9
+P_1224,Sibilants,sun,Medium,The sun shines over the farm when the sky is open.,'the sky is open' — say 'clear'.,The sun shines over the farm when the sky is blue.,11
+P_1238,Consonant_Clusters,skin,Medium,The child washes the skin on her hands before dinner.,'washes the skin on her hands' — just 'washes her hands'.,The child washes the dirt off her skin before dinner.,10
+P_1239,Consonant_Clusters,act,Medium,They act in the story before the lesson begins.,'act in the story' — say 'act out the story'.,They act out the story before the lesson begins.,9
+P_1243,Tense_Lax_Vowels,bed,Medium,The child gets into bed after reading a short page.,'reading a short page' is unnatural.,The child gets into bed after reading a few pages.,10
+P_1269,Dental_Fricatives,thin,Medium,A thin blanket covers the child when the room feels quiet.,Non-sequitur: blanket 'when the room feels quiet'.,A thin blanket covers the child when the room feels cool.,11
+P_1310,Tense_Lax_Vowels,bed,Medium,The bed feels soft after we change the clean covers.,'change the clean covers' — unnatural.,The bed feels soft after we put on clean covers.,10
+P_1311,Sibilants,jacket,Medium,She wears a jacket when the rain begins in the yard.,Rain doesn't begin 'in the yard' specifically.,She wears a jacket when it starts to rain outside.,10
+P_1352,Consonant_Clusters,grow,Medium,Plants grow faster when they receive enough light and sunlight.,Redundant: 'light and sunlight'.,Plants grow faster when they receive enough sunlight and water.,10
+P_1386,Dental_Fricatives,think,Medium,I think about the answer before I start our work.,Pronoun clash 'I ... our work'.,I think about the answer before I start my work.,10
+P_1396,Final_Voicing,big,Medium,The big room feels cool when the windows stay clean.,Non-sequitur: room feels cool because windows are CLEAN.,The big room feels cool when the windows are open.,10
+P_1451,Final_Voicing,size,Medium,This size of cup holds enough water for the whole family.,'This size of cup' for the whole family is illogical.,This size of pot holds enough soup for the whole family.,11
+P_1454,Final_Voicing,bad,Medium,The bad road becomes hard to use after heavy rain.,'bad road becomes hard to use' is clumsy.,The bad road is hard to drive on after heavy rain.,11
+P_1463,Sibilants,sea,Medium,Our boat stays near the sea when the weather is warm.,A boat is on the sea; 'near the sea' is illogical.,Our boat goes out to sea when the weather is warm.,11
+P_1472,Consonant_Clusters,stop,Medium,You stop beside the fence when the rain begins to fall.,Generic 'You' as subject is odd in a read-aloud narrative.,We stop beside the fence when the rain begins to fall.,11
+P_1496,Sibilants,chair,Medium,The chair feels comfortable when I sit for dinner.,'sit for dinner' — prefer 'sit down to dinner'.,The chair feels comfortable when I sit down to dinner.,10
+P_1538,Consonant_Clusters,train,Medium,The train arrives before the morning class begins at school.,Ambiguous: does the train arrive at school?,The train arrives before the morning class begins.,8
+P_1544,Tense_Lax_Vowels,red,Medium,A red cup rests on the desk beside the kitchen table.,A cup on a desk beside the kitchen table is odd.,A red cup rests on the shelf beside the kitchen table.,11
+P_1545,Tense_Lax_Vowels,red,Medium,A red cup rests on the floor beside the kitchen table.,A cup on the floor beside the kitchen table is odd.,A red cup rests on the bench beside the kitchen table.,11
+P_1563,Dental_Fricatives,thank,Medium,We thank the teacher for the meal after class.,Teachers don't usually provide the meal.,We thank the teacher for the lesson after class.,9
+P_1564,Dental_Fricatives,thank,Medium,I thank the teacher because they help me with my homework.,'they' for a single teacher reads oddly here.,I thank the teacher because she helps me with my homework.,11
+P_1586,Sibilants,sea,Medium,Our boat stays near the sea when the weather is clear.,A boat is on the sea; 'near the sea' is illogical.,Our boat goes out to sea when the weather is clear.,11
+P_1601,Tense_Lax_Vowels,feel,Medium,I feel better after resting at school for a little time.,'for a little time' — say 'a little while'.,I feel better after resting at school for a little while.,11
+P_1609,Tense_Lax_Vowels,feel,Medium,I feel better after resting at work for a little time.,'for a little time' — say 'a little while'.,I feel better after resting at work for a little while.,11
+P_1621,Dental_Fricatives,three,Medium,Three clean plates remain on the desk after dinner.,Clean plates remaining 'on the desk' after dinner is odd.,Three clean plates remain on the rack after dinner.,9
+P_1623,Dental_Fricatives,they,Medium,They put clean plates on the table before class begins.,Plates on the table 'before class begins' is odd.,They put clean books on the table before class begins.,10
+P_1639,Final_Voicing,red,Medium,A red cup rests on the desk beside the kitchen sink.,A desk beside the kitchen sink is implausible.,A red cup rests on the counter beside the kitchen sink.,11
+P_1654,Consonant_Clusters,fact,Medium,The fact helps us understand why the rain comes.,A fact explaining 'why the rain comes' is clumsy.,The fact helps us understand where rain comes from.,9
+P_1662,Tense_Lax_Vowels,red,Medium,A red cup rests on the floor beside the kitchen sink.,A cup resting on the floor beside the sink is odd.,A red cup rests on the counter beside the kitchen sink.,11
+P_1668,Tense_Lax_Vowels,sheep,Medium,My sheep rest under a tree while the farmer works nearby.,'My sheep ... while the farmer works' — whose sheep?,The sheep rest under a tree while the farmer works nearby.,11
+P_1683,Dental_Fricatives,this,Medium,This picture stays near the door until the room gets dark.,Same issue: 'until the room gets dark'.,This picture hangs near the door of the living room.,10
+P_1690,Dental_Fricatives,they,Medium,They put clean plates on the desk before dinner begins.,Putting plates on the desk before dinner is odd.,They put clean plates on the counter before dinner begins.,10
+P_1709,Sibilants,sea,Medium,Our boat stays near the sea when the weather is safe.,A boat is on the sea; 'near the sea' is illogical.,Our boat goes out to sea when the weather is safe.,11
+P_1711,Consonant_Clusters,ask,Medium,I ask the teacher for help when the lesson feels new.,Asking for help 'when the lesson feels new' is odd.,I ask the teacher for help when the lesson feels difficult.,11
+P_1713,Consonant_Clusters,start,Medium,I start my homework after dinner when the room is ready.,'when the room is ready' — vague.,I start my homework after dinner when the room is quiet.,11
+P_1725,Tense_Lax_Vowels,fish,Medium,We cook fish for lunch when the family visits home.,'the family visits home' is odd.,We cook fish for lunch when the family comes home.,10
+P_1761,Sibilants,zipper,Medium,This zipper on my jacket gets stuck before work.,'This zipper on my jacket' is awkward.,The zipper on my new jacket gets stuck before work.,10
+P_1764,Sibilants,zipper,Medium,That zipper on my jacket gets stuck before work.,'That zipper on my jacket' is awkward.,The zipper on my old jacket gets stuck before work.,10
+P_1771,Consonant_Clusters,fact,Medium,A simple fact can help the class answer the task.,One doesn't 'answer a task'.,A simple fact can help the class finish the task.,10
+P_1785,Tense_Lax_Vowels,fish,Medium,We cook fish for breakfast when the family visits home.,'the family visits home' is odd.,We cook fish for breakfast when the family comes home.,10
+P_1799,Dental_Fricatives,thirty,Medium,You count thirty books before putting them on the desk.,Generic 'You' as subject is odd.,We count thirty books before putting them on the desk.,10
+P_1815,Final_Voicing,egg,Medium,The egg stays in the bowl until the pan gets ready.,A pan doesn't 'get ready'.,The egg stays in the bowl until the pan gets hot.,11
+P_1818,Final_Voicing,cars,Medium,Cars move slowly past the school at the start of day.,'at the start of day' is not idiomatic.,Cars move slowly past the school at the start of the day.,12
+P_1827,Sibilants,sun,Medium,We watch the sun rise above the hills each week.,Watching the sunrise 'each week' is odd.,We watch the sun rise above the hills each Sunday.,10
+P_1862,Dental_Fricatives,they,Medium,They put clean plates on the table before class starts.,Plates on the table 'before class starts' is odd.,They put clean plates on the table before the party starts.,11
+P_1863,Dental_Fricatives,there,Medium,There are fresh apples in the bowl on the desk.,A fruit bowl on a desk is odd.,There are fresh apples in the bowl on the counter.,10
+P_1891,Consonant_Clusters,play,Medium,They play near the house until the sky becomes clear.,Playing 'until the sky becomes clear' is odd (usually until dark).,They play near the house until the sky becomes dark.,10
+P_1912,Consonant_Clusters,train,Medium,The train arrives before the morning class begins at sunrise.,'class begins at sunrise' — implausible.,The train arrives at sunrise before the morning class begins.,10
+P_1915,Dental_Fricatives,that,Medium,That blue cup stays beside the sink before school.,'stays beside the sink before school' — odd time anchor.,That blue cup stays beside the sink until after school.,10
+P_1961,Tense_Lax_Vowels,ship,Medium,My ship carries food to the town across the sea.,'My ship' — individuals rarely own ships; use 'The'.,The ship carries food to the town across the sea.,10
+P_1988,Dental_Fricatives,thirsty,Medium,The thirsty dog drinks clean water after running around the gate.,Running 'around the gate' is odd.,The thirsty dog drinks clean water after running around the park.,11
+P_2018,Consonant_Clusters,train,Medium,The train moves slowly when people stand near the road.,Trains don't run near people on the road.,The train moves slowly when it passes near the road.,10
+P_2028,Tense_Lax_Vowels,feel,Medium,We feel cold when the wind comes through the wall.,Wind doesn't come 'through the wall'.,We feel cold when the wind comes through the gaps.,10
+P_2041,Dental_Fricatives,this,Medium,This small jacket fits the child when the weather turns windy.,Logic: a jacket's fit doesn't depend on the weather.,This small jacket keeps the child warm when the weather turns windy.,12
+P_2042,Dental_Fricatives,they,Medium,They put clean plates on the desk before dinner starts.,Putting plates on the desk before dinner is odd.,They put clean plates on the counter before dinner starts.,10
+P_2045,Dental_Fricatives,thunder,Medium,Thunder shakes the windows while the family waits at school.,The family waiting 'at school' during thunder is odd.,Thunder shakes the windows while the family waits for the bus.,11
+P_2064,Sibilants,shop,Medium,The shop stays open while people finish their meal.,A shop staying open while people 'finish their meal' is odd.,The shop stays open while people finish their shopping.,9
+P_2074,Consonant_Clusters,skin,Medium,The child washes the skin on her hands before breakfast.,'washes the skin on her hands' — just 'washes her hands'.,The child washes the dirt off her skin before breakfast.,10
+P_2089,Tense_Lax_Vowels,ship,Medium,My ship arrives before the family finishes their lunch.,'My ship' — individuals rarely own ships; use 'The'.,The ship arrives before the family finishes their lunch.,9
+P_2102,Dental_Fricatives,three,Medium,Three clean plates remain on the desk after breakfast.,Clean plates on the desk is odd.,Three clean plates remain on the rack after breakfast.,9
+P_2114,Final_Voicing,games,Medium,Our games are ready after the room has been prepared.,'Our games are ready after the room has been prepared' — stilted.,Our games are ready after we set up the room.,10
+P_2137,Consonant_Clusters,stop,Medium,You stop the game when the children need a short rest.,Generic 'You' as subject is odd.,I stop the game when the children need a short rest.,11
+P_2154,Dental_Fricatives,thank,Medium,We thank the driver for the gift after class.,Thanking a driver for a gift after class is odd.,We thank the driver for the safe ride home.,9
+P_2156,Consonant_Clusters,skin,Medium,The child washes the skin on her hands before class.,'washes the skin on her hands' — just 'washes her hands'.,The child washes the dirt off her skin before class.,10
+P_2157,Sibilants,soup,Medium,My soup stays warm while the family sets the cups.,"One sets the table, not 'sets the cups'.",My soup stays warm while the family sets the table.,10
+P_2163,Dental_Fricatives,these,Medium,Beside the door these clean cups belong on the lower shelf.,Fronted phrase makes word order unnatural.,These clean cups belong on the lower shelf beside the door.,11
+P_2165,Dental_Fricatives,thank,Medium,We thank the teacher for the clean room after class.,Thanking the teacher for 'the clean room' is odd.,We thank the teacher for the fun lesson after class.,10
+P_2167,Dental_Fricatives,there,Medium,On the shelf there are fresh apples in the bowl.,Fronted phrase makes word order clumsy.,There are fresh apples in the bowl on the shelf.,10
+P_2169,Dental_Fricatives,thirty,Medium,You count thirty books before putting them on the lower shelf.,Generic 'You' as subject is odd.,We count thirty books before putting them on the lower shelf.,11
+P_2186,Sibilants,shop,Medium,The shop sells fruit and milk near the bus road.,'bus road' is not a real compound.,The shop sells fruit and milk near the main road.,10
+P_2204,Tense_Lax_Vowels,red,Medium,A red cup rests on the desk beside the kitchen door.,A desk beside the kitchen door is odd.,A red cup rests on the shelf beside the kitchen door.,11
+P_2210,Tense_Lax_Vowels,feel,Medium,They feel cold when the wind comes through the wall.,Wind doesn't come 'through the wall'.,They feel cold when the wind comes through the door.,10
+P_2217,Dental_Fricatives,there,Medium,On the table there are fresh apples in the bowl.,Fronted phrase makes word order clumsy.,There are fresh apples in the bowl on the table.,10
+P_2244,Sibilants,soup,Medium,This soup stays warm while the family sets the cups.,"One sets the table, not 'sets the cups'.",This soup stays warm while the family sets the table.,10
+P_2261,Tense_Lax_Vowels,feel,Medium,You feel cold when the wind comes through the wall.,Wind through 'the wall' + generic 'You'.,We feel cold when the wind comes through the door.,10
+P_2270,Tense_Lax_Vowels,ship,Medium,My ship moves slowly across the water near the shore.,'My ship' — individuals rarely own ships; use 'The'.,The ship moves slowly across the water near the shore.,10
+P_2278,Consonant_Clusters,floor,Medium,My clean floor makes the room feel bright and ready.,'My clean floor ... bright and ready'.,The clean floor makes the room feel bright and tidy.,10
+P_2287,Dental_Fricatives,this,Medium,This picture stays near the table until the room gets dark.,Same issue: 'until the room gets dark'.,This picture hangs near the table where we eat.,9
+P_2289,Dental_Fricatives,thunder,Medium,Thunder shakes the windows while the family waits at work.,The family waiting 'at work' during thunder is odd.,Thunder shakes the windows while the family waits for dinner.,10
+P_2292,Final_Voicing,leave,Medium,We leave clean cups on the shelf after washing the cups.,Redundant: 'leave clean cups ... after washing the cups'.,We leave clean cups on the shelf after washing them.,10
+P_2315,Consonant_Clusters,floor,Medium,This clean floor makes the room feel bright and ready.,'This clean floor ... bright and ready'.,This clean floor makes the room feel bright and tidy.,10
+P_2326,Tense_Lax_Vowels,red,Medium,A red cup rests on the floor beside the kitchen door.,A cup on the floor is odd.,A red cup rests on the shelf beside the kitchen door.,11
+P_2331,Sibilants,sea,Medium,My boat stays near the sea when the weather is calm.,A boat is on the sea; 'near the sea' is illogical.,My boat goes out to sea when the weather is calm.,11
+P_2351,Final_Voicing,dog,Medium,The dog waits beside the yard until the children come home.,A dog waits 'beside the yard' — say 'in the yard'.,The dog waits in the yard until the children come home.,11
+P_2354,Final_Voicing,cold,Medium,The cold wind moves across the field before darkness.,'before darkness' — say 'before dark'.,The cold wind moves across the field before dark.,9
+P_2364,Sibilants,sea,Medium,The boat stays near the sea when the weather is calm.,A boat is on the sea; 'near the sea' is illogical.,The boat goes out to sea when the weather is calm.,11
+P_2375,Consonant_Clusters,fact,Medium,The simple fact can help the class answer the problem.,"One answers a question, not a problem.",A simple fact can help the class solve the problem.,10
+P_2380,Consonant_Clusters,skin,Medium,My skin feels warm after walking home in winter.,Skin feeling warm after walking home IN WINTER is contradictory.,My skin feels cold after walking home in winter.,9
+P_2390,Tense_Lax_Vowels,sheep,Medium,You watch the sheep walk slowly across the green grass.,Generic 'You' as subject is odd.,We watch the sheep walk slowly across the green grass.,10
+P_2411,Final_Voicing,red,Medium,A red cup rests on the desk beside the kitchen window.,A desk beside the kitchen window is odd.,A red cup rests on the sill beside the kitchen window.,11
+P_2424,Sibilants,job,Medium,The friend has a job at the shop near our home.,'The friend' — first mention needs 'My'.,My friend has a job at the shop near our home.,11
+P_2433,Consonant_Clusters,clean,Medium,The children clean their shoes after playing in the house.,Children cleaning shoes after playing IN THE HOUSE is weak.,The children clean their shoes after playing in the park.,10
+P_2434,Consonant_Clusters,stop,Medium,You stop near the gate before crossing the quiet road.,Generic 'You' as subject is odd.,We stop near the gate before crossing the quiet road.,10
+P_2440,Consonant_Clusters,stop,Medium,I stop for water before we walk up the path.,Pronoun clash: 'I stop ... before WE walk'.,I stop for water before I walk up the path.,10
+P_2444,Tense_Lax_Vowels,ship,Medium,My large ship rests near the shore while the sun rises.,'My ship' — individuals rarely own ships; use 'The'.,The large ship rests near the shore while the sun rises.,11
+P_2464,Dental_Fricatives,thirty,Medium,You count thirty books before putting them on the table.,Generic 'You' as subject is odd.,She counts thirty books before putting them on the table.,10
+P_2465,Dental_Fricatives,there,Medium,On the desk there are fresh apples in the bowl.,Fronted phrase + bowl on a desk.,There are fresh apples in the bowl on the kitchen table.,11
+P_2486,Sibilants,garage,Medium,My garage stays dry during heavy rain in the storm.,Redundant: 'heavy rain in the storm'.,The garage stays dry during heavy rain and storms.,9
+P_2495,Consonant_Clusters,clean,Medium,The children clean their shoes after playing in the room.,Children cleaning shoes after playing IN THE ROOM is weak.,The children clean their shoes after playing in the rain.,10
+P_2500,Consonant_Clusters,price,Medium,This price seems fair for a bag of fresh rice.,'This price' without a referent is odd.,This price seems fair for a big bag of rice.,10
+P_2501,Tense_Lax_Vowels,pan,Medium,My pan is clean after we wash it with warm soap.,'warm soap' — say 'soap and warm water'.,My pan is clean after we wash it with soap and water.,12
+P_2507,Tense_Lax_Vowels,red,Medium,A red cup rests on the floor beside the kitchen window.,A cup on the floor is odd.,A red cup rests on the sill beside the kitchen window.,11
+P_2508,Tense_Lax_Vowels,sheep,Medium,You watch the sheep walk slowly across the farm.,Generic 'You' as subject is odd.,She watches the sheep walk slowly across the farm.,9
+P_2517,Dental_Fricatives,think,Medium,I think about the test before I start our work.,Pronoun clash 'I ... our work'; logic of test vs work.,I think about the test before I start my work.,10
+P_2523,Dental_Fricatives,think,Medium,I think about the story before I start our work.,Pronoun clash 'I ... our work'.,I think about the story before I start my work.,10
+P_2542,Sibilants,soup,Medium,That soup stays warm while the family sets the cups.,"One sets the table, not 'sets the cups'.",That soup stays warm while the family sets the table.,10
+P_2545,Sibilants,job,Medium,This friend has a job at the shop near our home.,'This friend' — odd without context.,A friend has a job at the shop near our home.,11
+P_2546,Sibilants,garage,Medium,This garage stays dry during heavy rain in the storm.,Redundant: 'heavy rain in the storm'.,The garage stays dry during heavy rain and storms.,9
+P_2556,Consonant_Clusters,price,Medium,That price seems fair for a bag of fresh rice.,'That price' without a referent is odd.,That price seems fair for a big bag of rice.,10
+P_2559,Consonant_Clusters,clean,Medium,We clean the table before putting the cups on the table.,Repetition 'clean the table ... on the table'.,We clean the table before putting the cups back on it.,11
+P_2561,Tense_Lax_Vowels,ship,Medium,My ship arrives before the family finishes their breakfast.,'My ship' — individuals rarely own ships; use 'The'.,The ship arrives before the family finishes their breakfast.,9
+P_2563,Tense_Lax_Vowels,pan,Medium,This pan is clean after we wash it with warm soap.,'warm soap' — say 'soap and warm water'.,This pan is clean after we wash it with soap and water.,12
+P_2565,Tense_Lax_Vowels,pan,Medium,That pan is clean after we wash it with warm soap.,'warm soap' — say 'soap and warm water'.,That pan is clean after we wash it with soap and water.,12
+P_2575,Consonant_Clusters,clean,Medium,We clean the table before putting the cups on the desk.,Cups go 'on the desk' after cleaning the table — odd.,We clean the table before putting the cups on the shelf.,11
+P_2577,Dental_Fricatives,those,Medium,Those clean plates can stay on the desk until breakfast.,Clean plates on the desk is odd.,Those clean plates can stay on the rack until breakfast.,10
+P_2584,Dental_Fricatives,then,Medium,Then my mother places the warm bread on the desk.,Bread placed on a desk is odd.,Then my mother places the warm bread in the basket.,10
+P_2595,Final_Voicing,eyes,Medium,The child eyes the cake while the family prepares lunch.,'eyes' used as a verb (probably not intended for the target).,The child's eyes follow the cake while the family prepares lunch.,11
+P_2627,Tense_Lax_Vowels,bed,Medium,My bed feels soft after we change the clean sheets.,'change the clean sheets' — you put ON clean sheets.,My bed feels soft after we put on clean sheets.,10
+P_2635,Tense_Lax_Vowels,ship,Medium,My ship moves slowly across the water near the coast.,'My ship' — individuals rarely own ships; use 'The'.,The ship moves slowly across the water near the coast.,10
+P_2637,Consonant_Clusters,start,Medium,I start my homework after lunch when the room is ready.,'when the room is ready' — vague.,I start my homework after lunch when the room is quiet.,11
+P_2640,Sibilants,job,Medium,That friend has a job at the shop near our home.,'That friend' — odd without context.,Our friend has a job at the shop near our home.,11
+P_2644,Dental_Fricatives,thunder,Medium,You hear thunder before the rain reaches our village.,Generic 'You' as subject is odd.,We hear thunder before the rain reaches our village.,9
+P_2647,Dental_Fricatives,three,Medium,Three clean plates remain on the desk after the meal.,Clean plates on the desk is odd.,Three clean plates remain on the rack after the meal.,10
+P_2655,Final_Voicing,games,Medium,The games teach us to share and take time.,'share and take time' — 'take turns' is the idiom.,The games teach us to share and take turns.,9
+P_2673,Consonant_Clusters,act,Medium,My children act out a story when the teacher starts.,'when the teacher starts' — starts what? Incomplete.,My children act out a story when the teacher starts the lesson.,12
+P_2680,Consonant_Clusters,green,Medium,My green field looks bright after the rain has passed.,'My green field' is odd.,Our green field looks bright after the rain has passed.,10
+P_2685,Tense_Lax_Vowels,bed,Medium,This bed feels soft after we change the clean sheets.,'change the clean sheets' — you put ON clean sheets.,This bed feels soft after we put on clean sheets.,10
+P_0064,Dental_Fricatives,thank,Low,We thank the neighbor for the warm food after class.,Neighbor + 'after class' don't fit together.,We thank the neighbor for the warm food after dinner.,10
+P_0067,Dental_Fricatives,thank,Low,We thank the coach for the help after class.,"Coaches hold practice, not class.",We thank the coach for the help after practice.,9
+P_0098,Consonant_Clusters,floor,Low,A clean floor makes the room feel bright and ready.,'bright and ready' — rooms aren't 'ready' in this sense.,A clean floor makes the room feel bright and tidy.,10
+P_0112,Consonant_Clusters,green,Low,The wind blew over flat fields while green plants grew.,Only past-tense sentence in the set; slightly literary.,The wind blows over flat fields where green plants grow.,10
+P_0123,Dental_Fricatives,think,Low,I think about the test before I start the game.,Thinking about a test before a game is an odd pairing.,I think about the test before I start my homework.,10
+P_0224,Tense_Lax_Vowels,head,Low,My head feels tired after I read for many pages.,'read for many pages' is slightly odd.,My head feels tired after I read so many pages.,10
+P_0252,Final_Voicing,leave,Low,We live nearby and leave home before six each morning.,'live nearby' — near what? (fine but vague).,We live near the farm and leave home before six each morning.,12
+P_0273,Consonant_Clusters,problem,Low,The class talks about the problem before choosing a game.,Discussing a problem before choosing a GAME — weak logic.,The class talks about the problem before choosing a plan.,10
+P_0307,Dental_Fricatives,thank,Low,The children thank their parent before they leave the room.,'their parent' — singular is unusual; use parents.,The children thank their parents before they leave the room.,10
+P_0399,Consonant_Clusters,start,Low,I start reading before the family returns from the school.,'returns from the school' — omit article.,I start reading before the family returns from school.,9
+P_0511,Consonant_Clusters,fact,Low,I write one fact about the animal in my work.,'in my work' is vague.,I write one fact about the animal in my notebook.,10
+P_0513,Consonant_Clusters,speak,Low,I speak to my teacher after the class has started.,Speaking to the teacher after class has STARTED implies interrupting.,I speak to my teacher before the class starts.,9
+P_0573,Consonant_Clusters,clean,Low,I clean my room when the floor becomes wet.,Cleaning a room 'when the floor becomes wet' is odd.,I clean my room when the floor becomes dirty.,9
+P_0653,Tense_Lax_Vowels,cat,Low,Our cat stays inside when the rain begins in the yard.,'rain begins in the yard' is odd.,Our cat stays inside when the rain begins to fall.,10
+P_0654,Dental_Fricatives,these,Low,These warm socks help my feet stay dry on cold days.,Warm socks keep feet WARM; 'dry' is a weaker fit.,These warm socks help my feet stay warm on cold days.,11
+P_0666,Dental_Fricatives,these,Low,These warm socks help my feet stay dry on wet mornings.,Warm socks keep feet WARM; 'dry' is a weaker fit.,These warm socks help my feet stay warm on wet mornings.,11
+P_0677,Final_Voicing,good,Low,The good plan helps our family finish the work together.,'The good plan' — first mention needs 'A'.,A good plan helps our family finish the work together.,10
+P_0770,Tense_Lax_Vowels,head,Low,My head feels tired after I read for many hours.,Acceptable; 'for hours' is more natural.,My head feels tired after I read for hours.,9
+P_0776,Dental_Fricatives,then,Low,Then my mother places the warm bread on the shelf.,Warm bread on a shelf is slightly odd.,Then my mother places the warm bread on the board.,10
+P_0784,Dental_Fricatives,think,Low,I think about the story before I start dinner.,'start dinner' is ambiguous.,I think about the story before I eat dinner.,9
+P_1011,Final_Voicing,good,Low,The good plan helps our family finish the work before dinner.,'The good plan' — first mention needs 'A'.,A good plan helps our family finish the work before dinner.,11
+P_1046,Sibilants,shop,Low,Our shop is quiet before the school day ends.,A shop being quiet 'before the school day ends' — OK but odd.,Our shop is quiet until the school day ends.,9
+P_1079,Tense_Lax_Vowels,bed,Low,The child gets into bed after reading a short letter.,Reading a 'short letter' before bed is fine but odd as routine.,The child gets into bed after reading a short poem.,10
+P_1135,Sibilants,job,Low,The job starts early so we leave home before school.,A job starting early so 'we leave before school' is odd.,The job starts early so we leave home before dawn.,10
+P_1199,Dental_Fricatives,these,Low,These warm socks help my feet stay dry on winter walks.,Warm socks keep feet WARM; 'dry' is a weaker fit.,These warm socks help my feet stay warm on winter walks.,11
+P_1249,Tense_Lax_Vowels,tea,Low,The mother makes tea when the family sits down to read.,'The mother' sounds wrong; use 'My mother'.,My mother makes tea when the family sits down to read.,11
+P_1258,Dental_Fricatives,think,Low,I think about our plan before I start dinner.,'start dinner' is ambiguous.,I think about our plan before I cook dinner.,9
+P_1293,Consonant_Clusters,train,Low,We wait for the train under the roof near the road.,Waiting for the train 'near the road' — odd.,We wait for the train under the roof at the station.,11
+P_1324,Dental_Fricatives,these,Low,These warm socks help my feet stay dry on rainy days.,Warm socks keep feet WARM; 'dry' is a weaker fit.,These warm socks help my feet stay warm on rainy days.,11
+P_1381,Dental_Fricatives,think,Low,I think about the game before I start dinner.,'start dinner' is ambiguous.,I think about the game before I eat dinner.,9
+P_1383,Dental_Fricatives,think,Low,I think about the question before I start dinner.,'start dinner' is ambiguous.,I think about the question before I eat dinner.,9
+P_1436,Tense_Lax_Vowels,feel,Low,I feel better after resting at work for a little while.,'resting at work' is slightly odd.,I feel better after resting at my desk for a little while.,12
+P_1580,Final_Voicing,good,Low,The good plan helps our family finish the work before school.,'The good plan' — first mention needs 'A'.,A good plan helps our family finish the work before school.,11
+P_1591,Consonant_Clusters,train,Low,The train moves slowly when people stand near the station.,Train moving slowly 'when people stand near the station' — weak.,The train moves slowly when it comes into the station.,10
+P_1613,Final_Voicing,good,Low,The good plan helps our family finish the work early.,'The good plan' — first mention needs 'A'.,A good plan helps our family finish the work early.,10
+P_1689,Dental_Fricatives,think,Low,I think about the answer before I start dinner.,'start dinner' is ambiguous.,I think about the answer before I eat dinner.,9
+P_1733,Tense_Lax_Vowels,tea,Low,The mother makes tea when the family sits down to talk.,'The mother' sounds wrong; use 'My mother'.,My mother makes tea when the family sits down to talk.,11
+P_1753,Final_Voicing,nose,Low,My nose feels warm when I sit near the kitchen.,'sit near the kitchen' — vague.,My nose feels warm when I sit near the stove.,10
+P_1774,Consonant_Clusters,problem,Low,My class talks about the problem before choosing a game.,Discussing a problem before choosing a GAME — weak logic.,My class talks about the problem before choosing a plan.,10
+P_1778,Consonant_Clusters,problem,Low,This class talks about the problem before choosing a game.,Discussing a problem before choosing a GAME — weak logic.,This class talks about the problem before choosing a plan.,10
+P_1812,Final_Voicing,pig,Low,The pig eats fresh food before it rests near the farm.,'rests near the farm' — a pig lives ON the farm.,The pig eats fresh food before it rests in the mud.,11
+P_1814,Final_Voicing,cold,Low,Cold rain keeps the family indoors until the sky opens up.,'until the sky opens up' means rain starts (opposite meaning).,Cold rain keeps the family indoors until the sky clears.,10
+P_1929,Dental_Fricatives,three,Low,Three clean plates remain on the table before school.,Plates 'remain' before school — 'remain' implies after.,Three clean plates remain on the table after school.,9
+P_1955,Consonant_Clusters,problem,Low,That class talks about the problem before choosing a game.,Discussing a problem before choosing a GAME — weak logic.,That class talks about the problem before choosing a plan.,10
+P_1975,Dental_Fricatives,there,Low,There are three clean cups beside the sink before school.,'before school' — fine but less natural than 'after breakfast'.,There are three clean cups beside the sink before school starts.,11
+P_2002,Sibilants,massage,Low,My aunt gets a massage after working in the room.,'working in the room' — vague.,My aunt gets a massage after working in the office.,10
+P_2037,Dental_Fricatives,there,Low,After lunch there are three clean cups beside the sink.,Fine; add a comma after the fronted phrase.,"After lunch, there are three clean cups beside the sink.",10
+P_2044,Dental_Fricatives,these,Low,After dinner these ripe apples will be ready to eat.,Fine; add a comma after the fronted phrase.,"After dinner, these ripe apples will be ready to eat.",10
+P_2047,Dental_Fricatives,these,Low,After breakfast these ripe apples will be ready to eat.,Fine; add a comma after the fronted phrase.,"After breakfast, these ripe apples will be ready to eat.",10
+P_2049,Dental_Fricatives,these,Low,After lunch these ripe apples will be ready to eat.,Fine; add a comma after the fronted phrase.,"After lunch, these ripe apples will be ready to eat.",10
+P_2073,Consonant_Clusters,floor,Low,The clean floor makes the room feel bright and ready.,'bright and ready' — rooms aren't 'ready' in this sense.,The clean floor makes the room feel bright and tidy.,10
+P_2092,Dental_Fricatives,thank,Low,We thank the nurse for the help after class.,Nurse + 'after class' is an odd pairing.,We thank the nurse for her help after the visit.,10
+P_2106,Dental_Fricatives,these,Low,After class these ripe apples will be ready to eat.,Fine; add a comma after the fronted phrase.,"After class, these ripe apples will be ready to eat.",10
+P_2116,Final_Voicing,size,Low,The size of the room makes it easy to study.,Logic weak: room size makes it easy to study.,The size of the room makes it easy to study in.,11
+P_2222,Dental_Fricatives,thirsty,Low,She becomes thirsty when she works outside near the farm.,'near the farm' — say 'on the farm'.,She becomes thirsty when she works outside in the sun.,10
+P_2230,Dental_Fricatives,there,Low,After dinner there are three clean cups beside the sink.,Fine; add a comma after the fronted phrase.,"After dinner, there are three clean cups beside the sink.",10
+P_2255,Consonant_Clusters,ask,Low,I ask the teacher for help when the lesson feels long.,Asking for help when the lesson 'feels long' — weak logic.,I ask the teacher for help when the lesson feels hard.,11
+P_2264,Tense_Lax_Vowels,tea,Low,The mother makes tea when the family sits down to eat.,'The mother' sounds wrong; use 'My mother'.,My mother makes tea when the family sits down to eat.,11
+P_2281,Dental_Fricatives,there,Low,After breakfast there are three clean cups beside the sink.,Fine; add a comma after the fronted phrase.,"After breakfast, there are three clean cups beside the sink.",10
+P_2288,Dental_Fricatives,there,Low,After class there are three clean cups beside the sink.,Fine; add a comma after the fronted phrase.,"After class, there are three clean cups beside the sink.",10
+P_2313,Consonant_Clusters,tree,Low,My tree loses its leaves when the weather becomes dry.,'My tree' is odd.,Our tree loses its leaves when the weather becomes dry.,10
+P_2376,Consonant_Clusters,skin,Low,Her skin feels dry after she spends time near the farm.,'near the farm' — say 'on the farm'.,Her skin feels dry after she spends time in the field.,11
+P_2455,Tense_Lax_Vowels,tea,Low,The mother makes tea when the family sits down to rest.,'The mother' sounds wrong; use 'My mother'.,My mother makes tea when the family sits down to rest.,11
+P_2459,Consonant_Clusters,fruit,Low,We wash the fruit before placing it on the desk.,Fruit on a desk is slightly odd.,We wash the fruit before placing it on the tray.,10
+P_2497,Consonant_Clusters,floor,Low,My clean floor makes the room feel bright and warm.,'My clean floor' is odd.,The clean floor makes the room feel bright and warm.,10
+P_2552,Consonant_Clusters,skin,Low,My skin feels warm after walking home at night.,Skin feeling warm after walking home AT NIGHT is weak.,My skin feels cool after walking home at night.,9
+P_2636,Consonant_Clusters,skin,Low,Her skin feels dry after she spends time in the house.,Dry skin after time 'in the house' — weak.,Her skin feels dry after she spends time in the heat.,11
+P_2678,Consonant_Clusters,floor,Low,My floor feels warm when the morning sun comes through.,'My floor' is odd.,The floor feels warm when the morning sun comes through.,10
+P_2682,Tense_Lax_Vowels,feel,Low,You feel cold when the wind comes through the roof.,Generic 'You' subject is odd in a read-aloud script.,We feel cold when the wind comes through the roof.,10

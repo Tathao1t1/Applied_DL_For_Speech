@@ -16,6 +16,7 @@ import {
   saveSpeakerProfile,
   type SpeakerProfile
 } from "../config/speakerSession";
+import { hasConsentReceipt } from "../consent/consentSubmit";
 import { getPromptsForSpeakerAndBlock } from "../data/prompts";
 import { createSessionId } from "../recorder/metadata";
 import { uploadBlock } from "../services/blockUpload";
@@ -33,6 +34,7 @@ const EMPTY_METER: AudioMetrics = {
 
 export type BlockRecorderState =
   | "SPEAKER_SETUP"
+  | "CONSENT"
   | "INSTRUCTIONS"
   | "MIC_SETUP"
   | "ROOM_CHECK_READY"
@@ -152,16 +154,21 @@ export function useBlockRecorder() {
     setSpeakerProfile(profile);
     saveSpeakerProfile(profile);
     setBlockIndex(profile.blockId - 1);
+    setState(hasConsentReceipt(profile.speakerId) ? "INSTRUCTIONS" : "CONSENT");
+  }, []);
+
+  const completeConsent = useCallback(() => {
     setState("INSTRUCTIONS");
   }, []);
 
+  // Nothing past the consent step is reachable until consent is recorded for this speaker.
   const proceedToMicSetup = useCallback(() => {
-    setState("MIC_SETUP");
-  }, []);
+    setState(hasConsentReceipt(speakerProfile.speakerId) ? "MIC_SETUP" : "CONSENT");
+  }, [speakerProfile.speakerId]);
 
   const showInstructions = useCallback(() => {
-    setState("INSTRUCTIONS");
-  }, []);
+    setState(hasConsentReceipt(speakerProfile.speakerId) ? "INSTRUCTIONS" : "CONSENT");
+  }, [speakerProfile.speakerId]);
 
   const editSpeakerProfile = useCallback(() => {
     setState("SPEAKER_SETUP");
@@ -383,6 +390,7 @@ export function useBlockRecorder() {
     position,
     errorMessage,
     updateSpeakerProfile,
+    completeConsent,
     editSpeakerProfile,
     proceedToMicSetup,
     showInstructions,

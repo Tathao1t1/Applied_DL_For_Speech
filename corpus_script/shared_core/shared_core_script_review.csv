@@ -1,0 +1,21 @@
+﻿Prompt_ID,Category,Word_Count,Targets,Script
+CORE_001,Dental_Fricatives,8,mother /ð/ medial; thinks /θ/ onset,My mother thinks about our family every day.
+CORE_002,Dental_Fricatives,9,both /θ/ coda; brothers /ð/ medial; birthday /θ/ medial,Both of my brothers came to my birthday party.
+CORE_003,Dental_Fricatives,10,thank /θ/ onset; three /θr/ onset cluster,I will thank my uncle for the three new books.
+CORE_004,Dental_Fricatives,10,they /ð/ onset; there /ð/ onset; weather /ð/ medial,They go there by bus when the weather is bad.
+CORE_005,Final_Voicing,10,dog /ɡ/ coda; bed /d/ coda,The dog is asleep under the bed in my room.
+CORE_006,Final_Voicing,9,bag /ɡ/ coda; food /d/ coda; five /v/ coda,I have a bag of food and five eggs.
+CORE_007,Final_Voicing,9,eyes /z/ coda; red /d/ coda; nose /z/ coda,His eyes are red and his nose is cold.
+CORE_008,Final_Voicing,11,loves /vz/ coda cluster; feeds /dz/ coda cluster; birds /dz/ coda cluster,She loves animals and feeds a few birds in her garden.
+CORE_009,Sibilants,10,wash /ʃ/ coda; face /s/ coda; brush /ʃ/ coda; each /tʃ/ coda,I wash my face and brush my hair each morning.
+CORE_010,Sibilants,11,teacher /tʃ/ medial; job /dʒ/ onset; village /dʒ/ coda; sea /s/ onset,Our teacher got a job in a village by the sea.
+CORE_011,Sibilants,9,usually /ʒ/ medial; visit /z/ medial; zoo /z/ onset; sunny /s/ onset,We usually visit the zoo on a sunny day.
+CORE_012,Sibilants,9,she /ʃ/ onset; saw /s/ onset; cheap /tʃ/ onset; watch /tʃ/ coda; shop /ʃ/ onset,She saw a cheap watch in a shop window.
+CORE_013,Consonant_Clusters,10,train /tr/ onset cluster; stops /st/ onset cluster; stops /ps/ coda cluster; small /sm/ onset cluster; school /sk/ onset cluster,The train stops at a small station near the school.
+CORE_014,Consonant_Clusters,11,ask /sk/ coda cluster; help /lp/ coda cluster; clean /kl/ onset cluster; desk /sk/ coda cluster,Please ask a friend to help you clean the desk today.
+CORE_015,Consonant_Clusters,10,walked /kt/ coda cluster; street /str/ onset cluster; play /pl/ onset cluster,We walked across the street to play in the park.
+CORE_016,Consonant_Clusters,9,blew /bl/ onset cluster; flat /fl/ onset cluster; green /ɡr/ onset cluster; fields /ldz/ coda cluster,A cold wind blew across the flat green fields.
+CORE_017,Tense_Lax_Vowels,9,sit /ɪ/ nucleus; seat /iː/ nucleus; eat /iː/ nucleus,Please sit in this seat and eat your meal.
+CORE_018,Tense_Lax_Vowels,10,live /ɪ/ nucleus; leave /iː/ nucleus; six /ɪ/ nucleus,We live near the river and leave home at six.
+CORE_019,Tense_Lax_Vowels,10,man /æ/ nucleus; red /ɛ/ nucleus; hat /æ/ nucleus; pen /ɛ/ nucleus,The man in the red hat had a black pen.
+CORE_020,Tense_Lax_Vowels,11,dad /æ/ nucleus; men /ɛ/ nucleus; pan /æ/ nucleus,My dad said the men left a pan in the back.

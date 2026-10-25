@@ -197,7 +197,7 @@ export function SpeakerSetupScreen({ initialProfile, onSave }: SpeakerSetupScree
           style={{ marginTop: "12px" }}
           disabled={!isValidFormat}
         >
-          Confirm & Proceed to Microphone Setup
+          Confirm & Continue
         </button>
       </form>
     </section>

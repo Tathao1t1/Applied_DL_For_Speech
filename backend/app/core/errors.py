@@ -53,6 +53,18 @@ class IdempotencyKeyError(IngestionError):
     public_message = "The idempotency key is invalid."
 
 
+class ConsentValidationError(IngestionError):
+    status_code = 422
+    error_code = "invalid_consent"
+    public_message = "The consent record is invalid."
+
+
+class ConsentConflictError(IngestionError):
+    status_code = 409
+    error_code = "consent_exists"
+    public_message = "This consent record has already been saved."
+
+
 class StorageError(IngestionError):
     status_code = 500
     error_code = "storage_error"

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { AudioMeter } from "./components/AudioMeter";
 import { CalibrationProgress } from "./components/CalibrationProgress";
+import { ConsentScreen } from "./components/ConsentScreen";
 import { InstructionScreen } from "./components/InstructionScreen";
 import { SpeakerSetupScreen } from "./components/SpeakerSetupScreen";
 import { AUDIO_CONFIG, SPEECH_CALIBRATION_PHRASE } from "./config/audioConfig";
@@ -15,13 +16,13 @@ export default function App() {
         <div>
           <strong>Research Recorder</strong>
           <span>
-            {recorder.state !== "SPEAKER_SETUP" && recorder.state !== "INSTRUCTIONS"
+            {recorder.state !== "SPEAKER_SETUP" && recorder.state !== "CONSENT" && recorder.state !== "INSTRUCTIONS"
               ? `${recorder.speakerProfile.speakerId} (${recorder.speakerProfile.gender}, ${recorder.speakerProfile.region})`
               : "Autonomous pronunciation study"}
           </span>
         </div>
         <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: "8px" }}>
-          {recorder.state !== "SPEAKER_SETUP" && (
+          {recorder.state !== "SPEAKER_SETUP" && recorder.state !== "CONSENT" && (
             <button
               type="button"
               className="button button--secondary button--small"
@@ -31,7 +32,7 @@ export default function App() {
               📖 Hướng Dẫn
             </button>
           )}
-          {recorder.state !== "SPEAKER_SETUP" && recorder.state !== "INSTRUCTIONS" && (
+          {recorder.state !== "SPEAKER_SETUP" && recorder.state !== "CONSENT" && recorder.state !== "INSTRUCTIONS" && (
             <div className="block-count">Block {recorder.blockNumber} of {recorder.blockCount}</div>
           )}
         </div>
@@ -49,6 +50,14 @@ function renderScreen(recorder: ReturnType<typeof useBlockRecorder>) {
         <SpeakerSetupScreen
           initialProfile={recorder.speakerProfile}
           onSave={recorder.updateSpeakerProfile}
+        />
+      );
+    case "CONSENT":
+      return (
+        <ConsentScreen
+          speakerProfile={recorder.speakerProfile}
+          onComplete={recorder.completeConsent}
+          onDecline={recorder.editSpeakerProfile}
         />
       );
     case "INSTRUCTIONS":

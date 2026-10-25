@@ -8,6 +8,7 @@ services:
       dockerfile: deploy/web.Dockerfile
       args:
         VITE_BACKEND_URL: https://${DOMAIN:?set DOMAIN in deploy/.env}
+        VITE_CONSENT_PUBLIC_KEY: ${CONSENT_PUBLIC_KEY:?set CONSENT_PUBLIC_KEY in deploy/.env}
     restart: unless-stopped
     ports:
       - "80:80"
@@ -32,6 +33,7 @@ services:
       ENVIRONMENT: ${ENVIRONMENT:?set ENVIRONMENT in deploy/.env}
       STORAGE_BACKEND: ${STORAGE_BACKEND:?set STORAGE_BACKEND in deploy/.env}
       GCS_BUCKET: ${GCS_BUCKET:-}
+      CONSENT_GCS_BUCKET: ${CONSENT_GCS_BUCKET:-}
       CORS_ORIGINS: https://${DOMAIN}
     volumes:
       - recordings:/service/storage

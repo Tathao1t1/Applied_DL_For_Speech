@@ -19,7 +19,7 @@ def load_corpus(json_path: Path):
         return json.load(f)
 
 def generate_files():
-    base_dir = Path(__file__).resolve().parent.parent
+    base_dir = Path(__file__).resolve().parent.parent / "corpus_script" / "v1_generated"
     json_path = base_dir / "master_corpus_script.json"
     data = load_corpus(json_path)
 

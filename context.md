@@ -70,7 +70,7 @@ A Python script (`scripts/generate_corpus.py`) procedurally generating all 3,000
 2. **Structural Gate:** Exactly 8 to 11 words per sentence (corpus avg: ~9.86 words). Zero internal punctuation (no commas, semicolons, dashes). Must end strictly with a period.
 3. **Acoustic Gate (Homorganic Boundary Check):** Target words must NOT be followed by a word starting with a homorganic consonant (sharing the same place of articulation), preventing coarticulation blurs and ensuring clean acoustic boundaries for the Montreal Forced Aligner (MFA).
 4. **Zero Overlap Gate:** Global hash set ensuring 100% uniqueness across all 3,000 sentences (0% overlap across all 50 speakers).
-5. **Output Structure:** Serialized into `master_corpus_script.json`.
+5. **Output Structure:** Serialized into `corpus_script/v1_generated/master_corpus_script.json` (synced to `Recording_pipeline/src/data/`).
 
 ---
 

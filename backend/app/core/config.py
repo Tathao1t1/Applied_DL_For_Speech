@@ -31,10 +31,12 @@ class Settings:
     storage_backend: StorageBackend = "local"
     storage_root: Path = Path("storage")
     gcs_bucket: str | None = None
+    consent_gcs_bucket: str | None = None
     max_upload_bytes: int = 8 * 1024 * 1024
     max_block_upload_bytes: int = 128 * 1024 * 1024
     chunk_size: int = 1024 * 1024
     max_metadata_bytes: int = 128 * 1024
+    max_consent_bytes: int = 4 * 1024 * 1024
     duration_tolerance_ms: float = 200.0
     max_wav_duration_ms: float = 15_600.0
     max_block_wav_duration_ms: float = 130_200.0
@@ -63,12 +65,14 @@ class Settings:
             storage_backend=cast(StorageBackend, storage_backend),
             storage_root=Path(os.getenv("STORAGE_ROOT", "storage")),
             gcs_bucket=gcs_bucket,
+            consent_gcs_bucket=os.getenv("CONSENT_GCS_BUCKET") or None,
             max_upload_bytes=_positive_int("MAX_UPLOAD_BYTES", 8 * 1024 * 1024),
             max_block_upload_bytes=_positive_int(
                 "MAX_BLOCK_UPLOAD_BYTES", 128 * 1024 * 1024
             ),
             chunk_size=_positive_int("UPLOAD_CHUNK_SIZE", 1024 * 1024),
             max_metadata_bytes=_positive_int("MAX_METADATA_BYTES", 128 * 1024),
+            max_consent_bytes=_positive_int("MAX_CONSENT_BYTES", 4 * 1024 * 1024),
             duration_tolerance_ms=_positive_float("DURATION_TOLERANCE_MS", 200.0),
             max_wav_duration_ms=_positive_float("MAX_WAV_DURATION_MS", 15_600.0),
             max_block_wav_duration_ms=_positive_float(

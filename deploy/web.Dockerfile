@@ -11,9 +11,11 @@ COPY Recording_pipeline/ ./
 COPY phase4/config/prompt_registry.reference.json /build/phase4/config/
 
 ARG VITE_BACKEND_URL
+ARG VITE_CONSENT_PUBLIC_KEY
 ENV VITE_UPLOAD_MODE=backend \
-    VITE_BACKEND_URL=${VITE_BACKEND_URL}
-RUN test -n "$VITE_BACKEND_URL" && npm run build
+    VITE_BACKEND_URL=${VITE_BACKEND_URL} \
+    VITE_CONSENT_PUBLIC_KEY=${VITE_CONSENT_PUBLIC_KEY}
+RUN test -n "$VITE_BACKEND_URL" && test -n "$VITE_CONSENT_PUBLIC_KEY" && npm run build
 
 FROM caddy:2-alpine
 COPY --from=build /build/Recording_pipeline/dist /srv
