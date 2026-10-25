@@ -77,6 +77,7 @@ function renderScreen(recorder: ReturnType<typeof useBlockRecorder>) {
           speakerProfile={recorder.speakerProfile}
           onProceed={recorder.proceedToMicSetup}
           onBack={recorder.editSpeakerProfile}
+          onShowConsent={recorder.showConsent}
         />
       );
     case "MIC_SETUP":
@@ -95,6 +96,9 @@ function renderScreen(recorder: ReturnType<typeof useBlockRecorder>) {
           <div style={{ display: "flex", gap: "10px", marginTop: "16px", flexWrap: "wrap", justifyContent: "center" }}>
             <button className="button button--primary" onClick={() => void recorder.initializeMicrophone()}>
               Bật Micro & Bắt Đầu Đo Phòng
+            </button>
+            <button className="button button--secondary" onClick={recorder.showConsent}>
+              📝 Phiếu Đồng Thuận (Consent Form)
             </button>
             <button className="button button--secondary" onClick={recorder.showInstructions}>
               📖 Xem Lại Hướng Dẫn

@@ -5,7 +5,7 @@ import { MASTER_CORPUS } from "../data/prompts";
 
 interface SpeakerSetupScreenProps {
   initialProfile: SpeakerProfile;
-  onSave: (profile: SpeakerProfile, forceConsent?: boolean) => void;
+  onSave: (profile: SpeakerProfile) => void;
 }
 
 export function SpeakerSetupScreen({ initialProfile, onSave }: SpeakerSetupScreenProps) {
@@ -224,28 +224,8 @@ export function SpeakerSetupScreen({ initialProfile, onSave }: SpeakerSetupScree
             style={{ flex: "1 1 260px" }}
             disabled={!isValidFormat}
           >
-            {hasConsent ? "Tiếp Tục Quy Trình Thu Âm →" : "Tiếp Tục Đến Phiếu Đồng Thuận (Consent Form) →"}
+            Tiếp Tục Đến Phiếu Đồng Thuận (Consent Form) →
           </button>
-
-          {hasConsent && (
-            <button
-              type="button"
-              className="button button--secondary"
-              onClick={() => {
-                if (!isValidFormat) return;
-                onSave({
-                  speakerId: cleanId,
-                  gender,
-                  grade,
-                  region: region.trim() || "North",
-                  blockId
-                }, true);
-              }}
-              title="Ký lại hoặc xem nội dung Phiếu đồng thuận phụ huynh và học sinh"
-            >
-              📝 Xem lại / Ký lại Phiếu Đồng Thuận
-            </button>
-          )}
         </div>
       </form>
     </section>

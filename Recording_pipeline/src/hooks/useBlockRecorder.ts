@@ -150,14 +150,11 @@ export function useBlockRecorder() {
     }
   }, [state]);
 
-  const updateSpeakerProfile = useCallback((profile: SpeakerProfile, forceConsent: boolean = false) => {
+  const updateSpeakerProfile = useCallback((profile: SpeakerProfile) => {
     setSpeakerProfile(profile);
     saveSpeakerProfile(profile);
     setBlockIndex(profile.blockId - 1);
-    // Demo speakers always go to consent so researchers can test/demo the form.
-    const isDemo = profile.speakerId.startsWith("SPK_DEMO_");
-    const skipConsent = !isDemo && hasConsentReceipt(profile.speakerId) && !forceConsent;
-    setState(skipConsent ? "INSTRUCTIONS" : "CONSENT");
+    setState("CONSENT");
   }, []);
 
   const completeConsent = useCallback(() => {

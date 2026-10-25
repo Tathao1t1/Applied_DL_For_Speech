@@ -5,9 +5,10 @@ interface InstructionScreenProps {
   speakerProfile: SpeakerProfile;
   onProceed: () => void;
   onBack: () => void;
+  onShowConsent?: () => void;
 }
 
-export function InstructionScreen({ speakerProfile, onProceed, onBack }: InstructionScreenProps) {
+export function InstructionScreen({ speakerProfile, onProceed, onBack, onShowConsent }: InstructionScreenProps) {
   return (
     <section className="screen instruction-screen" style={{ textAlign: "left" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
@@ -98,10 +99,15 @@ export function InstructionScreen({ speakerProfile, onProceed, onBack }: Instruc
         </div>
       </div>
 
-      <div style={{ display: "flex", gap: "10px" }}>
+      <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
         <button className="button button--primary" onClick={onProceed}>
           Tôi Đã Hiểu Rõ, Bắt Đầu Kiểm Tra Micro →
         </button>
+        {onShowConsent && (
+          <button type="button" className="button button--secondary" onClick={onShowConsent}>
+            📝 Xem Phiếu Đồng Thuận
+          </button>
+        )}
         <button className="button button--secondary" onClick={onBack} style={{ flex: "0 0 160px" }}>
           Đổi Mã Học Sinh
         </button>
