@@ -21,16 +21,27 @@ export default function App() {
               : "Autonomous pronunciation study"}
           </span>
         </div>
-        <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: "8px" }}>
+        <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
           {recorder.state !== "SPEAKER_SETUP" && recorder.state !== "CONSENT" && (
-            <button
-              type="button"
-              className="button button--secondary button--small"
-              style={{ minHeight: "32px", padding: "4px 10px", fontSize: "0.76rem", margin: 0, fontWeight: 700 }}
-              onClick={recorder.showInstructions}
-            >
-              📖 Hướng Dẫn
-            </button>
+            <>
+              <button
+                type="button"
+                className="button button--secondary button--small"
+                style={{ minHeight: "32px", padding: "4px 10px", fontSize: "0.76rem", margin: 0, fontWeight: 700 }}
+                onClick={recorder.showConsent}
+                title="Xem lại hoặc ký Phiếu đồng thuận nghiên cứu"
+              >
+                📝 Phiếu Đồng Thuận
+              </button>
+              <button
+                type="button"
+                className="button button--secondary button--small"
+                style={{ minHeight: "32px", padding: "4px 10px", fontSize: "0.76rem", margin: 0, fontWeight: 700 }}
+                onClick={recorder.showInstructions}
+              >
+                📖 Hướng Dẫn
+              </button>
+            </>
           )}
           {recorder.state !== "SPEAKER_SETUP" && recorder.state !== "CONSENT" && recorder.state !== "INSTRUCTIONS" && (
             <div className="block-count">Block {recorder.blockNumber} of {recorder.blockCount}</div>

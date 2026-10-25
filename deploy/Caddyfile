@@ -9,6 +9,9 @@
 		reverse_proxy backend:8080
 	}
 
+	@html path / /index.html
+	header @html Cache-Control "no-cache, no-store, must-revalidate"
+
 	handle {
 		root * /srv
 		try_files {path} /index.html

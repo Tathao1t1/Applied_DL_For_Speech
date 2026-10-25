@@ -150,15 +150,22 @@ export function useBlockRecorder() {
     }
   }, [state]);
 
-  const updateSpeakerProfile = useCallback((profile: SpeakerProfile) => {
+  const updateSpeakerProfile = useCallback((profile: SpeakerProfile, forceConsent: boolean = false) => {
     setSpeakerProfile(profile);
     saveSpeakerProfile(profile);
     setBlockIndex(profile.blockId - 1);
-    setState(hasConsentReceipt(profile.speakerId) ? "INSTRUCTIONS" : "CONSENT");
+    // Demo speakers always go to consent so researchers can test/demo the form.
+    const isDemo = profile.speakerId.startsWith("SPK_DEMO_");
+    const skipConsent = !isDemo && hasConsentReceipt(profile.speakerId) && !forceConsent;
+    setState(skipConsent ? "INSTRUCTIONS" : "CONSENT");
   }, []);
 
   const completeConsent = useCallback(() => {
     setState("INSTRUCTIONS");
+  }, []);
+
+  const showConsent = useCallback(() => {
+    setState("CONSENT");
   }, []);
 
   // Nothing past the consent step is reachable until consent is recorded for this speaker.
@@ -391,6 +398,7 @@ export function useBlockRecorder() {
     errorMessage,
     updateSpeakerProfile,
     completeConsent,
+    showConsent,
     editSpeakerProfile,
     proceedToMicSetup,
     showInstructions,

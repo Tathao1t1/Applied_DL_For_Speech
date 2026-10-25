@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react";
 import type { SpeakerProfile } from "../config/speakerSession";
+import { hasConsentReceipt } from "../consent/consentSubmit";
 import { MASTER_CORPUS } from "../data/prompts";
 
 interface SpeakerSetupScreenProps {
   initialProfile: SpeakerProfile;
-  onSave: (profile: SpeakerProfile) => void;
+  onSave: (profile: SpeakerProfile, forceConsent?: boolean) => void;
 }
 
 export function SpeakerSetupScreen({ initialProfile, onSave }: SpeakerSetupScreenProps) {
@@ -16,6 +17,8 @@ export function SpeakerSetupScreen({ initialProfile, onSave }: SpeakerSetupScree
 
   const cleanId = speakerId.trim().toUpperCase();
   const isValidFormat = /^SPK_[A-Z0-9_-]{3,64}$/.test(cleanId);
+  const isDemo = cleanId.startsWith("SPK_DEMO_");
+  const hasConsent = !isDemo && isValidFormat && hasConsentReceipt(cleanId);
   const knownProfile = (MASTER_CORPUS?.speakers as Record<string, any> | undefined)?.[cleanId] as {
     gender?: "F" | "M";
     grade?: 10 | 11 | 12;
@@ -54,9 +57,9 @@ export function SpeakerSetupScreen({ initialProfile, onSave }: SpeakerSetupScree
   return (
     <section className="screen hero">
       <div className="hero__icon" aria-hidden="true"><span /></div>
-      <p className="eyebrow">Participant Setup</p>
-      <h1>Session Configuration</h1>
-      <p>Please enter your assigned Participant ID to load your recording session.</p>
+      <p className="eyebrow">Bước 1 / 4 · Cấu hình học sinh (Participant Setup)</p>
+      <h1>Thông Tin Học Sinh Tham Gia</h1>
+      <p>Nhập Mã Học Sinh (Participant ID) do giáo viên cung cấp để bắt đầu quy trình ký Phiếu đồng thuận và thu âm.</p>
 
       <form className="speaker-setup" onSubmit={handleSubmit}>
         <div className="form-group">
@@ -94,6 +97,12 @@ export function SpeakerSetupScreen({ initialProfile, onSave }: SpeakerSetupScree
           {isValidFormat && !knownProfile && (
             <div style={{ fontSize: "0.8rem", color: "#1e40af", marginTop: "2px" }}>
               ℹ️ Custom Participant ID recognized (using default prompt script)
+            </div>
+          )}
+
+          {hasConsent && (
+            <div style={{ fontSize: "0.8rem", color: "#166534", marginTop: "4px", background: "#f0fdf4", border: "1px solid #bbf7d0", padding: "4px 8px", borderRadius: "4px" }}>
+              ✓ Đã lưu biên nhận Phiếu đồng thuận cho <strong>{cleanId}</strong> trên trình duyệt này.
             </div>
           )}
 
@@ -199,18 +208,45 @@ export function SpeakerSetupScreen({ initialProfile, onSave }: SpeakerSetupScree
           </div>
         </div>
 
-        <div className="privacy-note">
-          <span aria-hidden="true">●</span> Cloud ingestion enabled. Audio will be committed to secure research storage.
+        <div className="privacy-note" style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+          <div>
+            <span aria-hidden="true">●</span> Lưu trữ dữ liệu nghiên cứu tuân thủ phê duyệt đạo đức (IRB Approved).
+          </div>
+          <div style={{ fontSize: "0.8rem", color: "var(--ink-muted)" }}>
+            Quy trình: <strong>Bước 1</strong> (Nhập mã) ➔ <strong>Bước 2</strong> (Ký Phiếu đồng thuận Phụ huynh & Học sinh) ➔ <strong>Bước 3</strong> (Hướng dẫn & Kiểm tra mic) ➔ <strong>Bước 4</strong> (Thu âm).
+          </div>
         </div>
 
-        <button
-          type="submit"
-          className="button button--primary"
-          style={{ marginTop: "12px" }}
-          disabled={!isValidFormat}
-        >
-          Confirm & Continue
-        </button>
+        <div style={{ display: "flex", gap: "10px", marginTop: "14px", flexWrap: "wrap" }}>
+          <button
+            type="submit"
+            className="button button--primary"
+            style={{ flex: "1 1 260px" }}
+            disabled={!isValidFormat}
+          >
+            {hasConsent ? "Tiếp Tục Quy Trình Thu Âm →" : "Tiếp Tục Đến Phiếu Đồng Thuận (Consent Form) →"}
+          </button>
+
+          {hasConsent && (
+            <button
+              type="button"
+              className="button button--secondary"
+              onClick={() => {
+                if (!isValidFormat) return;
+                onSave({
+                  speakerId: cleanId,
+                  gender,
+                  grade,
+                  region: region.trim() || "North",
+                  blockId
+                }, true);
+              }}
+              title="Ký lại hoặc xem nội dung Phiếu đồng thuận phụ huynh và học sinh"
+            >
+              📝 Xem lại / Ký lại Phiếu Đồng Thuận
+            </button>
+          )}
+        </div>
       </form>
     </section>
   );
