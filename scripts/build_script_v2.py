@@ -171,6 +171,32 @@ def allocate_dental(rows: list[dict]) -> None:
     assert not +remaining and not -remaining, f"Dental quota mismatch: {remaining}"
 
 
+# ------------------------------------------------------------------ block layout
+def assign_blocks(rows: list[dict], rng: random.Random) -> list[dict]:
+    """Interleave categories: every block gets 2 sentences of each of the 5 categories,
+    in shuffled order. (The 14 Oct sheet grouped one category per block in blocks 1-5,
+    so a speaker read 10 sentences with the same contrast back to back.)"""
+    by_speaker: dict[str, list[dict]] = collections.defaultdict(list)
+    for r in rows:
+        by_speaker[r["Speaker_ID"]].append(r)
+    ordered = []
+    for spk in sorted(by_speaker):
+        by_cat = collections.defaultdict(list)
+        for r in by_speaker[spk]:
+            by_cat[r["Category"]].append(r)
+        for cat_rows in by_cat.values():
+            rng.shuffle(cat_rows)
+        per_block = {cat: len(cat_rows) // 6 for cat, cat_rows in by_cat.items()}
+        assert all(len(by_cat[c]) == 6 * n for c, n in per_block.items()), f"{spk}: uneven categories"
+        for block in range(1, 7):
+            block_rows = [r for cat in sorted(by_cat) for r in by_cat[cat][(block - 1) * per_block[cat]:block * per_block[cat]]]
+            rng.shuffle(block_rows)
+            for r in block_rows:
+                r["Block"] = str(block)
+            ordered.extend(block_rows)
+    return ordered
+
+
 # ------------------------------------------------------------------ main
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -247,6 +273,7 @@ def main() -> int:
         r["Semantic_Anchor_Terms"] = anchors if t == r["Previous_Target_Word"] else ""
         r["Word_Count"] = str(len(words_of(r["Script"])))
         r["NOTE REVIEW"] = ""
+    rows = assign_blocks(rows, random.Random(SEED + 1))
 
     out_fields = fields + [c for c in ("Change_Type", "Previous_Target_Word", "Previous_Script") if c not in fields]
     with open(args.csv, "w", newline="", encoding="utf-8") as f:

@@ -1,0 +1,922 @@
+{
+  "speakers": {
+    "SPK_DEMO_001": {
+      "gender": "F",
+      "grade": 10,
+      "region": "North",
+      "is_pilot": false,
+      "is_demo": true,
+      "blocks": [
+        {
+          "block_id": 1,
+          "prompts": [
+            {
+              "prompt_id": "DEMO_0021",
+              "category": "Dental_Fricatives",
+              "target_word": "mother",
+              "difficulty_level": "A1-B1",
+              "text": "The mother of my best friend is a doctor."
+            },
+            {
+              "prompt_id": "DEMO_0012",
+              "category": "Consonant_Clusters",
+              "target_word": "clean",
+              "difficulty_level": "A1-B1",
+              "text": "Please keep the kitchen clean after you cook."
+            },
+            {
+              "prompt_id": "DEMO_0026",
+              "category": "Final_Voicing",
+              "target_word": "cars",
+              "difficulty_level": "A1-B1",
+              "text": "Many cars are parked outside the hospital at night."
+            },
+            {
+              "prompt_id": "DEMO_0029",
+              "category": "Final_Voicing",
+              "target_word": "eyes",
+              "difficulty_level": "A1-B1",
+              "text": "My eyes are sore after a long day of study."
+            },
+            {
+              "prompt_id": "DEMO_0052",
+              "category": "Tense_Lax_Vowels",
+              "target_word": "ship",
+              "difficulty_level": "A1-B1",
+              "text": "We watched the ship leave the port at sunset."
+            },
+            {
+              "prompt_id": "DEMO_0009",
+              "category": "Consonant_Clusters",
+              "target_word": "stop",
+              "difficulty_level": "A1-B1",
+              "text": "We waited at the bus stop for twenty minutes."
+            },
+            {
+              "prompt_id": "DEMO_0037",
+              "category": "Sibilants",
+              "target_word": "cheese",
+              "difficulty_level": "A1-B1",
+              "text": "My brother does not like the smell of cheese."
+            },
+            {
+              "prompt_id": "DEMO_0057",
+              "category": "Tense_Lax_Vowels",
+              "target_word": "sheep",
+              "difficulty_level": "A1-B1",
+              "text": "A sheep has a thick coat of soft wool."
+            },
+            {
+              "prompt_id": "DEMO_0044",
+              "category": "Sibilants",
+              "target_word": "sun",
+              "difficulty_level": "A1-B1",
+              "text": "The sun was shining brightly all afternoon at the beach."
+            },
+            {
+              "prompt_id": "DEMO_0014",
+              "category": "Dental_Fricatives",
+              "target_word": "thick",
+              "difficulty_level": "A1-B1",
+              "text": "A thick mist covered the river this morning."
+            }
+          ]
+        },
+        {
+          "block_id": 2,
+          "prompts": [
+            {
+              "prompt_id": "DEMO_0022",
+              "category": "Dental_Fricatives",
+              "target_word": "thirty",
+              "difficulty_level": "A1-B1",
+              "text": "It takes about thirty minutes to cycle to school."
+            },
+            {
+              "prompt_id": "DEMO_0013",
+              "category": "Dental_Fricatives",
+              "target_word": "thunder",
+              "difficulty_level": "A1-B1",
+              "text": "The cat hides under the table whenever it hears thunder."
+            },
+            {
+              "prompt_id": "DEMO_0046",
+              "category": "Sibilants",
+              "target_word": "beige",
+              "difficulty_level": "A1-B1",
+              "text": "The sand on this beach is light beige."
+            },
+            {
+              "prompt_id": "DEMO_0040",
+              "category": "Sibilants",
+              "target_word": "cheap",
+              "difficulty_level": "A1-B1",
+              "text": "Vegetables from the farm are fresh and cheap."
+            },
+            {
+              "prompt_id": "DEMO_0011",
+              "category": "Consonant_Clusters",
+              "target_word": "green",
+              "difficulty_level": "A1-B1",
+              "text": "She wore a green and yellow dress to school."
+            },
+            {
+              "prompt_id": "DEMO_0053",
+              "category": "Tense_Lax_Vowels",
+              "target_word": "red",
+              "difficulty_level": "A1-B1",
+              "text": "Her face turned red because she felt shy."
+            },
+            {
+              "prompt_id": "DEMO_0033",
+              "category": "Final_Voicing",
+              "target_word": "live",
+              "difficulty_level": "A1-B1",
+              "text": "We live in a busy town near the school."
+            },
+            {
+              "prompt_id": "DEMO_0010",
+              "category": "Consonant_Clusters",
+              "target_word": "floor",
+              "difficulty_level": "A1-B1",
+              "text": "My little brother sleeps on the floor in summer."
+            },
+            {
+              "prompt_id": "DEMO_0051",
+              "category": "Tense_Lax_Vowels",
+              "target_word": "pen",
+              "difficulty_level": "A1-B1",
+              "text": "My pen fell under the desk during class."
+            },
+            {
+              "prompt_id": "DEMO_0025",
+              "category": "Final_Voicing",
+              "target_word": "leg",
+              "difficulty_level": "A1-B1",
+              "text": "My leg is still stiff after the long run."
+            }
+          ]
+        },
+        {
+          "block_id": 3,
+          "prompts": [
+            {
+              "prompt_id": "DEMO_0030",
+              "category": "Final_Voicing",
+              "target_word": "bad",
+              "difficulty_level": "A1-B1",
+              "text": "We stayed indoors because the storm was bad all day."
+            },
+            {
+              "prompt_id": "DEMO_0023",
+              "category": "Dental_Fricatives",
+              "target_word": "thirsty",
+              "difficulty_level": "A1-B1",
+              "text": "After the long run I felt very thirsty."
+            },
+            {
+              "prompt_id": "DEMO_0001",
+              "category": "Consonant_Clusters",
+              "target_word": "play",
+              "difficulty_level": "A1-B1",
+              "text": "My cousin can play the piano very well."
+            },
+            {
+              "prompt_id": "DEMO_0039",
+              "category": "Sibilants",
+              "target_word": "juice",
+              "difficulty_level": "A1-B1",
+              "text": "We bought cold juice and bread for the picnic."
+            },
+            {
+              "prompt_id": "DEMO_0049",
+              "category": "Tense_Lax_Vowels",
+              "target_word": "hat",
+              "difficulty_level": "A1-B1",
+              "text": "Every student must wear a hat on sports day."
+            },
+            {
+              "prompt_id": "DEMO_0035",
+              "category": "Final_Voicing",
+              "target_word": "hug",
+              "difficulty_level": "A1-B1",
+              "text": "My aunt gives me a warm hug every morning."
+            },
+            {
+              "prompt_id": "DEMO_0055",
+              "category": "Tense_Lax_Vowels",
+              "target_word": "milk",
+              "difficulty_level": "A1-B1",
+              "text": "Fresh milk is delivered to our house every morning."
+            },
+            {
+              "prompt_id": "DEMO_0006",
+              "category": "Consonant_Clusters",
+              "target_word": "plant",
+              "difficulty_level": "A1-B1",
+              "text": "Every year we plant a tree in the park."
+            },
+            {
+              "prompt_id": "DEMO_0019",
+              "category": "Dental_Fricatives",
+              "target_word": "together",
+              "difficulty_level": "A1-B1",
+              "text": "The two friends went to the market together."
+            },
+            {
+              "prompt_id": "DEMO_0045",
+              "category": "Sibilants",
+              "target_word": "jacket",
+              "difficulty_level": "A1-B1",
+              "text": "My brother lost his new jacket at the park."
+            }
+          ]
+        },
+        {
+          "block_id": 4,
+          "prompts": [
+            {
+              "prompt_id": "DEMO_0015",
+              "category": "Dental_Fricatives",
+              "target_word": "think",
+              "difficulty_level": "A1-B1",
+              "text": "My teachers think that I should read more books."
+            },
+            {
+              "prompt_id": "DEMO_0047",
+              "category": "Sibilants",
+              "target_word": "job",
+              "difficulty_level": "A1-B1",
+              "text": "She did a great job on her science project."
+            },
+            {
+              "prompt_id": "DEMO_0007",
+              "category": "Consonant_Clusters",
+              "target_word": "price",
+              "difficulty_level": "A1-B1",
+              "text": "We checked the price before we bought the fish."
+            },
+            {
+              "prompt_id": "DEMO_0005",
+              "category": "Consonant_Clusters",
+              "target_word": "act",
+              "difficulty_level": "A1-B1",
+              "text": "My sister loves to act in school plays."
+            },
+            {
+              "prompt_id": "DEMO_0020",
+              "category": "Dental_Fricatives",
+              "target_word": "three",
+              "difficulty_level": "A1-B1",
+              "text": "We study music three times a week at school."
+            },
+            {
+              "prompt_id": "DEMO_0048",
+              "category": "Sibilants",
+              "target_word": "zoo",
+              "difficulty_level": "A1-B1",
+              "text": "My family goes to the zoo every summer."
+            },
+            {
+              "prompt_id": "DEMO_0027",
+              "category": "Final_Voicing",
+              "target_word": "dog",
+              "difficulty_level": "A1-B1",
+              "text": "The boys are playing in the garden with the dog."
+            },
+            {
+              "prompt_id": "DEMO_0050",
+              "category": "Tense_Lax_Vowels",
+              "target_word": "fish",
+              "difficulty_level": "A1-B1",
+              "text": "We caught a big fish in the river yesterday."
+            },
+            {
+              "prompt_id": "DEMO_0031",
+              "category": "Final_Voicing",
+              "target_word": "pens",
+              "difficulty_level": "A1-B1",
+              "text": "I always keep three pens in my pencil case."
+            },
+            {
+              "prompt_id": "DEMO_0060",
+              "category": "Tense_Lax_Vowels",
+              "target_word": "feel",
+              "difficulty_level": "A1-B1",
+              "text": "We all feel proud of our football team."
+            }
+          ]
+        },
+        {
+          "block_id": 5,
+          "prompts": [
+            {
+              "prompt_id": "DEMO_0003",
+              "category": "Consonant_Clusters",
+              "target_word": "class",
+              "difficulty_level": "A1-B1",
+              "text": "Our class has forty students and one teacher."
+            },
+            {
+              "prompt_id": "DEMO_0038",
+              "category": "Sibilants",
+              "target_word": "garage",
+              "difficulty_level": "A1-B1",
+              "text": "We keep our bicycles in the garage at night."
+            },
+            {
+              "prompt_id": "DEMO_0016",
+              "category": "Dental_Fricatives",
+              "target_word": "thank",
+              "difficulty_level": "A1-B1",
+              "text": "We should thank our teachers for their patience."
+            },
+            {
+              "prompt_id": "DEMO_0028",
+              "category": "Final_Voicing",
+              "target_word": "move",
+              "difficulty_level": "A1-B1",
+              "text": "Please move all the desks against the wall."
+            },
+            {
+              "prompt_id": "DEMO_0059",
+              "category": "Tense_Lax_Vowels",
+              "target_word": "pan",
+              "difficulty_level": "A1-B1",
+              "text": "Our old pan has a long wooden handle."
+            },
+            {
+              "prompt_id": "DEMO_0017",
+              "category": "Dental_Fricatives",
+              "target_word": "weather",
+              "difficulty_level": "A1-B1",
+              "text": "If the weather is nice we will go to the beach."
+            },
+            {
+              "prompt_id": "DEMO_0041",
+              "category": "Sibilants",
+              "target_word": "massage",
+              "difficulty_level": "A1-B1",
+              "text": "My mother likes a massage at the end of the week."
+            },
+            {
+              "prompt_id": "DEMO_0054",
+              "category": "Tense_Lax_Vowels",
+              "target_word": "bed",
+              "difficulty_level": "A1-B1",
+              "text": "My little brother goes to bed at nine every night."
+            },
+            {
+              "prompt_id": "DEMO_0008",
+              "category": "Consonant_Clusters",
+              "target_word": "school",
+              "difficulty_level": "A1-B1",
+              "text": "Our school is near the river at the edge of town."
+            },
+            {
+              "prompt_id": "DEMO_0036",
+              "category": "Final_Voicing",
+              "target_word": "size",
+              "difficulty_level": "A1-B1",
+              "text": "The size of our apartment is quite small."
+            }
+          ]
+        },
+        {
+          "block_id": 6,
+          "prompts": [
+            {
+              "prompt_id": "DEMO_0042",
+              "category": "Sibilants",
+              "target_word": "shop",
+              "difficulty_level": "A1-B1",
+              "text": "I bought a notebook at the shop after class."
+            },
+            {
+              "prompt_id": "DEMO_0032",
+              "category": "Final_Voicing",
+              "target_word": "mug",
+              "difficulty_level": "A1-B1",
+              "text": "I drink my cocoa from a blue mug every morning."
+            },
+            {
+              "prompt_id": "DEMO_0034",
+              "category": "Final_Voicing",
+              "target_word": "road",
+              "difficulty_level": "A1-B1",
+              "text": "The road in front of our school is always busy."
+            },
+            {
+              "prompt_id": "DEMO_0018",
+              "category": "Dental_Fricatives",
+              "target_word": "father",
+              "difficulty_level": "A1-B1",
+              "text": "My father taught me how to swim in the river."
+            },
+            {
+              "prompt_id": "DEMO_0002",
+              "category": "Consonant_Clusters",
+              "target_word": "spoon",
+              "difficulty_level": "A1-B1",
+              "text": "My little brother eats rice with a spoon."
+            },
+            {
+              "prompt_id": "DEMO_0024",
+              "category": "Dental_Fricatives",
+              "target_word": "thin",
+              "difficulty_level": "A1-B1",
+              "text": "I wear a thin shirt on cool spring evenings."
+            },
+            {
+              "prompt_id": "DEMO_0043",
+              "category": "Sibilants",
+              "target_word": "chair",
+              "difficulty_level": "A1-B1",
+              "text": "The cat is sleeping on the soft blue chair."
+            },
+            {
+              "prompt_id": "DEMO_0058",
+              "category": "Tense_Lax_Vowels",
+              "target_word": "head",
+              "difficulty_level": "A1-B1",
+              "text": "I wear a helmet on my head when I ride."
+            },
+            {
+              "prompt_id": "DEMO_0056",
+              "category": "Tense_Lax_Vowels",
+              "target_word": "bag",
+              "difficulty_level": "A1-B1",
+              "text": "Please hang your bag on the hook by the door."
+            },
+            {
+              "prompt_id": "DEMO_0004",
+              "category": "Consonant_Clusters",
+              "target_word": "problem",
+              "difficulty_level": "A1-B1",
+              "text": "We solved the math problem together in class."
+            }
+          ]
+        }
+      ]
+    },
+    "SPK_DEMO_002": {
+      "gender": "M",
+      "grade": 11,
+      "region": "North",
+      "is_pilot": false,
+      "is_demo": true,
+      "blocks": [
+        {
+          "block_id": 1,
+          "prompts": [
+            {
+              "prompt_id": "DEMO_0094",
+              "category": "Final_Voicing",
+              "target_word": "rooms",
+              "difficulty_level": "A1-B1",
+              "text": "All the rooms in the new building have a balcony."
+            },
+            {
+              "prompt_id": "DEMO_0066",
+              "category": "Consonant_Clusters",
+              "target_word": "fresh",
+              "difficulty_level": "A1-B1",
+              "text": "Fresh vegetables are cheap at the morning market."
+            },
+            {
+              "prompt_id": "DEMO_0097",
+              "category": "Sibilants",
+              "target_word": "job",
+              "difficulty_level": "A1-B1",
+              "text": "Cleaning the house is a job for everyone in our family."
+            },
+            {
+              "prompt_id": "DEMO_0110",
+              "category": "Tense_Lax_Vowels",
+              "target_word": "pan",
+              "difficulty_level": "A1-B1",
+              "text": "Please wash the pan after you finish cooking."
+            },
+            {
+              "prompt_id": "DEMO_0075",
+              "category": "Dental_Fricatives",
+              "target_word": "then",
+              "difficulty_level": "A1-B1",
+              "text": "Turn left at the school and then go straight."
+            },
+            {
+              "prompt_id": "DEMO_0074",
+              "category": "Dental_Fricatives",
+              "target_word": "they",
+              "difficulty_level": "A1-B1",
+              "text": "My friends said they would come to the game."
+            },
+            {
+              "prompt_id": "DEMO_0071",
+              "category": "Consonant_Clusters",
+              "target_word": "problem",
+              "difficulty_level": "A1-B1",
+              "text": "Traffic jams are a daily problem in big cities."
+            },
+            {
+              "prompt_id": "DEMO_0118",
+              "category": "Tense_Lax_Vowels",
+              "target_word": "milk",
+              "difficulty_level": "A1-B1",
+              "text": "We need to buy more milk and some bread."
+            },
+            {
+              "prompt_id": "DEMO_0088",
+              "category": "Final_Voicing",
+              "target_word": "drive",
+              "difficulty_level": "A1-B1",
+              "text": "My uncle will drive us to the station this weekend."
+            },
+            {
+              "prompt_id": "DEMO_0106",
+              "category": "Sibilants",
+              "target_word": "shop",
+              "difficulty_level": "A1-B1",
+              "text": "The shop on our street sells fresh bread."
+            }
+          ]
+        },
+        {
+          "block_id": 2,
+          "prompts": [
+            {
+              "prompt_id": "DEMO_0091",
+              "category": "Final_Voicing",
+              "target_word": "kid",
+              "difficulty_level": "A1-B1",
+              "text": "My little cousin is a very clever kid."
+            },
+            {
+              "prompt_id": "DEMO_0107",
+              "category": "Sibilants",
+              "target_word": "chair",
+              "difficulty_level": "A1-B1",
+              "text": "Please do not stand on the old wooden chair."
+            },
+            {
+              "prompt_id": "DEMO_0069",
+              "category": "Consonant_Clusters",
+              "target_word": "spoon",
+              "difficulty_level": "A1-B1",
+              "text": "We eat soup with a spoon and noodles with chopsticks."
+            },
+            {
+              "prompt_id": "DEMO_0089",
+              "category": "Final_Voicing",
+              "target_word": "log",
+              "difficulty_level": "A1-B1",
+              "text": "We sat on a log and rested for a while."
+            },
+            {
+              "prompt_id": "DEMO_0084",
+              "category": "Dental_Fricatives",
+              "target_word": "weather",
+              "difficulty_level": "A1-B1",
+              "text": "Because of the stormy weather the match was cancelled."
+            },
+            {
+              "prompt_id": "DEMO_0109",
+              "category": "Tense_Lax_Vowels",
+              "target_word": "head",
+              "difficulty_level": "A1-B1",
+              "text": "The bird turned its head and looked at me."
+            },
+            {
+              "prompt_id": "DEMO_0070",
+              "category": "Consonant_Clusters",
+              "target_word": "class",
+              "difficulty_level": "A1-B1",
+              "text": "The class is quiet during the reading time."
+            },
+            {
+              "prompt_id": "DEMO_0073",
+              "category": "Dental_Fricatives",
+              "target_word": "those",
+              "difficulty_level": "A1-B1",
+              "text": "Look at those birds flying over the rice fields."
+            },
+            {
+              "prompt_id": "DEMO_0098",
+              "category": "Sibilants",
+              "target_word": "zoo",
+              "difficulty_level": "A1-B1",
+              "text": "The children saw a baby elephant at the zoo."
+            },
+            {
+              "prompt_id": "DEMO_0112",
+              "category": "Tense_Lax_Vowels",
+              "target_word": "hat",
+              "difficulty_level": "A1-B1",
+              "text": "Farmers wear a conical hat in the rice fields."
+            }
+          ]
+        },
+        {
+          "block_id": 3,
+          "prompts": [
+            {
+              "prompt_id": "DEMO_0083",
+              "category": "Dental_Fricatives",
+              "target_word": "thank",
+              "difficulty_level": "A1-B1",
+              "text": "We should thank our teachers for all their hard work."
+            },
+            {
+              "prompt_id": "DEMO_0067",
+              "category": "Consonant_Clusters",
+              "target_word": "fruit",
+              "difficulty_level": "A1-B1",
+              "text": "My aunt sells tropical fruit at the market."
+            },
+            {
+              "prompt_id": "DEMO_0065",
+              "category": "Consonant_Clusters",
+              "target_word": "train",
+              "difficulty_level": "A1-B1",
+              "text": "The train arrives in the city before noon."
+            },
+            {
+              "prompt_id": "DEMO_0081",
+              "category": "Dental_Fricatives",
+              "target_word": "thick",
+              "difficulty_level": "A1-B1",
+              "text": "Our teacher wears a thick wool hat in winter."
+            },
+            {
+              "prompt_id": "DEMO_0116",
+              "category": "Tense_Lax_Vowels",
+              "target_word": "red",
+              "difficulty_level": "A1-B1",
+              "text": "My sister painted her nails bright red for the party."
+            },
+            {
+              "prompt_id": "DEMO_0095",
+              "category": "Final_Voicing",
+              "target_word": "give",
+              "difficulty_level": "A1-B1",
+              "text": "I will give each of my friends a homemade cake."
+            },
+            {
+              "prompt_id": "DEMO_0113",
+              "category": "Tense_Lax_Vowels",
+              "target_word": "fish",
+              "difficulty_level": "A1-B1",
+              "text": "The fish in this lake are very small."
+            },
+            {
+              "prompt_id": "DEMO_0103",
+              "category": "Sibilants",
+              "target_word": "juice",
+              "difficulty_level": "A1-B1",
+              "text": "I drink a glass of orange juice every morning."
+            },
+            {
+              "prompt_id": "DEMO_0100",
+              "category": "Sibilants",
+              "target_word": "soup",
+              "difficulty_level": "A1-B1",
+              "text": "Hot soup is perfect on a cold rainy evening."
+            },
+            {
+              "prompt_id": "DEMO_0087",
+              "category": "Final_Voicing",
+              "target_word": "old",
+              "difficulty_level": "A1-B1",
+              "text": "This temple is more than fifty years old."
+            }
+          ]
+        },
+        {
+          "block_id": 4,
+          "prompts": [
+            {
+              "prompt_id": "DEMO_0082",
+              "category": "Dental_Fricatives",
+              "target_word": "think",
+              "difficulty_level": "A1-B1",
+              "text": "I think it will be windy later this afternoon."
+            },
+            {
+              "prompt_id": "DEMO_0108",
+              "category": "Sibilants",
+              "target_word": "jacket",
+              "difficulty_level": "A1-B1",
+              "text": "This jacket has two big pockets for my phone."
+            },
+            {
+              "prompt_id": "DEMO_0063",
+              "category": "Consonant_Clusters",
+              "target_word": "speak",
+              "difficulty_level": "A1-B1",
+              "text": "I want to speak with the manager about my order."
+            },
+            {
+              "prompt_id": "DEMO_0076",
+              "category": "Dental_Fricatives",
+              "target_word": "that",
+              "difficulty_level": "A1-B1",
+              "text": "The teacher said that the exam would be difficult."
+            },
+            {
+              "prompt_id": "DEMO_0096",
+              "category": "Final_Voicing",
+              "target_word": "good",
+              "difficulty_level": "A1-B1",
+              "text": "Fresh oranges from the market always taste good."
+            },
+            {
+              "prompt_id": "DEMO_0104",
+              "category": "Sibilants",
+              "target_word": "cheap",
+              "difficulty_level": "A1-B1",
+              "text": "Old books are cheap at this small shop."
+            },
+            {
+              "prompt_id": "DEMO_0093",
+              "category": "Final_Voicing",
+              "target_word": "nose",
+              "difficulty_level": "A1-B1",
+              "text": "The kitten has a wet nose and soft ears."
+            },
+            {
+              "prompt_id": "DEMO_0072",
+              "category": "Consonant_Clusters",
+              "target_word": "green",
+              "difficulty_level": "A1-B1",
+              "text": "My favorite color is green because it looks calm."
+            },
+            {
+              "prompt_id": "DEMO_0120",
+              "category": "Tense_Lax_Vowels",
+              "target_word": "sheep",
+              "difficulty_level": "A1-B1",
+              "text": "There are more sheep than people in that village."
+            },
+            {
+              "prompt_id": "DEMO_0111",
+              "category": "Tense_Lax_Vowels",
+              "target_word": "feel",
+              "difficulty_level": "A1-B1",
+              "text": "I feel very cold after swimming in the river."
+            }
+          ]
+        },
+        {
+          "block_id": 5,
+          "prompts": [
+            {
+              "prompt_id": "DEMO_0102",
+              "category": "Sibilants",
+              "target_word": "cheese",
+              "difficulty_level": "A1-B1",
+              "text": "Cheese and crackers make a quick and easy snack."
+            },
+            {
+              "prompt_id": "DEMO_0085",
+              "category": "Final_Voicing",
+              "target_word": "egg",
+              "difficulty_level": "A1-B1",
+              "text": "My little sister dropped an egg on the kitchen tiles."
+            },
+            {
+              "prompt_id": "DEMO_0115",
+              "category": "Tense_Lax_Vowels",
+              "target_word": "ship",
+              "difficulty_level": "A1-B1",
+              "text": "The ship sailed across the sea for ten days."
+            },
+            {
+              "prompt_id": "DEMO_0062",
+              "category": "Consonant_Clusters",
+              "target_word": "fact",
+              "difficulty_level": "A1-B1",
+              "text": "Our teacher told us an interesting fact about the moon."
+            },
+            {
+              "prompt_id": "DEMO_0092",
+              "category": "Final_Voicing",
+              "target_word": "save",
+              "difficulty_level": "A1-B1",
+              "text": "We can save electricity by turning off the fans."
+            },
+            {
+              "prompt_id": "DEMO_0079",
+              "category": "Dental_Fricatives",
+              "target_word": "there",
+              "difficulty_level": "A1-B1",
+              "text": "Put your bags over there next to the door."
+            },
+            {
+              "prompt_id": "DEMO_0064",
+              "category": "Consonant_Clusters",
+              "target_word": "skin",
+              "difficulty_level": "A1-B1",
+              "text": "Newborn babies have very soft and delicate skin."
+            },
+            {
+              "prompt_id": "DEMO_0080",
+              "category": "Dental_Fricatives",
+              "target_word": "thunder",
+              "difficulty_level": "A1-B1",
+              "text": "The sound of thunder made the farmers leave the field."
+            },
+            {
+              "prompt_id": "DEMO_0119",
+              "category": "Tense_Lax_Vowels",
+              "target_word": "bag",
+              "difficulty_level": "A1-B1",
+              "text": "He lost his bag on the bus yesterday."
+            },
+            {
+              "prompt_id": "DEMO_0099",
+              "category": "Sibilants",
+              "target_word": "shoe",
+              "difficulty_level": "A1-B1",
+              "text": "I found my missing shoe under the bed."
+            }
+          ]
+        },
+        {
+          "block_id": 6,
+          "prompts": [
+            {
+              "prompt_id": "DEMO_0086",
+              "category": "Final_Voicing",
+              "target_word": "word",
+              "difficulty_level": "A1-B1",
+              "text": "The shy boy did not say a single word all evening."
+            },
+            {
+              "prompt_id": "DEMO_0090",
+              "category": "Final_Voicing",
+              "target_word": "doors",
+              "difficulty_level": "A1-B1",
+              "text": "Before we go out Mom locks all the doors."
+            },
+            {
+              "prompt_id": "DEMO_0078",
+              "category": "Dental_Fricatives",
+              "target_word": "this",
+              "difficulty_level": "A1-B1",
+              "text": "I bought this blue jacket at the market."
+            },
+            {
+              "prompt_id": "DEMO_0117",
+              "category": "Tense_Lax_Vowels",
+              "target_word": "bed",
+              "difficulty_level": "A1-B1",
+              "text": "The children jumped on the bed and laughed loudly."
+            },
+            {
+              "prompt_id": "DEMO_0114",
+              "category": "Tense_Lax_Vowels",
+              "target_word": "pen",
+              "difficulty_level": "A1-B1",
+              "text": "My pen ran out of ink during the exam."
+            },
+            {
+              "prompt_id": "DEMO_0068",
+              "category": "Consonant_Clusters",
+              "target_word": "start",
+              "difficulty_level": "A1-B1",
+              "text": "The meeting will start at seven in the morning."
+            },
+            {
+              "prompt_id": "DEMO_0101",
+              "category": "Sibilants",
+              "target_word": "shirt",
+              "difficulty_level": "A1-B1",
+              "text": "He wore a white shirt and a blue tie."
+            },
+            {
+              "prompt_id": "DEMO_0105",
+              "category": "Sibilants",
+              "target_word": "massage",
+              "difficulty_level": "A1-B1",
+              "text": "My dad gives my grandmother a gentle shoulder massage."
+            },
+            {
+              "prompt_id": "DEMO_0077",
+              "category": "Dental_Fricatives",
+              "target_word": "their",
+              "difficulty_level": "A1-B1",
+              "text": "The students put their books under the chairs."
+            },
+            {
+              "prompt_id": "DEMO_0061",
+              "category": "Consonant_Clusters",
+              "target_word": "desk",
+              "difficulty_level": "A1-B1",
+              "text": "My desk is next to the door in class."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

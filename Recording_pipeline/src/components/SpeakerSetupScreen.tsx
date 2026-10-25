@@ -21,6 +21,7 @@ export function SpeakerSetupScreen({ initialProfile, onSave }: SpeakerSetupScree
     grade?: 10 | 11 | 12;
     region?: string;
     is_pilot?: boolean;
+    is_demo?: boolean;
   } | undefined;
 
   // Auto-sync demographic defaults when a known registered ID is entered
@@ -85,7 +86,7 @@ export function SpeakerSetupScreen({ initialProfile, onSave }: SpeakerSetupScree
 
           {isValidFormat && knownProfile && (
             <div style={{ fontSize: "0.8rem", color: "#166534", marginTop: "2px", display: "flex", alignItems: "center", gap: "4px" }}>
-              <span>✓ Verified {knownProfile.is_pilot ? "Pilot Tester" : "Participant"}:</span>
+              <span>✓ Verified {knownProfile.is_demo ? "Demo (dry run, not study data)" : knownProfile.is_pilot ? "Pilot Tester" : "Participant"}:</span>
               <strong>Grade {knownProfile.grade}, {knownProfile.gender === "F" ? "Female" : "Male"}</strong>
             </div>
           )}
@@ -98,6 +99,17 @@ export function SpeakerSetupScreen({ initialProfile, onSave }: SpeakerSetupScree
 
           <div style={{ marginTop: "6px", display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap" }}>
             <span style={{ fontSize: "0.75rem", color: "var(--ink-muted)" }}>Quick fill:</span>
+            {["SPK_DEMO_001", "SPK_DEMO_002"].map((demoId) => (
+              <button
+                key={demoId}
+                type="button"
+                className="button button--secondary"
+                style={{ padding: "2px 8px", fontSize: "0.75rem", minHeight: "unset" }}
+                onClick={() => setSpeakerId(demoId)}
+              >
+                {demoId} (Demo)
+              </button>
+            ))}
             <button
               type="button"
               className="button button--secondary"
