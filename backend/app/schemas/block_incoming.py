@@ -104,5 +104,9 @@ class IncomingBlockUploadMetadata(BaseModel):
                 or window.read_end_ms != start_ms + self.timing.read_ms
                 or window.end_ms != start_ms + self.timing.window_ms
             ):
-                raise ValueError("prompt windows must be contiguous 13-second intervals")
+                raise ValueError("prompt windows must be contiguous intervals of timing.window_ms")
+        if self.audio.duration_ms != len(self.prompt_windows) * self.timing.window_ms:
+            raise ValueError("audio duration must equal the ten prompt windows")
+        if self.timing.read_ms + self.timing.rest_ms != self.timing.window_ms:
+            raise ValueError("timing read_ms + rest_ms must equal window_ms")
         return self

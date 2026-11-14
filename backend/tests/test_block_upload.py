@@ -33,6 +33,36 @@ async def test_valid_prompt_block_and_json_blob_are_accepted(
 
 
 @pytest.mark.asyncio
+async def test_current_100_second_block_is_accepted(
+    client: httpx.AsyncClient,
+    storage: LocalResearchStorage,
+    wav_factory: Callable[..., bytes],
+) -> None:
+    metadata = valid_block_metadata(window_ms=10_000, read_ms=7_000)
+    wav = wav_factory(sample_rate=8_000, duration_ms=100_000)
+    response = await post_block_upload(client, wav, metadata)
+
+    assert response.status_code == 201
+    stored = json.loads(next(storage.raw_master.glob("*.json")).read_text())
+    assert stored["prompt_windows"][-1]["end_ms"] == 100_000
+
+
+@pytest.mark.asyncio
+async def test_audio_longer_than_prompt_windows_is_rejected(
+    client: httpx.AsyncClient,
+    wav_factory: Callable[..., bytes],
+) -> None:
+    # Regression: the recorder once captured 130 s of audio for a 10 x 10 s schedule.
+    metadata = valid_block_metadata(window_ms=10_000, read_ms=7_000)
+    metadata["audio"]["duration_ms"] = 130_000
+    wav = wav_factory(sample_rate=8_000, duration_ms=130_000)
+    response = await post_block_upload(client, wav, metadata)
+
+    assert response.status_code == 422
+    assert response.json()["error"] == "invalid_metadata"
+
+
+@pytest.mark.asyncio
 async def test_prompt_windows_must_be_exact_and_contiguous(
     client: httpx.AsyncClient,
     wav_factory: Callable[..., bytes],

@@ -119,7 +119,9 @@ def valid_metadata(*, sample_rate: int = 48_000, duration_ms: int = 100) -> dict
     }
 
 
-def valid_block_metadata(*, sample_rate: int = 8_000) -> dict[str, Any]:
+def valid_block_metadata(
+    *, sample_rate: int = 8_000, window_ms: int = 13_000, read_ms: int = 8_000
+) -> dict[str, Any]:
     base = valid_metadata(sample_rate=sample_rate, duration_ms=100)
     return {
         "schema_version": "2.1",
@@ -133,17 +135,17 @@ def valid_block_metadata(*, sample_rate: int = 8_000) -> dict[str, Any]:
         "prompt_windows": [
             {
                 "prompt_id": f"P_TEST_{index + 1:03d}",
-                "start_ms": index * 13_000,
-                "read_end_ms": index * 13_000 + 8_000,
-                "end_ms": (index + 1) * 13_000,
+                "start_ms": index * window_ms,
+                "read_end_ms": index * window_ms + read_ms,
+                "end_ms": (index + 1) * window_ms,
             }
             for index in range(10)
         ],
         "timing": {
             "source": "AUDIO_SAMPLE_FRAMES",
-            "window_ms": 13_000,
-            "read_ms": 8_000,
-            "rest_ms": 5_000,
+            "window_ms": window_ms,
+            "read_ms": read_ms,
+            "rest_ms": window_ms - read_ms,
         },
         "calibration_qc": {
             "algorithm_version": "basic-calibration-v1",
@@ -166,7 +168,7 @@ def valid_block_metadata(*, sample_rate: int = 8_000) -> dict[str, Any]:
             "track_sample_rate": sample_rate,
             "channel_count": 1,
             "wav_encoding": "IEEE_FLOAT_32",
-            "duration_ms": 130_000,
+            "duration_ms": 10 * window_ms,
         },
         "client_device": base["client_device"],
         "capture_metrics": {

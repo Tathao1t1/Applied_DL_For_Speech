@@ -13,14 +13,15 @@ type Purpose = "silence" | "speech" | "recording" | "block";
 type Mode = "idle" | "preroll" | "capturing";
 
 class CaptResearchCaptureProcessor extends AudioWorkletProcessor {
-  private readonly maxRecordingFrames = Math.ceil(sampleRate * 15);
-  private readonly maxBlockFrames = Math.round(sampleRate * 130);
-  private readonly blockWindowFrames = Math.round(sampleRate * 13);
-  private readonly blockReadFrames = Math.round(sampleRate * 8);
+  // Block timing comes from AUDIO_CONFIG via processorOptions (see AudioEngine).
+  private readonly maxRecordingFrames: number;
+  private readonly maxBlockFrames: number;
+  private readonly blockWindowFrames: number;
+  private readonly blockReadFrames: number;
   private readonly preRollFrames = Math.ceil(sampleRate * 0.5);
-  private readonly capacityFrames = this.maxBlockFrames;
+  private readonly capacityFrames: number;
   private readonly meterIntervalFrames = Math.max(1, Math.round(sampleRate / 10));
-  private readonly buffer = new Float32Array(this.capacityFrames);
+  private readonly buffer: Float32Array;
   private writeIndex = 0;
   private preRollFrameCount = 0;
   private captureStartIndex = 0;
@@ -42,10 +43,23 @@ class CaptResearchCaptureProcessor extends AudioWorkletProcessor {
   private meterSquares = 0;
   private meterPeak = 0;
   private meterFrames = 0;
-  private nextBlockBoundaryFrame = this.blockReadFrames;
+  private nextBlockBoundaryFrame: number;
 
-  constructor() {
-    super();
+  constructor(options?: AudioWorkletNodeOptions) {
+    super(options);
+    const timing = (options?.processorOptions ?? {}) as Record<string, unknown>;
+    const seconds = (key: string): number => {
+      const value = timing[key];
+      if (typeof value !== "number" || !(value > 0)) throw new Error(`captureProcessor: missing processorOptions.${key}`);
+      return value;
+    };
+    this.maxRecordingFrames = Math.ceil(sampleRate * seconds("maxRecordingSeconds"));
+    this.maxBlockFrames = Math.round(sampleRate * seconds("blockSeconds"));
+    this.blockWindowFrames = Math.round(sampleRate * seconds("windowSeconds"));
+    this.blockReadFrames = Math.round(sampleRate * seconds("readSeconds"));
+    this.capacityFrames = Math.max(this.maxBlockFrames, this.maxRecordingFrames + this.preRollFrames);
+    this.buffer = new Float32Array(this.capacityFrames);
+    this.nextBlockBoundaryFrame = this.blockReadFrames;
     this.port.onmessage = (event: MessageEvent) => this.handleCommand(event.data as Record<string, unknown>);
     this.port.postMessage({ type: "ready", capacityFrames: this.capacityFrames });
   }

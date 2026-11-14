@@ -85,7 +85,14 @@ export class AudioEngine {
       numberOfOutputs: 1,
       outputChannelCount: [1],
       channelCount: 1,
-      channelCountMode: "explicit"
+      channelCountMode: "explicit",
+      // The worklet's block length and boundaries must match the teleprompter schedule exactly.
+      processorOptions: {
+        blockSeconds: AUDIO_CONFIG.blockRecordingSeconds,
+        windowSeconds: AUDIO_CONFIG.promptWindowSeconds,
+        readSeconds: AUDIO_CONFIG.readPhaseSeconds,
+        maxRecordingSeconds: AUDIO_CONFIG.maxRecordingSeconds
+      }
     });
     this.silentGain = this.context.createGain();
     this.silentGain.gain.value = 0;

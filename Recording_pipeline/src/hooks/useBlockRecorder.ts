@@ -326,6 +326,8 @@ export function useBlockRecorder() {
       const recording = await engine.capture("block");
       if (!mountedRef.current) return;
       setElapsedMs(BLOCK_DURATION_MS);
+      // Show the "still processing" screen immediately; WAV packaging below can take seconds on phones.
+      setState("UPLOADING");
       await engine.cleanup();
       const blob = encodeFloat32Wav(recording.pcm, recording.sampleRate);
       

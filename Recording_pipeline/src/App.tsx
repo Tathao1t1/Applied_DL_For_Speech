@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AudioMeter } from "./components/AudioMeter";
 import { CalibrationProgress } from "./components/CalibrationProgress";
 import { ConsentScreen } from "./components/ConsentScreen";
@@ -316,14 +316,11 @@ function renderScreen(recorder: ReturnType<typeof useBlockRecorder>) {
     }
     case "UPLOADING":
       return (
-        <section className="screen screen--center breath-screen">
-          <div className="breath-icon" aria-hidden="true">◌</div>
-          <p className="eyebrow">Đã ghi xong Block {recorder.blockNumber}</p>
-          <h1>Đang Tải Ghi Âm Lên Máy Chủ...</h1>
-          <p>Hệ thống đang tải bản ghi của <strong>{recorder.speakerProfile.speakerId}</strong> lên máy chủ đám mây an toàn...</p>
-          <div className="spinner" aria-hidden="true" />
-          <strong className="upload-lock">Vui lòng không tải lại hoặc đóng trang web. Block tiếp theo sẽ mở khi tải xong.</strong>
-        </section>
+        <UploadingScreen
+          blockNumber={recorder.blockNumber}
+          blockCount={recorder.blockCount}
+          speakerId={recorder.speakerProfile.speakerId}
+        />
       );
     case "UPLOAD_ERROR":
       return (
@@ -397,6 +394,39 @@ function renderScreen(recorder: ReturnType<typeof useBlockRecorder>) {
         </section>
       );
   }
+}
+
+function UploadingScreen({ blockNumber, blockCount, speakerId }: { blockNumber: number; blockCount: number; speakerId: string }) {
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setSlow(true), 10_000);
+    return () => window.clearTimeout(timer);
+  }, []);
+  const isLastBlock = blockNumber >= blockCount;
+  return (
+    <section className="screen screen--center breath-screen" role="status" aria-live="polite">
+      <div className="breath-icon" aria-hidden="true">◌</div>
+      <p className="eyebrow">Đã đọc xong Block {blockNumber} / {blockCount}</p>
+      <h1>Hệ thống đang lưu bản ghi...</h1>
+      <p className="processing-reminder">
+        <strong>Buổi ghi âm sẽ tiếp tục sau vài giây, em đợi một chút nhé</strong>
+        <br />
+        Việc lưu bản ghi thường mất vài giây. Em không cần bấm gì cả, chỉ cần chờ trên trang này.
+        {isLastBlock
+          ? " Màn hình hoàn thành sẽ hiện ra khi lưu xong."
+          : ` Nút "Bắt Đầu Block ${blockNumber + 1}" sẽ tự hiện ra khi lưu xong.`}
+      </p>
+      <div className="spinner" aria-hidden="true" />
+      {slow && (
+        <p className="calibration-warning">
+          Mạng đang hơi chậm nên việc lưu lâu hơn bình thường. Hệ thống vẫn đang xử lý — em vui lòng tiếp tục chờ.
+        </p>
+      )}
+      <strong className="upload-lock">
+        Vui lòng không tải lại, không đóng trang web và không khóa màn hình. Bản ghi của {speakerId} đang được gửi đến máy chủ an toàn.
+      </strong>
+    </section>
+  );
 }
 
 function CalibrationReading({ label, value, suffix }: { label: string; value: number | undefined; suffix: string }) {
