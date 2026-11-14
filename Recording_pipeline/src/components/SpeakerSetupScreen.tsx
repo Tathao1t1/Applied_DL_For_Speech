@@ -57,20 +57,20 @@ export function SpeakerSetupScreen({ initialProfile, onSave }: SpeakerSetupScree
   return (
     <section className="screen hero">
       <div className="hero__icon" aria-hidden="true"><span /></div>
-      <p className="eyebrow">Bước 1 / 4 · Cấu hình học sinh (Participant Setup)</p>
+      <p className="eyebrow">Bước 1 / 4 · Thông tin học sinh</p>
       <h1>Thông Tin Học Sinh Tham Gia</h1>
-      <p>Nhập Mã Học Sinh (Participant ID) do giáo viên cung cấp để bắt đầu quy trình ký Phiếu đồng thuận và thu âm.</p>
+      <p>Nhập Mã học sinh do giáo viên cung cấp để bắt đầu quy trình ký Phiếu đồng thuận và thu âm.</p>
 
       <form className="speaker-setup" onSubmit={handleSubmit}>
         <div className="form-group">
           <label htmlFor="speaker-id-input">
-            Participant ID <span style={{ color: "#d95252" }}>*</span>
+            Mã học sinh <span style={{ color: "#d95252" }}>*</span>
           </label>
           <input
             id="speaker-id-input"
             type="text"
             value={speakerId}
-            placeholder="e.g. SPK_001 or SPK_PILOT_001"
+            placeholder="Ví dụ: SPK_001"
             onChange={(e) => setSpeakerId(e.target.value.toUpperCase())}
             required
             autoFocus
@@ -83,20 +83,20 @@ export function SpeakerSetupScreen({ initialProfile, onSave }: SpeakerSetupScree
 
           {cleanId && !isValidFormat && (
             <div style={{ fontSize: "0.8rem", color: "#d95252", marginTop: "2px" }}>
-              ⚠️ ID must start with <strong>SPK_</strong> (e.g. <code>SPK_001</code> or <code>SPK_PILOT_001</code>)
+              ⚠️ Mã phải bắt đầu bằng <strong>SPK_</strong> (ví dụ: <code>SPK_001</code>)
             </div>
           )}
 
           {isValidFormat && knownProfile && (
-            <div style={{ fontSize: "0.8rem", color: "#166534", marginTop: "2px", display: "flex", alignItems: "center", gap: "4px" }}>
-              <span>✓ Verified {knownProfile.is_demo ? "Demo (dry run, not study data)" : knownProfile.is_pilot ? "Pilot Tester" : "Participant"}:</span>
-              <strong>Grade {knownProfile.grade}, {knownProfile.gender === "F" ? "Female" : "Male"}</strong>
+            <div style={{ fontSize: "0.8rem", color: "#166534", marginTop: "2px" }}>
+              ✓ Mã hợp lệ: <strong>Lớp {knownProfile.grade}, {knownProfile.gender === "F" ? "Nữ" : "Nam"}</strong>
+              {knownProfile.is_demo ? " · mã chạy thử, không phải dữ liệu nghiên cứu" : knownProfile.is_pilot ? " · mã thử nghiệm (pilot)" : ""}
             </div>
           )}
 
           {isValidFormat && !knownProfile && (
             <div style={{ fontSize: "0.8rem", color: "#1e40af", marginTop: "2px" }}>
-              ℹ️ Custom Participant ID recognized (using default prompt script)
+              ℹ️ Mã này không có trong danh sách. Vui lòng kiểm tra lại với giáo viên.
             </div>
           )}
 
@@ -107,7 +107,7 @@ export function SpeakerSetupScreen({ initialProfile, onSave }: SpeakerSetupScree
           )}
 
           <div style={{ marginTop: "6px", display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap" }}>
-            <span style={{ fontSize: "0.75rem", color: "var(--ink-muted)" }}>Quick fill:</span>
+            <span style={{ fontSize: "0.75rem", color: "var(--ink-muted)" }}>Chọn nhanh:</span>
             {["SPK_DEMO_001", "SPK_DEMO_002"].map((demoId) => (
               <button
                 key={demoId}
@@ -116,7 +116,7 @@ export function SpeakerSetupScreen({ initialProfile, onSave }: SpeakerSetupScree
                 style={{ padding: "2px 8px", fontSize: "0.75rem", minHeight: "unset" }}
                 onClick={() => setSpeakerId(demoId)}
               >
-                {demoId} (Demo)
+                {demoId} (Chạy thử)
               </button>
             ))}
             <button
@@ -125,7 +125,7 @@ export function SpeakerSetupScreen({ initialProfile, onSave }: SpeakerSetupScree
               style={{ padding: "2px 8px", fontSize: "0.75rem", minHeight: "unset" }}
               onClick={() => setSpeakerId("SPK_PILOT_001")}
             >
-              SPK_PILOT_001 (Pilot)
+              SPK_PILOT_001 (Thử nghiệm)
             </button>
             <button
               type="button"
@@ -133,7 +133,7 @@ export function SpeakerSetupScreen({ initialProfile, onSave }: SpeakerSetupScree
               style={{ padding: "2px 8px", fontSize: "0.75rem", minHeight: "unset" }}
               onClick={() => setSpeakerId("SPK_001")}
             >
-              SPK_001 (Gr 10)
+              SPK_001 (Lớp 10)
             </button>
             <button
               type="button"
@@ -141,7 +141,7 @@ export function SpeakerSetupScreen({ initialProfile, onSave }: SpeakerSetupScree
               style={{ padding: "2px 8px", fontSize: "0.75rem", minHeight: "unset" }}
               onClick={() => setSpeakerId("SPK_016")}
             >
-              SPK_016 (Gr 11)
+              SPK_016 (Lớp 11)
             </button>
             <button
               type="button"
@@ -149,60 +149,60 @@ export function SpeakerSetupScreen({ initialProfile, onSave }: SpeakerSetupScree
               style={{ padding: "2px 8px", fontSize: "0.75rem", minHeight: "unset" }}
               onClick={() => setSpeakerId("SPK_031")}
             >
-              SPK_031 (Gr 12)
+              SPK_031 (Lớp 12)
             </button>
           </div>
         </div>
 
         <div className="form-row">
           <div className="form-group">
-            <label htmlFor="gender-select">Gender</label>
+            <label htmlFor="gender-select">Giới tính</label>
             <select
               id="gender-select"
               value={gender}
               onChange={(e) => setGender(e.target.value as "F" | "M")}
             >
-              <option value="F">Female (F)</option>
-              <option value="M">Male (M)</option>
+              <option value="F">Nữ</option>
+              <option value="M">Nam</option>
             </select>
           </div>
 
           <div className="form-group">
-            <label htmlFor="grade-select">High School Grade</label>
+            <label htmlFor="grade-select">Khối lớp</label>
             <select
               id="grade-select"
               value={grade}
               onChange={(e) => setGrade(Number(e.target.value) as 10 | 11 | 12)}
             >
-              <option value={10}>Grade 10 (Age 15–16)</option>
-              <option value={11}>Grade 11 (Age 16–17)</option>
-              <option value={12}>Grade 12 (Age 17)</option>
+              <option value={10}>Lớp 10 (15–16 tuổi)</option>
+              <option value={11}>Lớp 11 (16–17 tuổi)</option>
+              <option value={12}>Lớp 12 (17 tuổi)</option>
             </select>
           </div>
         </div>
 
         <div className="form-row">
           <div className="form-group">
-            <label htmlFor="region-input">Hometown / Region</label>
+            <label htmlFor="region-input">Quê quán / Vùng miền</label>
             <input
               id="region-input"
               type="text"
               value={region}
               onChange={(e) => setRegion(e.target.value)}
-              placeholder="North (Rural)"
+              placeholder="Ví dụ: Miền Bắc"
               required
             />
           </div>
 
           <div className="form-group">
-            <label htmlFor="block-select">Starting Block</label>
+            <label htmlFor="block-select">Bắt đầu từ Block</label>
             <select
               id="block-select"
               value={blockId}
               onChange={(e) => setBlockId(Number(e.target.value))}
             >
               {[1, 2, 3, 4, 5, 6].map((b) => (
-                <option key={b} value={b}>Block {b} (Prompts {(b - 1) * 10 + 1}–{b * 10})</option>
+                <option key={b} value={b}>Block {b} (Câu {(b - 1) * 10 + 1}–{b * 10})</option>
               ))}
             </select>
           </div>
@@ -210,7 +210,7 @@ export function SpeakerSetupScreen({ initialProfile, onSave }: SpeakerSetupScree
 
         <div className="privacy-note" style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
           <div>
-            <span aria-hidden="true">●</span> Lưu trữ dữ liệu nghiên cứu tuân thủ phê duyệt đạo đức (IRB Approved).
+            <span aria-hidden="true">●</span> Dữ liệu được lưu trữ theo quy trình đã được Hội đồng Đạo đức (IRB) phê duyệt.
           </div>
           <div style={{ fontSize: "0.8rem", color: "var(--ink-muted)" }}>
             Quy trình: <strong>Bước 1</strong> (Nhập mã) ➔ <strong>Bước 2</strong> (Ký Phiếu đồng thuận Phụ huynh & Học sinh) ➔ <strong>Bước 3</strong> (Hướng dẫn & Kiểm tra mic) ➔ <strong>Bước 4</strong> (Thu âm).
@@ -224,7 +224,7 @@ export function SpeakerSetupScreen({ initialProfile, onSave }: SpeakerSetupScree
             style={{ flex: "1 1 260px" }}
             disabled={!isValidFormat}
           >
-            Tiếp Tục Đến Phiếu Đồng Thuận (Consent Form) →
+            Tiếp Tục Đến Phiếu Đồng Thuận →
           </button>
         </div>
       </form>

@@ -18,7 +18,7 @@ export default function App() {
           <span>
             {recorder.state !== "SPEAKER_SETUP" && recorder.state !== "CONSENT" && recorder.state !== "INSTRUCTIONS"
               ? `${recorder.speakerProfile.speakerId} (${recorder.speakerProfile.gender}, ${recorder.speakerProfile.region})`
-              : "Autonomous pronunciation study"}
+              : "Nghiên cứu phát âm tiếng Anh"}
           </span>
         </div>
         <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
@@ -49,7 +49,7 @@ export default function App() {
         </div>
       </header>
       <div className="card block-card">{renderScreen(recorder)}</div>
-      <footer>Continuous native-rate Float32 capture · 10 sentences per block · Fulbright University Vietnam</footer>
+      <footer>Ghi âm liên tục · 10 câu mỗi block · Fulbright University Vietnam</footer>
     </main>
   );
 }
