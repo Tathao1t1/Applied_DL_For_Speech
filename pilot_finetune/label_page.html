@@ -113,6 +113,7 @@ const STEPS = [["prep", "Recordings cut into sentences, test speakers picked", "
   ["discuss", "Compare the practice answers and clarify the rules", "A and B together, then the advisor"],
   ["label", "Main round: both people label the same 480 test sentences", "A and B, separately"],
   ["settle", "Settle the sentences where the answers differ", "A and B together"],
+  ["single", "More students, one person each, in batches, with the same rules", "One person"],
   ["advisor", "The advisor decides the ones A and B can't agree on", "Advisor"],
   ["model", "Check the automatic labels against yours, then train and test the model", "Computer"]];
 const INTRO = {
@@ -120,6 +121,7 @@ const INTRO = {
   label: "You'll hear short English sentences read by Vietnamese students. For each one, judge one word: did the speaker say the target sound? Your answers become the answer key that the computer's labels and the final model are tested against.",
   settle: `These are the ${ITEMS.length} sentences where A and B gave different answers. Sit together, listen first, then show both answers and agree on one label for each. Similar cases come one after another, so a rule you agree on once helps with the next ones.`,
   advisor: "A and B listened to these sentences together and could not agree. Listen, then show their answers and notes, and choose the final label.",
+  single: "You'll hear short English sentences read by Vietnamese students. For each one, judge one word: did the speaker say the target sound? Use the same rules as in the main round. One person labels each batch, so your answers become the training answers for the model.",
   discuss: "These are the practice sentences where A and B gave different answers. Listen together, talk about why, and note any rule in the guideline that needs to be clearer. There is nothing to label here." };
 function minutesLeft(items) {
   const t = Object.values(labels).map(l => l.ms).filter(Boolean).sort((a, b) => a - b);
@@ -135,7 +137,7 @@ function home() {
       return `<button class="part${n === p.length ? " full" : ""}" data-c="${esc(c)}">Set ${i + 1}<span class="small">${n === p.length ? "Done" : `${n} / ${p.length}`}</span></button>`; }).join("")}</div>`).join("")}</div>
     <div class="row">${next ? `<button class="main" id="go">${done ? "Continue" : "Start"}: ${esc(title(next))}</button>` : ""}
     ${DISCUSS ? "" : `<button id="export" class="${next ? "" : "main"}">${next ? "Save a backup copy" : "Save my finished answers"}</button><button id="impbtn">Load a saved copy</button>`}</div>
-    ${next || DISCUSS ? "" : `<p>All done. Save your finished answers, then ${["B", "advisor"].includes(CFG.annotator) ? `send <b>${esc(CFG.file)}</b> to person A` : "run <b>annotate.py</b> again"}.</p>`}
+    ${next || DISCUSS ? "" : `<p>All done. Save your finished answers, then ${CFG.mode === "single" ? `send <b>${esc(CFG.file)}</b> to person A, who runs <b>annotate_more.py</b>` : ["B", "advisor"].includes(CFG.annotator) ? `send <b>${esc(CFG.file)}</b> to person A` : "run <b>annotate.py</b> again"}.</p>`}
     ${DISCUSS || !done ? "" : `<h2>Review your answers</h2><p class="mute small">Listen again to one group at a time. <b>→</b> keeps an answer; pressing an answer key replaces it. The first time, your current answers are saved to a separate file.</p>
     <div class="row">${REVIEWS.map(([n], i) => { const k = reviewItems(i).length; return k ? `<button class="rev" data-i="${i}">${n} <span class="mute small">${k}</span></button>` : ""; }).join("")}</div>`}
     ${DISCUSS ? "" : `<h2>Remember</h2><ul>
@@ -143,7 +145,7 @@ function home() {
       <li>Decide on the sound, not on who said it. Don't just pick one person's answer, and don't take turns.</li>
       <li>When you agree on a rule that holds for other words too, write it in the note. Those notes become version 2 of the guideline.</li>
       <li>Still can't agree after listening together? Press <b>Q</b> to send it to the advisor, then pick your best answer anyway.</li>`
-      : ADVISOR ? "<li>Listen before you look. Press <b>V</b> to show the answers and notes.</li>" : "<li>Work alone. Don't discuss sentences until both people have finished.</li>"}
+      : ADVISOR ? "<li>Listen before you look. Press <b>V</b> to show the answers and notes.</li>" : CFG.mode === "single" ? "<li>Work alone and keep to the guideline. Don't ask others about single sentences; note anything unclear instead.</li>" : "<li>Work alone. Don't discuss sentences until both people have finished.</li>"}
       <li>An accent is not an error. Judge only the target sound in the highlighted word.</li>
       <li>What matters is whether the target sound is right or wrong. Naming the error is optional, so don't spend time on it.</li>
       <li>Target sound right, but another sound in the word is wrong? Press <b>3</b>.</li>

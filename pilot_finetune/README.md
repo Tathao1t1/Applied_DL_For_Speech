@@ -45,6 +45,8 @@ export CAPT_WORK=~/CAPT_work/corpus_v1
 .venv/bin/python beat_gop.py                          # cut-off per sound, and a judge -> results/report_beat_gop.md
 # 14. GPU only: fine-tune on the human-labeled speakers, same rotation (not run yet)
 .venv/bin/python finetune_human.py --dry              # counts sentences; drop --dry on the GPU -> results/report_human_ft.md
+# 15. More labels: one person labels the training students in batches of 4, same guideline and page
+.venv/bin/python annotate_more.py                     # builds the next batch, collects finished ones -> labels/single_labels.csv
 ```
 Fine-tuning scripts accept `--trial` to time a few updates first. Results so far, in plain words: `PROGRESS.md`.
 The first trial is in `~/CAPT_work/pilot_v1/` (no human labels; test speakers SPK_001 and SPK_031).
@@ -64,6 +66,9 @@ The first trial is in `~/CAPT_work/pilot_v1/` (no human labels; test speakers SP
 The answer is whether the target sound is right or wrong (or right with another sound wrong); naming the error is optional, and only right/wrong differences have to be settled. The page shows one category at a time with its rules beside it, plays the word and then the sentence, and moves on after each answer. When settling, sit together at one computer. Each sentence hides A's and B's answers until you press V, and similar cases come one after another. Write any rule you agree on in the note, and press Q to send a sentence to the advisor if you still disagree. `labels/settling_summary.md` then counts how the differences were settled and lists the notes, for the next guideline version.
 
 Volume is evened out with one gain per clip; the clips in `clips/` are unchanged. `annotate.py` finds finished files in `labels/` or Downloads, and never replaces a finished file in `labels/`.
+
+## One-person batches (after the main round)
+Agreement reached kappa 0.72 in round 2, so one person now labels each training sentence. `annotate_more.py` fixes a random order of the 28 training students once (`labels/single_plan.csv`, 7 batches of 4) and builds one batch at a time: `bundles/single_<n>/index.html`, and `single_<n>.zip` to hand to someone else. A batch is about 260 sentences, roughly 1.5 hours. Each batch hides 20 already-settled test sentences (4 per sound); they never go into training and only check that the answers still match the settled ones (`labels/single_check.md`). Don't tell the labeler which ones they are. Run the script again when `single_<n>.csv` is saved; it collects the file and builds the next batch.
 
 ## Notes
 - **Annotation design.** Three independent local tools vote on correct vs error. MFA chooses among the pronunciations we listed; the two phone recognizers write down what they hear. A label needs at least 2 votes and a strict majority; "uncertain" and "unmatched" count as abstentions. Error types are kept for information only.
