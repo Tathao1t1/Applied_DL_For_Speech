@@ -21,6 +21,12 @@ export const AUDIO_CONFIG = {
   clippingThresholdDbfs: -1.0,
   clippingMinimumSamples: 24,
   clippingMinimumRun: 3,
+  // Voice check must leave headroom: phrase peaks above this fail as "too loud",
+  // because students read louder in real blocks than in the 5 s check.
+  speechHeadroomPeakDbfs: -6,
+  // Block-level clipping: MILD uses clippingMinimumSamples/Run; SEVERE when this
+  // fraction of all block samples is near full scale (0.1% = ~100 ms per 100 s block).
+  blockClippingSevereRatio: 0.001,
   meterUpdatesPerSecond: 10,
   nearZeroAmplitude: 1e-7,
   nearZeroFailureFraction: 0.999,

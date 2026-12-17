@@ -110,17 +110,24 @@ export function calculateSpeechCalibration(
   const speechRmsDbfs = dbfs(observedRms);
   const clipping = detectClipping(samples);
   const speechTooQuiet = speechRmsDbfs < AUDIO_CONFIG.minimumSpeechRmsDbfs;
+  const speechPeakDbfs = dbfs(peak(samples));
+  const speechTooLoud = speechPeakDbfs > AUDIO_CONFIG.speechHeadroomPeakDbfs;
   const calculatedSnr = snrDb(10 ** (noiseRmsDbfs / 20), observedRms);
-  const qcClass = classifySpeech(calculatedSnr, speechTooQuiet, clipping.clippingDetected);
+  const qcClass = classifySpeech(
+    calculatedSnr,
+    speechTooQuiet,
+    clipping.clippingDetected || speechTooLoud
+  );
 
   return {
     speechRmsDbfs,
-    speechPeakDbfs: dbfs(peak(samples)),
+    speechPeakDbfs,
     snrDb: calculatedSnr,
     nearClipRatio: clipping.nearClipRatio,
     maxConsecutiveNearClipSamples: clipping.maxConsecutiveNearClipSamples,
     clippingDetected: clipping.clippingDetected,
     speechTooQuiet,
+    speechTooLoud,
     activeFrameCount: activePowers.length,
     dropoutBlocks,
     qcClass
@@ -131,4 +138,19 @@ export function classifySpeech(snr: number, tooQuiet: boolean, clipping: boolean
   if (tooQuiet || clipping || snr < AUDIO_CONFIG.snrMinimumDb) return "FAIL";
   if (snr < AUDIO_CONFIG.snrPassDb) return "WARNING";
   return "PASS";
+}
+
+export type BlockClippingLevel = "NONE" | "MILD" | "SEVERE";
+
+/** Classifies near-full-scale samples counted by the capture worklet over one whole block. */
+export function classifyBlockClipping(
+  metrics: Pick<AudioMetrics, "nearClipSampleCount" | "maxConsecutiveNearClipSamples">,
+  totalSamples: number
+): BlockClippingLevel {
+  const clipped =
+    metrics.nearClipSampleCount >= AUDIO_CONFIG.clippingMinimumSamples &&
+    metrics.maxConsecutiveNearClipSamples >= AUDIO_CONFIG.clippingMinimumRun;
+  if (!clipped) return "NONE";
+  const ratio = totalSamples > 0 ? metrics.nearClipSampleCount / totalSamples : 1;
+  return ratio >= AUDIO_CONFIG.blockClippingSevereRatio ? "SEVERE" : "MILD";
 }

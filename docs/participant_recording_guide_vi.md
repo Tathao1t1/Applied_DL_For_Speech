@@ -27,12 +27,15 @@
 | :--- | :---: | :--- |
 | **Tai nghe có dây** (jack 3.5mm hoặc Type-C có gắn mic) | **KHUYÊN DÙNG NHẤT (Best)** | Thu âm rõ, khoảng cách micro cố định, không bị méo tiếng. |
 | **Micro tích hợp sẵn của Laptop** | **DÙNG TỐT (Good)** | Ngồi cách máy tính khoảng 30–40 cm (khoảng 1.5 đến 2 gang tay). |
+| **Micro của điện thoại** | **DÙNG ĐƯỢC (OK)** | Đặt điện thoại trên bàn hoặc giá đỡ, cách miệng khoảng 20 cm (1 gang tay), hơi lệch sang một bên. Không cầm điện thoại sát miệng như khi gọi điện: giọng sẽ bị quá to và méo tiếng. |
 | **Tai nghe không dây Bluetooth** *(AirPods, Galaxy Buds, tai nghe TWS...)* | **TUYỆT ĐỐI KHÔNG DÙNG ❌** | Sóng Bluetooth sử dụng bộ nén thoại (SBC/AAC) tự động cắt gọt các âm tần số cao (âm đuôi /s/, /z/, /th/, /ch/), làm thuật toán AI không nhận dạng được phụ âm. |
 
 ### 3. Vị trí đặt Micro
 - Nếu dùng tai nghe có dây: Đặt đầu micro cách miệng khoảng **10–15 cm** (khoảng 1 gang tay). 
 - Tránh để micro cọ xát vào cổ áo hoặc tóc khi cử động.
 - Tránh để micro nằm ngay sát trước mũi hoặc môi (tránh hơi thở phì vào micro khi phát âm các âm bật hơi như /p/, /t/, /k/).
+- Nếu dùng điện thoại: Để điện thoại cách miệng khoảng **20 cm** (1 gang tay), **hơi lệch sang một bên**, không đặt thẳng trước miệng.
+- **Giữ giọng đọc bình thường ngay từ câu đầu tiên của mỗi block.** Câu đầu tiên thường bị đọc quá to vì em còn hồi hộp, làm âm thanh bị méo (rè).
 
 ---
 
@@ -89,7 +92,7 @@
 5. **Kết quả:**
    - Nếu đạt chuẩn $\to$ Màn hình sẽ chuyển sang trang sẵn sàng đọc Block 1!
    - Nếu báo *"Giọng hơi nhỏ"*: Em ngồi lại gần micro hơn một chút và đọc to hơn khi bấm đo lại.
-   - Nếu báo *"Giọng bị rè/quá to"*: Em kéo micro ra xa miệng một chút.
+   - Nếu báo *"Giọng đọc hơi quá to hoặc micro quá sát miệng"*: Em để micro (hoặc điện thoại) xa miệng khoảng 1 gang tay, hơi lệch sang một bên, rồi bấm kiểm tra lại. Máy cần giọng đọc có "khoảng dư" an toàn, vì khi đọc thật em thường đọc to hơn lúc kiểm tra.
 
 ---
 
@@ -147,6 +150,8 @@ Khi bấm nút **"Bắt Đầu Đọc Block 1 (Start)"**, hệ thống tự đ�
    - Dấu tích xanh sẽ xuất hiện báo: *"Block X Đã Được Lưu An Toàn"*.
    - Em hãy nghỉ ngơi từ 30 giây đến 1 phút, uống một ngụm nước, thả lỏng cổ họng.
    - Khi đã sẵn sàng, bấm nút: **"Bắt Đầu Block Tiếp Theo →"**.
+   - Nếu màn hình nhắc *"Có vài chỗ giọng đọc hơi quá to"*: Block vừa rồi vẫn được lưu bình thường. Ở block tiếp theo, em để micro xa miệng hơn một chút.
+   - Nếu màn hình báo *"Giọng đọc trong block này bị quá to nên âm thanh bị méo"*: Em chỉnh lại vị trí micro rồi bấm **"Đọc Lại Block X"** để đọc lại block đó.
 
 3. **Hoàn thành toàn bộ (`COMPLETE`):**
    - Sau khi hoàn thành xong Block thứ 6 (đủ 60 câu), màn hình chúc mừng sẽ xuất hiện 🎉.

@@ -6,6 +6,8 @@
 
 set -u
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+# Always use the CAPT account, whatever account gcloud currently has active.
+export CLOUDSDK_CORE_ACCOUNT="tathao20061001@gmail.com"
 
 BUCKET="gs://capt-recordings-978460711055"
 DEST_DIR="$HOME/OneDrive - Fulbright University Vietnam/CAPT_Recordings"

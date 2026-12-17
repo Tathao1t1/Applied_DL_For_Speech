@@ -1,13 +1,16 @@
 import { AUDIO_CONFIG } from "../config/audioConfig";
 
 interface AudioMeterProps {
+  /** Short-term RMS level; drives the bar. */
   dbfs: number;
+  /** Short-term peak level; drives the clipping warning (RMS never gets near full scale). */
+  peakDbfs: number;
   active?: boolean;
   showWarning?: boolean;
 }
 
-export function AudioMeter({ dbfs, active = true, showWarning = true }: AudioMeterProps) {
-  const isClipping = active && dbfs >= AUDIO_CONFIG.clippingThresholdDbfs;
+export function AudioMeter({ dbfs, peakDbfs, active = true, showWarning = true }: AudioMeterProps) {
+  const isClipping = active && peakDbfs >= AUDIO_CONFIG.clippingThresholdDbfs;
   const normalized = active ? Math.max(0.04, Math.min(1, (dbfs + 60) / 55)) : 0.04;
 
   return (
@@ -24,7 +27,7 @@ export function AudioMeter({ dbfs, active = true, showWarning = true }: AudioMet
       </div>
       {showWarning && isClipping && (
         <div className="meter-clipping-warning" role="alert">
-          ⚠️ Level Warning: Audio peaking above -1 dBFS. Move microphone slightly further away.
+          ⚠️ Giọng quá to — em hãy để micro xa miệng hơn một chút (khoảng 1 gang tay).
         </div>
       )}
     </div>

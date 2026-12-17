@@ -61,11 +61,12 @@ def to_pcm16_16k(samples: np.ndarray, source_rate: int) -> np.ndarray:
     return np.clip(np.rint(np.clip(samples, -1.0, 1.0) * 32767), -32768, 32767).astype(np.int16)
 
 
-def slice_block(wav_file: Path, metadata: dict, texts: dict[str, str], out_dir: Path) -> int:
+def slice_block(
+    wav_file: Path, metadata: dict, texts: dict[str, str], out_dir: Path, speaker_id: str
+) -> int:
     samples, rate = sf.read(wav_file, dtype="float32", always_2d=False)
     if samples.ndim != 1:
         raise ValueError(f"{wav_file} is not mono")
-    speaker_id = str(metadata["speaker_id"])
     speaker_dir = out_dir / speaker_id
     speaker_dir.mkdir(parents=True, exist_ok=True)
 
@@ -111,7 +112,9 @@ def main() -> int:
         if args.speakers and speaker_dir.name not in args.speakers:
             continue
         for wav_file, metadata in latest_attempts(speaker_dir):
-            count = slice_block(wav_file, metadata, texts, args.out)
+            # The folder name is the speaker: two people once recorded under SPK_001, and the
+            # second one's blocks live in SPK_001_B although their metadata still says SPK_001.
+            count = slice_block(wav_file, metadata, texts, args.out, speaker_dir.name)
             print(f"{speaker_dir.name} {metadata['block_id']}: {count} utterances")
             total += count
     print(f"Wrote {total} utterances to {args.out}")

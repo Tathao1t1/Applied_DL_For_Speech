@@ -59,6 +59,7 @@ export interface SpeechCalibrationResult {
   maxConsecutiveNearClipSamples: number;
   clippingDetected: boolean;
   speechTooQuiet: boolean;
+  speechTooLoud: boolean;
   activeFrameCount: number;
   dropoutBlocks: number;
   qcClass: QcClass;

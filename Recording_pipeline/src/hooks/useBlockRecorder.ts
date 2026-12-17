@@ -6,7 +6,12 @@ import type {
   NoiseCalibrationResult,
   SpeechCalibrationResult
 } from "../audio/audioTypes";
-import { calculateNoiseCalibration, calculateSpeechCalibration } from "../audio/qc";
+import {
+  calculateNoiseCalibration,
+  calculateSpeechCalibration,
+  classifyBlockClipping,
+  type BlockClippingLevel
+} from "../audio/qc";
 import { encodeFloat32Wav } from "../audio/WavEncoder";
 import { BLOCK_DURATION_MS, createSinglePromptBlock, positionAt } from "../block/blockSchedule";
 import { createBlockMetadata, type BlockRecordingMetadata } from "../block/blockMetadata";
@@ -85,6 +90,7 @@ export function useBlockRecorder() {
   const [audioBlob, setAudioBlob] = useState<Blob | null>(null);
   const [metadata, setMetadata] = useState<BlockRecordingMetadata | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [blockClipping, setBlockClipping] = useState<BlockClippingLevel>("NONE");
   const stateRef = useRef(state);
   const mountedRef = useRef(true);
 
@@ -284,13 +290,16 @@ export function useBlockRecorder() {
   const saveBlock = useCallback(async (
     blob: Blob,
     blockMetadata: BlockRecordingMetadata,
-    savedBlockIndex: number
+    savedBlockIndex: number,
+    clipping: BlockClippingLevel
   ) => {
     setState("UPLOADING");
     try {
       await uploadBlock(blob, blockMetadata, speakerProfile.speakerId);
       if (!mountedRef.current) return;
-      setState(savedBlockIndex === blockCount - 1 ? "COMPLETE" : "BLOCK_SAVED");
+      // A severely clipped last block still stops on BLOCK_SAVED so the student can redo it.
+      const isLastBlock = savedBlockIndex === blockCount - 1;
+      setState(isLastBlock && clipping !== "SEVERE" ? "COMPLETE" : "BLOCK_SAVED");
     } catch (error) {
       setErrorMessage(friendlyError(error));
       setState("UPLOAD_ERROR");
@@ -301,6 +310,7 @@ export function useBlockRecorder() {
     setErrorMessage(null);
     setAudioBlob(null);
     setMetadata(null);
+    setBlockClipping("NONE");
     setElapsedMs(0);
     setBlockIndex(targetBlockIndex);
     setAttemptNumber(targetAttempt);
@@ -347,9 +357,11 @@ export function useBlockRecorder() {
         noiseCalibration,
         speechCalibration
       });
+      const clipping = classifyBlockClipping(recording.metrics, recording.pcm.length);
+      setBlockClipping(clipping);
       setAudioBlob(blob);
       setMetadata(blockMetadata);
-      await saveBlock(blob, blockMetadata, targetBlockIndex);
+      await saveBlock(blob, blockMetadata, targetBlockIndex, clipping);
     } catch (error) {
       await engine.cleanup();
       if (!mountedRef.current) return;
@@ -362,8 +374,10 @@ export function useBlockRecorder() {
   const startNextBlock = useCallback(() => captureBlockAt(blockIndex + 1, 1), [blockIndex, captureBlockAt]);
   const retryCapture = useCallback(() => captureBlockAt(blockIndex, attemptNumber + 1), [attemptNumber, blockIndex, captureBlockAt]);
   const retryUpload = useCallback(async () => {
-    if (audioBlob && metadata) await saveBlock(audioBlob, metadata, metadata.block_index - 1);
-  }, [audioBlob, metadata, saveBlock]);
+    if (audioBlob && metadata) await saveBlock(audioBlob, metadata, metadata.block_index - 1, blockClipping);
+  }, [audioBlob, blockClipping, metadata, saveBlock]);
+
+  const finishSession = useCallback(() => setState("COMPLETE"), []);
 
   const cancelAndRestartBlock = useCallback(() => {
     if (stateRef.current === "RECORDING") {
@@ -389,6 +403,7 @@ export function useBlockRecorder() {
     blockCount,
     attemptNumber,
     meter,
+    blockClipping,
     audit,
     noiseCalibration,
     speechCalibration,
@@ -412,6 +427,7 @@ export function useBlockRecorder() {
     retryCapture,
     retryUpload,
     cancelAndRestartBlock,
-    prepareRetry
+    prepareRetry,
+    finishSession
   };
 }

@@ -6,7 +6,7 @@ import type {
   SpeechCalibrationResult
 } from "../audio/audioTypes";
 import { PROMPT_REGISTRY_VERSION } from "../data/prompts";
-import type { SpeakerProfile } from "../config/speakerSession";
+import type { EducationLevel, Grade, Region, SpeakerProfile } from "../config/speakerSession";
 import type { PromptBlock, PromptWindow } from "./blockSchedule";
 
 export interface Section5PromptItem {
@@ -20,8 +20,9 @@ export interface Section5BlockMetadata {
   speaker_id: string;
   block_id: number;
   gender: "F" | "M";
-  grade: 10 | 11 | 12;
-  region: string;
+  education_level: EducationLevel;
+  grade: Grade | null;
+  region: Region;
   native_sample_rate: number;
   prompts: Section5PromptItem[];
 }
@@ -36,6 +37,7 @@ export function createSection5Metadata(
     speaker_id: profile.speakerId,
     block_id: block.blockIndex,
     gender: profile.gender,
+    education_level: profile.educationLevel,
     grade: profile.grade,
     region: profile.region,
     native_sample_rate: sampleRate,

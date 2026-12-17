@@ -10,7 +10,7 @@ describe("Section 5 metadata generator", () => {
 
     const block = createSinglePromptBlock(prompts, 1);
     const metadata = createSection5Metadata(
-      { speakerId: "SPK_001", gender: "F", grade: 10, region: "North", blockId: 1 },
+      { speakerId: "SPK_001", gender: "F", educationLevel: "HIGH_SCHOOL", grade: 10, region: "North", blockId: 1 },
       block,
       48000
     );
@@ -18,6 +18,7 @@ describe("Section 5 metadata generator", () => {
     expect(metadata.speaker_id).toBe("SPK_001");
     expect(metadata.block_id).toBe(1);
     expect(metadata.gender).toBe("F");
+    expect(metadata.education_level).toBe("HIGH_SCHOOL");
     expect(metadata.grade).toBe(10);
     expect(metadata.region).toBe("North");
     expect(metadata.native_sample_rate).toBe(48000);
