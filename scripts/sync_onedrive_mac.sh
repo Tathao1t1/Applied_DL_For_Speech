@@ -6,10 +6,19 @@
 
 set -u
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+# Private settings live outside the repo, in ~/.capt_onedrive_sync.env:
+#   CAPT_GCLOUD_ACCOUNT="<google account with bucket access>"
+#   CAPT_BUCKET="gs://<bucket name>"
+CONFIG="$HOME/.capt_onedrive_sync.env"
+[ -f "$CONFIG" ] && . "$CONFIG"
+if [ -z "${CAPT_GCLOUD_ACCOUNT:-}" ] || [ -z "${CAPT_BUCKET:-}" ]; then
+    echo "$(date '+%Y-%m-%d %H:%M:%S') ERROR: set CAPT_GCLOUD_ACCOUNT and CAPT_BUCKET in $CONFIG"
+    exit 1
+fi
 # Always use the CAPT account, whatever account gcloud currently has active.
-export CLOUDSDK_CORE_ACCOUNT="tathao20061001@gmail.com"
+export CLOUDSDK_CORE_ACCOUNT="$CAPT_GCLOUD_ACCOUNT"
 
-BUCKET="gs://capt-recordings-978460711055"
+BUCKET="$CAPT_BUCKET"
 DEST_DIR="$HOME/OneDrive - Fulbright University Vietnam/CAPT_Recordings"
 STATE_FILE="$HOME/.capt_onedrive_synced_ids"   # recording IDs already copied
 TMP_DIR="$(mktemp -d)"
