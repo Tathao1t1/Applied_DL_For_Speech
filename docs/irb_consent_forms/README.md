@@ -5,7 +5,7 @@ The `.txt` files here are plain-text exports of the **amended** forms in
 `textutil -convert txt`. `Amendment_2026-10-25/tracked_changes/` holds the same edits as Word
 tracked changes (author "Claude") on top of the 29 Sep forms, for the IRB amendment request.
 The 29 Sep originals and the older Pages forms in `~/Documents/Consent_Forms/` are superseded.
-`scripts/build_consent_text.py` turns them into `Recording_pipeline/src/consent/consentText.ts`.
+`scripts/build_consent_text.py` turns them into `recorder_website/src/consent/consentText.ts`.
 The wording stays verbatim: only tab runs and hard line wraps are cleaned up, and the paper
 signature lines are replaced by web form fields.
 
@@ -71,11 +71,11 @@ The forms promise that names are encrypted and kept apart from the audio, so:
 
 ```bash
 # once, on a researcher laptop (not the VM)
-node Recording_pipeline/scripts/consent-keys.mjs generate ~/capt-consent-keys
+node recorder_website/scripts/consent-keys.mjs generate ~/capt-consent-keys
 # put the contents of consent_public_key.txt into CONSENT_PUBLIC_KEY in deploy/.env
 
 # when you need the name ↔ speaker-code key (writes identifying data; keep it encrypted)
-node Recording_pipeline/scripts/consent-keys.mjs decrypt \
+node recorder_website/scripts/consent-keys.mjs decrypt \
     ~/capt-consent-keys/consent_private_key.pem <downloaded CONSENT folder> ~/capt-consent-decrypted
 ```
 

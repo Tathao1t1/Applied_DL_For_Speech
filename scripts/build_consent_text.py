@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE_DIR = ROOT / "docs" / "irb_consent_forms"
-OUTPUT = ROOT / "Recording_pipeline" / "src" / "consent" / "consentText.ts"
+OUTPUT = ROOT / "recorder_website" / "src" / "consent" / "consentText.ts"
 
 # Participants and their families are Vietnamese, so the website shows the Vietnamese forms only.
 FORMS = {

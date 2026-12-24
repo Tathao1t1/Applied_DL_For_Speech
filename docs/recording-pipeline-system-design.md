@@ -190,12 +190,12 @@ Public recruitment remains blocked until IRB and institutional deployment/govern
 
 ## 11. Source locations
 
-- Phase 1 recorder: `Recording_pipeline/src/`
-- Prompt registry: `phase4/config/prompt_registry.reference.json`
-- Phase 2 ingestion gateway: `backend/app/`
-- Phase 3 deterministic worker: `worker/app/`
-- Phase 4 alignment platform: `phase4/app/`
-- Cloud deployment notes: `backend/docs-cloud-run.md`
+- Phase 1 recorder: `recorder_website/src/`
+- Prompt registry: `alignment_and_dataset/config/prompt_registry.reference.json`
+- Phase 2 ingestion gateway: `upload_server/app/`
+- Phase 3 deterministic worker: `audio_processing_worker/app/`
+- Phase 4 alignment platform: `alignment_and_dataset/app/`
+- Cloud deployment notes: `upload_server/docs-cloud-run.md`
 
 This engineering document does not authorize participant recruitment, data collection, a storage
 region, retention period, or secondary research use.

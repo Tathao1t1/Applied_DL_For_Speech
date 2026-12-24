@@ -8,8 +8,8 @@ dataset by speaker (SPK_DEMO_*) or by prompt ID.
 
 Usage:
     python scripts/build_demo_speakers.py \
-        --merge-into Recording_pipeline/src/data/master_corpus_script.json \
-        --merge-into corpus_script/v2_current/master_corpus_script_v2.json
+        --merge-into recorder_website/src/data/master_corpus_script.json \
+        --merge-into reading_script/v2_current/master_corpus_script_v2.json
 """
 
 from __future__ import annotations
@@ -54,12 +54,12 @@ for _target, _sentences in DEMO_FRAMES.items():
     FRAMES["Sibilants"].setdefault(_target, []).extend(_sentences)
 
 ROOT = Path(__file__).resolve().parent.parent
-V2_CSV = ROOT / "corpus_script" / "v2_current" / "pronunciation_script_v2.csv"
+V2_CSV = ROOT / "reading_script" / "v2_current" / "pronunciation_script_v2.csv"
 EXISTING_JSON = [
-    ROOT / "corpus_script" / "v1_generated" / "master_corpus_script.json",
-    ROOT / "corpus_script" / "v2_current" / "master_corpus_script_v2.json",
+    ROOT / "reading_script" / "v1_generated" / "master_corpus_script.json",
+    ROOT / "reading_script" / "v2_current" / "master_corpus_script_v2.json",
 ]
-OUT_DIR = ROOT / "corpus_script" / "demo"
+OUT_DIR = ROOT / "reading_script" / "demo"
 DEMO_SPEAKERS = [("SPK_DEMO_001", "F", 10), ("SPK_DEMO_002", "M", 11)]
 PER_CATEGORY = 12
 SEED = 20261025

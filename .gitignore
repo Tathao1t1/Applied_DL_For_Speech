@@ -5,7 +5,7 @@ __pycache__/
 node_modules/
 dist/
 coverage/
-backend/storage/
+upload_server/storage/
 .env
 .env.production
 *.local
@@ -13,3 +13,5 @@ backend/storage/
 .mypy_cache/
 .ruff_cache/
 *consent_private_key*.pem
+.coverage*
+*.code-workspace

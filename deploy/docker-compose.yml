@@ -27,7 +27,7 @@ services:
         condition: service_healthy
 
   backend:
-    build: ../backend
+    build: ../upload_server
     restart: unless-stopped
     environment:
       ENVIRONMENT: ${ENVIRONMENT:?set ENVIRONMENT in deploy/.env}

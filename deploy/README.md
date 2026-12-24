@@ -42,5 +42,5 @@ git pull && docker compose up -d --build
 
 `ENVIRONMENT=local` makes the backend accept the speaker ID the recorder sends. Anyone with the
 shared password can upload as any speaker. That is acceptable for pilot testing, not for real
-participant data; see "Application configuration" in `../backend/docs-cloud-run.md` for the
+participant data; see "Application configuration" in `../upload_server/docs-cloud-run.md` for the
 token verifier the backend expects.

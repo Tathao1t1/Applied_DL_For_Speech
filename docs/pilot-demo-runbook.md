@@ -12,7 +12,7 @@ not a substitute for the authenticated public deployment required for participan
 - visible PASS, WARNING, or FAIL guidance;
 - one continuous 130-second Float32 WAV and one JSON file per block;
 - backend WAV/schema/checksum validation;
-- six immutable WAV/JSON pairs in `backend/storage/RAW_MASTER`;
+- six immutable WAV/JSON pairs in `upload_server/storage/RAW_MASTER`;
 - checksum-verified copying into a mounted restricted Google Drive folder.
 
 The calibration is a technical collection gate. It does not denoise, filter, normalize, resample,
@@ -45,7 +45,7 @@ Check `http://127.0.0.1:8080/health`; it should return `{"status":"ok"}`.
 
 ## 4. Start the recorder in backend mode
 
-Create `Recording_pipeline/.env.local` with:
+Create `recorder_website/.env.local` with:
 
 ```env
 VITE_UPLOAD_MODE=backend
@@ -56,7 +56,7 @@ VITE_DEBUG_SPEAKER_ID=SPK_PILOT_DEMO
 In terminal 2:
 
 ```bash
-cd /Users/ttt/Applied_DL_For_Speech/Recording_pipeline
+cd /Users/ttt/Applied_DL_For_Speech/recorder_website
 npm run dev
 ```
 

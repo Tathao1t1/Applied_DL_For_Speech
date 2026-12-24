@@ -1,0 +1,42 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: capt
+      POSTGRES_USER: capt
+      POSTGRES_PASSWORD: capt
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U capt"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    volumes:
+      - phase3-postgres:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  worker:
+    build: .
+    env_file: .env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - ../upload_server/storage/RAW_MASTER:/data/RAW_MASTER:ro
+      - phase3-derived:/data/DERIVED_16K
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+
+volumes:
+  phase3-postgres:
+  phase3-derived:

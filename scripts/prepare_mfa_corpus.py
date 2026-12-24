@@ -2,7 +2,7 @@
 """Slice recorded prompt blocks into an MFA-ready corpus for pilot alignment trials.
 
 Reads speaker-organized block recordings (<recordings>/<speaker_id>/<block>.wav + .json, as
-written by backend/scripts/sync_to_gdrive.py) and writes one 16 kHz mono PCM16 WAV plus one
+written by upload_server/scripts/sync_to_gdrive.py) and writes one 16 kHz mono PCM16 WAV plus one
 .lab transcript per prompt window:
 
     <out>/<speaker_id>/<speaker_id>_<block_id>_<prompt_id>.wav
@@ -98,7 +98,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--corpus-script",
         type=Path,
-        default=Path(__file__).resolve().parent.parent / "Recording_pipeline" / "src" / "data" / "master_corpus_script.json",
+        default=Path(__file__).resolve().parent.parent / "recorder_website" / "src" / "data" / "master_corpus_script.json",
     )
     parser.add_argument("--speakers", nargs="*", help="Speaker IDs to include (default: all)")
     return parser.parse_args()

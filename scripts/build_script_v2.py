@@ -10,13 +10,13 @@ Build pronunciation script v2 from the 14 Oct FINAL SCRIPT.
 
 Speaker, block, prompt_id and demographic columns are preserved, so the
 recording schedule does not change. All sentences stay globally unique
-(context.md "Zero Overlap Gate").
+(docs/research_context.md "Zero Overlap Gate").
 
 Usage:
     python scripts/build_script_v2.py FINAL_SCRIPT.csv REVIEW_FLAGS.csv \
-        --csv corpus_script/v2_current/pronunciation_script_v2.csv \
-        --json corpus_script/v2_current/master_corpus_script_v2.json \
-        --pilot-json corpus_script/v1_generated/master_corpus_script.json
+        --csv reading_script/v2_current/pronunciation_script_v2.csv \
+        --json reading_script/v2_current/master_corpus_script_v2.json \
+        --pilot-json reading_script/v1_generated/master_corpus_script.json
 """
 
 from __future__ import annotations
@@ -202,8 +202,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("final_csv")
     ap.add_argument("flags_csv")
-    ap.add_argument("--csv", default="corpus_script/v2_current/pronunciation_script_v2.csv")
-    ap.add_argument("--json", default="corpus_script/v2_current/master_corpus_script_v2.json")
+    ap.add_argument("--csv", default="reading_script/v2_current/pronunciation_script_v2.csv")
+    ap.add_argument("--json", default="reading_script/v2_current/master_corpus_script_v2.json")
     ap.add_argument("--pilot-json", help="existing master JSON whose pilot speakers are carried over")
     args = ap.parse_args()
 

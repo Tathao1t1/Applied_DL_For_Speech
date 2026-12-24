@@ -1,25 +1,41 @@
-# CAPT Research Recording Pipeline
+# CAPT corpus of Vietnamese learners of English
 
-This workspace implements a four-phase pronunciation-research audio pipeline:
-
-1. `Recording_pipeline` — timed calibration plus autonomous 6 × 10 prompt block capture.
-2. `backend` — secure streaming block ingestion and immutable native-master storage.
-3. `worker` — deterministic 16 kHz PCM16 derivation; block slicing is the next integration step.
-4. `phase4` — manifest-driven MFA alignment and restricted internal dataset assembly.
+This repository holds the code behind a pronunciation corpus of Vietnamese high-school and
+university students reading English, and the pilot study that used it to test automatic
+pronunciation error detection. The reading script targets five error categories that Vietnamese
+speakers are known for: dental fricatives, final voicing, sibilants, consonant clusters and
+tense/lax vowels.
 
 ![CAPT recording pipeline overview](docs/diagrams/pipeline-overview.svg)
 
-See the consolidated [recording pipeline system design](docs/recording-pipeline-system-design.md)
-for the 8-second READ / 5-second REST timing contract, upload protocol, privacy boundary,
-deterministic block-slicing design, and post-IRB deployment gates.
+## Folders
 
-Use the [60-sentence pilot demo runbook](docs/pilot-demo-runbook.md) to exercise calibration,
-six-block capture, local ingestion, and verified export to a mounted restricted Google Drive folder.
+| Folder | What it is |
+|---|---|
+| `reading_script/` | The reading script (v1, the current v2, demo speakers) and its review files |
+| `scripts/` | Tools that generate and check the script, build the consent text, slice recordings for alignment, and copy new recordings to OneDrive |
+| `recorder_website/` | Browser recorder: consent, room and voice checks, 6 timed blocks of 10 sentences per speaker |
+| `upload_server/` | Upload API that validates each block and stores it unchanged |
+| `deploy/` | Docker Compose setup that runs the website and upload API on one VM |
+| `audio_processing_worker/` | Converts stored recordings to 16 kHz audio for analysis |
+| `alignment_and_dataset/` | Forced alignment (Montreal Forced Aligner) and dataset assembly |
+| `error_detection_experiments/` | The pilot study: human annotation, GOP baseline and fine-tuning experiments |
+| `docs/` | System design, research constraints, annotation guideline, participant guide, IRB consent text |
+| `meeting_notes/` | Notes from research meetings |
 
-For a researcher-first public staging pilot, use the
-[staging deployment contract](docs/researcher-staging-deployment.md) to track authentication,
-durable sessions, resumable upload, private cloud storage, and end-to-end acceptance tests.
+Each code folder has its own README with setup and test commands. `CLAUDE.md` describes how the
+parts fit together.
 
-The integrated 60-sentence demo registry remains `DRAFT`. This repository is suitable for engineering
-and approved pilot preparation, but not yet for public participant recruitment or production data
-collection.
+## Where things stand (December 2026)
+
+- 36 speakers recorded 201 blocks (2,010 sentences); collection paused on 12 December 2026.
+- Two annotators labeled the 8 test speakers. The 425 sentences they agreed on form the test set.
+- The untrained GOP detector reached a balanced accuracy of 0.72. Fine-tuning on up to 7 labeled
+  speakers, self-training and expert labels from L2-ARCTIC did not improve on it. Details are in
+  `error_detection_experiments/PROGRESS.md`.
+
+## Data handling
+
+Recordings, labels and results never go into this repository. Analysis outputs live in a separate
+working folder (`CAPT_WORK`). The consent forms rule out commercial cloud AI services, so all
+processing runs on a local machine or the university GPU cluster.

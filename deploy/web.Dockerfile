@@ -3,12 +3,12 @@
 
 FROM node:22-alpine AS build
 
-WORKDIR /build/Recording_pipeline
-COPY Recording_pipeline/package.json Recording_pipeline/package-lock.json ./
+WORKDIR /build/recorder_website
+COPY recorder_website/package.json recorder_website/package-lock.json ./
 RUN npm ci
 
-COPY Recording_pipeline/ ./
-COPY phase4/config/prompt_registry.reference.json /build/phase4/config/
+COPY recorder_website/ ./
+COPY alignment_and_dataset/config/prompt_registry.reference.json /build/alignment_and_dataset/config/
 
 ARG VITE_BACKEND_URL
 ARG VITE_CONSENT_PUBLIC_KEY
@@ -18,4 +18,4 @@ ENV VITE_UPLOAD_MODE=backend \
 RUN test -n "$VITE_BACKEND_URL" && test -n "$VITE_CONSENT_PUBLIC_KEY" && npm run build
 
 FROM caddy:2-alpine
-COPY --from=build /build/Recording_pipeline/dist /srv
+COPY --from=build /build/recorder_website/dist /srv

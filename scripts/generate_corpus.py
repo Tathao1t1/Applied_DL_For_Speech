@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Procedural Corpus Generation Script for Vietnamese L1-to-L2 Phonetic CAPT Research.
 
-Fulfills Engineering Task 1 from context.md & Bi-weekly Meetings:
+Fulfills Engineering Task 1 from docs/research_context.md & Bi-weekly Meetings:
 - Generates 3,000 certified unique sentences:
     - 2,700 sentences for 45 Northern Vietnamese high school students (CEFR A1-B1).
     - 300 sentences for 5 Pilot Testers (50% A1-B1, 50% B2-C1 for university testing).
@@ -568,7 +568,7 @@ def generate_pool_b2_c1_for_category(category: str, required_count: int, seen_se
 def generate_master_corpus(
     num_students: int = 45,
     num_pilots: int = 5,
-    output_file: str = "corpus_script/v1_generated/master_corpus_script.json"
+    output_file: str = "reading_script/v1_generated/master_corpus_script.json"
 ) -> dict[str, Any]:
     total_speakers = num_students + num_pilots
     print(f"🔄 Procedurally generating {total_speakers * 60:,} sentences across 5 categories...")
@@ -685,7 +685,7 @@ def generate_master_corpus(
         json.dump(corpus, f, indent=2, ensure_ascii=False)
 
     # Sync with web pipeline data directory if present
-    frontend_data_path = Path("Recording_pipeline/src/data/master_corpus_script.json")
+    frontend_data_path = Path("recorder_website/src/data/master_corpus_script.json")
     if frontend_data_path.parent.exists():
         with open(frontend_data_path, "w", encoding="utf-8") as f:
             json.dump(corpus, f, indent=2, ensure_ascii=False)
@@ -720,7 +720,7 @@ def main():
     parser = argparse.ArgumentParser(description="Generate procedural CAPT research corpus.")
     parser.add_argument("--students", type=int, default=45, help="Number of students (default: 45)")
     parser.add_argument("--pilots", type=int, default=5, help="Number of pilot testers (default: 5)")
-    parser.add_argument("--output", type=str, default="corpus_script/v1_generated/master_corpus_script.json", help="Output JSON filename")
+    parser.add_argument("--output", type=str, default="reading_script/v1_generated/master_corpus_script.json", help="Output JSON filename")
     args = parser.parse_args()
 
     generate_master_corpus(num_students=args.students, num_pilots=args.pilots, output_file=args.output)
